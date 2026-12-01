@@ -201,9 +201,11 @@ export function runSeoBuild() {
 
 // 1. Update root index.html guide links so all 10 pages are linked from homepage
 const homeLinksHtml = `<section id="seoExtraSection" class="seo-guides-card">
-      <h2>Popular Local Signing Workflows</h2>
+      <div class="section-bar">
+        <span class="mono-kicker">04 / POPULAR LOCAL SIGNING WORKFLOWS</span>
+      </div>
       <div class="guide-links-grid">
-        ${buildCrossLinksHtml('')}
+        ${buildCrossLinksHtml('', './')}
       </div>
     </section>`;
 
@@ -227,18 +229,23 @@ for (const page of SEO_PAGES) {
   };
 
   const seoSectionHtml = `<section id="seoExtraSection" class="seo-guides-card">
-      <h2>Why Use InkSign for This Workflow?</h2>
-      <p>${escapeHtml(page.why)}</p>
-      <h2>Frequently Asked Questions</h2>
-      ${page.faqs
-        .map(
-          ([q, a]) => `<div class="faq-item">
-        <h3>${escapeHtml(q)}</h3>
-        <p>${escapeHtml(a)}</p>
-      </div>`,
-        )
-        .join('\n      ')}
-      <h2 style="margin-top:20px;">Related Private PDF Tools</h2>
+      <div class="section-bar">
+        <span class="mono-kicker">04 / WORKFLOW GUIDE &amp; FAQ</span>
+      </div>
+      <div class="seo-body-pad">
+        <h2>Why Use InkSign for This Workflow?</h2>
+        <p>${escapeHtml(page.why)}</p>
+        <h2 class="mt-section">Frequently Asked Questions</h2>
+        ${page.faqs
+          .map(
+            ([q, a]) => `<div class="faq-item">
+          <h3>${escapeHtml(q)}</h3>
+          <p>${escapeHtml(a)}</p>
+        </div>`,
+          )
+          .join('\n        ')}
+        <h2 class="mt-section">Related Private PDF Tools</h2>
+      </div>
       <div class="guide-links-grid">
         ${buildCrossLinksHtml(page.slug, '../')}
       </div>

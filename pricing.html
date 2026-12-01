@@ -14,21 +14,24 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-left">
-      <a class="brand" href="./">
-        <img src="./icon.svg" alt="" width="28" height="28">
-        <span class="brand-name">InkSign</span>
-      </a>
-      <a href="./" class="nav-link-sm">← Back to Signing Studio</a>
-    </div>
-    <div class="topbar-right">
-      <a href="./refund.html" class="nav-link-sm">14-Day Refund Guarantee</a>
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="./">
+          <img src="./icon.svg" alt="" width="24" height="24">
+          <span class="brand-name">InkSign</span>
+        </a>
+        <span class="top-rule" aria-hidden="true"></span>
+        <a href="./" class="nav-link-sm">← Signing Studio</a>
+      </div>
+      <div class="topbar-right">
+        <a href="./refund.html" class="nav-link-sm">14-Day Refund</a>
+      </div>
     </div>
   </header>
 
   <main class="page-shell">
     <div class="prose-card">
-      <div class="eyebrow-pill">Zero Monthly Subscriptions · 100% Local Privacy</div>
+      <div class="eyebrow-pill">01 / ZERO MONTHLY SUBSCRIPTIONS · 100% LOCAL PRIVACY</div>
       <h1>Pay Once. Never Upload Sensitive PDFs.</h1>
       <p>Stop paying $15/month ($180/year) just to sign a few tax forms or leases — and never upload your SSN or contracts to someone else's cloud server again.</p>
 
@@ -37,51 +40,51 @@
         <button type="button" id="pricingRemoveKeyBtn" class="btn-link btn-xs">Deactivate on this browser</button>
       </div>
 
-      <div class="pro-plans-grid" style="margin-top: 22px;">
+      <div class="pro-plans-grid mt-lg">
         <div class="plan-box">
-          <div class="plan-tag">Everyday Digital Signing</div>
+          <div class="plan-tag">EVERYDAY DIGITAL SIGNING</div>
           <div class="plan-name">Free Studio</div>
           <div class="plan-price">$0 <small>forever</small></div>
-          <ul class="feature-list" style="margin-top: 8px; padding-top: 10px;">
-            <li>Unlimited pages — Clean Digital Vector PDF export (no watermarks)</li>
+          <ul class="plan-list">
+            <li>Unlimited pages — Clean Digital Vector PDF export (zero watermarks)</li>
             <li>Ballpoint, Rollerball, Fountain &amp; Felt-Tip pens in Blue/Black/Red</li>
             <li>Auto-detect AcroForm boxes, Signature lines, Dates &amp; SSNs</li>
             <li>1 saved signature in browser storage</li>
           </ul>
-          <a href="./" class="btn-tool plan-btn" style="margin-top: 12px;">Open Free Studio</a>
+          <a href="./" class="btn-tool plan-btn">Open Free Studio</a>
         </div>
 
         <div class="plan-box" id="pass-7d">
-          <div class="plan-tag">Cheaper Than One FedEx Trip</div>
+          <div class="plan-tag">CHEAPER THAN ONE FEDEX TRIP</div>
           <div class="plan-name">7-Day Emergency Pass</div>
           <div class="plan-price">$4.99 <small>one-time</small></div>
-          <ul class="feature-list" style="margin-top: 8px; padding-top: 10px;">
-            <li><strong>Realistic Print &amp; Scan Export</strong> (Office Color, Home Flatbed, B&amp;W Fax)</li>
-            <li><strong>Paper-Photo Wet-Ink Extractor</strong> with shadow removal &amp; contrast slider</li>
-            <li><strong>One-Click Stamp Initials on All Pages</strong> for multi-page leases &amp; NDAs</li>
+          <ul class="plan-list">
+            <li><strong>Realistic Print &amp; Scan Export</strong> (Office Color, Flatbed, B&amp;W Fax)</li>
+            <li><strong>Paper-Photo Wet-Ink Extractor</strong> with shadow removal &amp; weight slider</li>
+            <li><strong>One-Click Stamp Initials on All Pages</strong> for leases &amp; NDAs</li>
             <li>Valid 7 full days · <strong>Never auto-renews</strong></li>
           </ul>
-          <a id="checkout7dBtn" href="https://www.creem.io/payment/inksign-7d-pass" target="_blank" rel="noopener" class="btn-tool btn-accent plan-btn" style="margin-top: 12px;">Buy 7-Day Pass ($4.99) →</a>
+          <a id="checkout7dBtn" href="https://www.creem.io/payment/inksign-7d-pass" target="_blank" rel="noopener" class="btn-tool btn-accent plan-btn">Buy 7-Day Pass ($4.99) →</a>
         </div>
 
         <div class="plan-box plan-box-featured" id="lifetime">
-          <div class="plan-tag plan-tag-hot">Best Value · Most Popular</div>
+          <div class="plan-tag plan-tag-hot">BEST VALUE · MOST POPULAR</div>
           <div class="plan-name">Lifetime Pro License</div>
           <div class="plan-price">$14.99 <small>pay once</small></div>
-          <ul class="feature-list" style="margin-top: 8px; padding-top: 10px;">
+          <ul class="plan-list">
             <li><strong>Everything in Pro, unlocked forever</strong></li>
             <li>Unlimited Realistic Print &amp; Scan PDF exports (240 DPI)</li>
             <li>Unlimited Paper-Photo Wet-Ink signature extractions</li>
             <li>12-slot local signature &amp; initials vault</li>
             <li>Offline cryptographic license key — works in Airplane Mode</li>
           </ul>
-          <a id="checkoutLifeBtn" href="https://www.creem.io/payment/inksign-lifetime" target="_blank" rel="noopener" class="btn-primary plan-btn" style="margin-top: 12px;">Buy Lifetime Pro ($14.99) →</a>
+          <a id="checkoutLifeBtn" href="https://www.creem.io/payment/inksign-lifetime" target="_blank" rel="noopener" class="btn-primary plan-btn">Buy Lifetime Pro ($14.99) →</a>
         </div>
       </div>
 
-      <div class="license-box" style="margin-top: 18px;">
+      <div class="license-box mt-md">
         <strong>Activate Your Offline License Key</strong>
-        <p style="margin: 4px 0 8px; font-size: 13px; color: #5b6475;">After checkout, paste your <code>INKSIGN1...</code> key here or directly inside the Signing Studio. Verification happens offline via WebCrypto ECDSA.</p>
+        <p class="license-sub">After checkout, paste your <code>INKSIGN1...</code> key here or directly inside the Signing Studio. Verification happens offline via WebCrypto ECDSA.</p>
         <div class="license-input-row">
           <input type="text" id="pricingLicenseInput" placeholder="INKSIGN1.eyJ2Ijox..." spellcheck="false" autocomplete="off">
           <button type="button" id="pricingActivateBtn" class="btn-tool btn-accent">Activate Key</button>
@@ -105,11 +108,11 @@
     </div>
 
     <footer class="site-footer">
-      <span>Questions? Email <a href="mailto:jiangtch@live.cn">jiangtch@live.cn</a></span>
+      <span>QUESTIONS? EMAIL <a href="mailto:jiangtch@live.cn">jiangtch@live.cn</a></span>
       <nav class="footer-links">
         <a href="./">Studio</a>
         <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
+        <a href="./terms.html">Terms</a>
         <a href="./refund.html">Refund Policy</a>
       </nav>
     </footer>

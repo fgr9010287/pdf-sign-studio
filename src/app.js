@@ -47,6 +47,7 @@ import {
   applyScanOpticsToCanvas,
   renderDocumentAsScannedPages,
 } from './scan-effect.js';
+import { initHeroSpecimenComparator } from './hero-specimen.js';
 import {
   loadActiveLicense,
   activateLicenseToken,
@@ -1698,7 +1699,7 @@ function handBoxDimensions(item) {
   const baseH = item.targetHeight || 18;
   const comp = item.compiled;
   if (!comp) {
-    const emptyW = item.w ?? Math.max(46, Math.min(120, item.slotW ? item.slotW * 0.92 : 92));
+    const emptyW = item.w ?? (item.slotW ? Math.max(20, Math.min(120, item.slotW * 0.92)) : 92);
     return { w: emptyW, h: baseH };
   }
   const aspect = comp.height / comp.width;
@@ -2242,7 +2243,13 @@ function renderOverlayBoxes() {
             ? L.emptySigBox
             : item.kind === 'initials'
               ? L.emptyInitialsBox
-              : L.emptyHandBox(itemDisplayLabel(item));
+              : item.slotW && item.role === 'month'
+                ? 'MM'
+                : item.slotW && item.role === 'day'
+                  ? 'DD'
+                  : item.slotW && item.role === 'year'
+                    ? 'YYYY'
+                    : L.emptyHandBox(itemDisplayLabel(item));
         box.append(tip);
       }
 
@@ -2613,6 +2620,7 @@ window.addEventListener('resize', () => {
 // Boot Studio
 initBrushAndColorDom();
 initStaticCopy();
+initHeroSpecimenComparator();
 loadActiveLicense().then(st => {
   licenseState = st;
   refreshLicenseUi();
