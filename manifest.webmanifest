@@ -1,0 +1,17 @@
+{
+  "name": "墨签 InkSign · PDF 与图片手写签署",
+  "short_name": "墨签 InkSign",
+  "description": "纯浏览器本地运行的 PDF 与图片手写签名、填日期、填号码工具，文件绝不上传。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#121726",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

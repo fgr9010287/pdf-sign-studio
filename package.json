@@ -1,0 +1,11 @@
+{
+  "name": "pdf-sign-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "纯浏览器本地运行的 PDF 与图片手写签名工具（零构建、严格 CSP 隐私隔离）",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build:sw": "node scripts/build-sw.mjs"
+  }
+}
