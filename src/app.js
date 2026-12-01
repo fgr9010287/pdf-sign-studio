@@ -47,9 +47,12 @@ import {
   applyScanOpticsToCanvas,
   renderDocumentAsScannedPages,
 } from './scan-effect.js';
+import { SITE_CONFIG, buildWaitlistMailto } from './site-config.js';
 import {
   loadActiveLicense,
   activateLicenseToken,
+  grantEarlyAccessPass,
+  consumeUrlLicenseParam,
   clearSavedLicense,
 } from './license.js';
 import {
@@ -483,19 +486,30 @@ function detectRequiredProReason() {
 
 function refreshLicenseUi() {
   const badge = $('proBadgeBtn');
+  const isEarlyMode = SITE_CONFIG.billingMode === 'early_access';
+  const eaBox = $('proEarlyAccessBox');
+  if ($('joinWaitlistBtn')) $('joinWaitlistBtn').href = buildWaitlistMailto();
+  if ($('buy7dLink') && !isEarlyMode) $('buy7dLink').href = SITE_CONFIG.creem.pass7dUrl;
+  if ($('buyLifeLink') && !isEarlyMode) $('buyLifeLink').href = SITE_CONFIG.creem.lifetimeUrl;
+
   if (licenseState.active) {
     badge.textContent = L.proActiveBtn(licenseState.tier);
     badge.classList.add('is-active');
+    if (eaBox) eaBox.hidden = true;
     $('proPlansGrid').hidden = true;
     $('proActiveInfo').hidden = false;
-    const expStr = licenseState.exp
-      ? `Valid until ${new Date(licenseState.exp * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
-      : 'Lifetime browser license active';
+    const expStr =
+      licenseState.tier === 'ea' && licenseState.exp
+        ? `Early Access free until ${new Date(licenseState.exp * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+        : licenseState.exp
+          ? `Valid until ${new Date(licenseState.exp * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+          : 'Lifetime browser license active';
     $('proActiveText').textContent = `✦ Pro Unlocked (${expStr})`;
   } else {
-    badge.textContent = L.unlockProBtn;
+    badge.textContent = isEarlyMode ? 'Early Access' : L.unlockProBtn;
     badge.classList.remove('is-active');
-    $('proPlansGrid').hidden = false;
+    if (eaBox) eaBox.hidden = !isEarlyMode;
+    $('proPlansGrid').hidden = isEarlyMode;
     $('proActiveInfo').hidden = true;
   }
   updatePrimaryExportLabel();
@@ -601,6 +615,23 @@ $('modalPresetSelect').onchange = () => {
   $('scanPresetSelect').value = scanPreset;
   renderModalScanPreview();
 };
+
+if ($('unlockEarlyAccessBtn')) {
+  $('unlockEarlyAccessBtn').onclick = async () => {
+    grantEarlyAccessPass(SITE_CONFIG.earlyAccessDays || 14);
+    licenseState = await loadActiveLicense();
+    refreshLicenseUi();
+    $('licenseStatusMsg').classList.remove('is-err');
+    $('licenseStatusMsg').textContent = L.licenseSuccess('ea');
+
+    if (pendingExportAfterUnlock) {
+      const { forcePdf } = pendingExportAfterUnlock;
+      pendingExportAfterUnlock = null;
+      $('proModal').hidden = true;
+      await exportSignedDocument(forcePdf);
+    }
+  };
+}
 
 $('activateKeyBtn').onclick = async () => {
   const keyStr = $('licenseInput').value.trim();
@@ -2619,10 +2650,11 @@ window.addEventListener('resize', () => {
 // Boot Studio
 initBrushAndColorDom();
 initStaticCopy();
-loadActiveLicense().then(st => {
-  licenseState = st;
+(async () => {
+  await consumeUrlLicenseParam();
+  licenseState = await loadActiveLicense();
   refreshLicenseUi();
-});
+})();
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register(new URL('../sw.js', import.meta.url).href).catch(() => {});
 }

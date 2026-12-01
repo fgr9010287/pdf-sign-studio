@@ -7,8 +7,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Snap a phone photo of your real signature on white paper, automatically remove lighting shadows in your browser, recolor to blue/black ink, and stamp onto any PDF.">
   <title>Extract Handwritten Signature from Photo (No Shadows, Local) · InkSign</title>
+  <!-- seo-meta-start -->
   <link rel="canonical" href="https://snaptool.ggff.net/extract-signature-from-photo/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if my room lighting cast a shadow across the paper?","acceptedAnswer":{"@type":"Answer","text":"Our local adaptive integral-image filter calculates local paper brightness around every stroke, cleanly stripping uneven shadows without uploading your photo."}},{"@type":"Question","name":"Can I turn a black pen photo into blue wet ink?","acceptedAnswer":{"@type":"Answer","text":"Yes! Once extracted, click the Archival Blue color swatch to re-pigment your real handwriting instantly."}},{"@type":"Question","name":"Can I preview the extracted signature for free?","acceptedAnswer":{"@type":"Answer","text":"Yes — import, adjust the Ink Weight slider, and position your photo signature on your PDF for free before deciding whether to unlock Pro export."}}]}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkSign">
+  <meta property="og:title" content="Extract Handwritten Signature from Photo (No Shadows, Local) · InkSign">
+  <meta property="og:description" content="Snap a phone photo of your real signature on white paper, automatically remove lighting shadows in your browser, recolor to blue/black ink, and stamp onto any PDF.">
+  <meta property="og:url" content="https://snaptool.ggff.net/extract-signature-from-photo/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Extract Handwritten Signature from Photo (No Shadows, Local) · InkSign">
+  <meta name="twitter:description" content="Snap a phone photo of your real signature on white paper, automatically remove lighting shadows in your browser, recolor to blue/black ink, and stamp onto any PDF.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"InkSign","item":"https://snaptool.ggff.net/"},{"@type":"ListItem","position":2,"name":"Extract Signature from Paper Photo","item":"https://snaptool.ggff.net/extract-signature-from-photo/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if my room lighting cast a shadow across the paper?","acceptedAnswer":{"@type":"Answer","text":"Our local adaptive integral-image filter calculates local paper brightness around every stroke, cleanly stripping uneven shadows without uploading your photo."}},{"@type":"Question","name":"Can I turn a black pen photo into blue wet ink?","acceptedAnswer":{"@type":"Answer","text":"Yes! Once extracted, click the Archival Blue color swatch to re-pigment your real handwriting instantly."}},{"@type":"Question","name":"Can I preview the extracted signature for free?","acceptedAnswer":{"@type":"Answer","text":"Yes — import, adjust the Ink Weight slider, and position your photo signature on your PDF locally before exporting."}}]}]}</script>
+  <!-- seo-meta-end -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../style.css">
@@ -124,18 +134,20 @@
       <div class="seo-body-card">
         <h2>Overview</h2>
         <p>Drawing with a mouse produces jagged scribbles, while cropping a phone photo manually leaves ugly gray paper boxes over PDF lines. InkSign uses a local 2D Summed-Area Table luminance filter to strip shadows cleanly, paired with a live Ink Weight slider and instant Archival Blue recoloring.</p>
-        <h2 class="mt-section">FAQ</h2>
-        <div class="faq-item">
-          <h3>What if my room lighting cast a shadow across the paper?</h3>
-          <p>Our local adaptive integral-image filter calculates local paper brightness around every stroke, cleanly stripping uneven shadows without uploading your photo.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can I turn a black pen photo into blue wet ink?</h3>
-          <p>Yes! Once extracted, click the Archival Blue color swatch to re-pigment your real handwriting instantly.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can I preview the extracted signature for free?</h3>
-          <p>Yes — import, adjust the Ink Weight slider, and position your photo signature on your PDF for free before deciding whether to unlock Pro export.</p>
+        <h2 class="mt-section">Frequently Asked Questions</h2>
+        <div class="bento-faq-list">
+          <details class="bento-faq">
+            <summary>What if my room lighting cast a shadow across the paper?</summary>
+            <p>Our local adaptive integral-image filter calculates local paper brightness around every stroke, cleanly stripping uneven shadows without uploading your photo.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Can I turn a black pen photo into blue wet ink?</summary>
+            <p>Yes! Once extracted, click the Archival Blue color swatch to re-pigment your real handwriting instantly.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Can I preview the extracted signature for free?</summary>
+            <p>Yes — import, adjust the Ink Weight slider, and position your photo signature on your PDF locally before exporting.</p>
+          </details>
         </div>
       </div>
       <h2 class="section-heading-sm">Related <span>Tools</span></h2>
@@ -365,6 +377,16 @@
         </div>
         <div class="scan-preview-stage">
           <canvas id="scanPreviewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="proEarlyAccessBox" class="ea-launch-box" hidden>
+        <div class="ea-launch-tag">EARLY ACCESS · LAUNCH PREVIEW</div>
+        <h4 class="ea-launch-title">Pro Features Are Free During Early Access</h4>
+        <p class="ea-launch-desc">Paid checkout ($4.99 7-Day Pass · $14.99 Lifetime) opens soon. Unlock Realistic Print &amp; Scan, Photo Ink Extractor &amp; All-Page Initials free on this browser today — or join the waitlist to lock 50% off Lifetime Pro.</p>
+        <div class="ea-launch-actions">
+          <button type="button" id="unlockEarlyAccessBtn" class="btn-primary">Unlock Free Early Access →</button>
+          <a id="joinWaitlistBtn" href="mailto:jiangtch@live.cn" class="btn-tool">Join Pro Waitlist (50% Off)</a>
         </div>
       </div>
 

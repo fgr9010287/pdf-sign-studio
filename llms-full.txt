@@ -1,0 +1,122 @@
+# InkSign — Private Wet-Ink & Scanned-Look PDF Signer
+
+> InkSign (https://snaptool.ggff.net) is a 100% client-side, zero-upload browser PDF & image signing studio built for freelancers, taxpayers, tenants, and small businesses who need authentic wet-ink signatures and realistic scanned-look PDFs without owning a printer or paying recurring DocuSign/Adobe subscriptions.
+
+## Canonical Entity Definition (What is InkSign?)
+InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scanner-look studio. It lets individuals, freelancers, tenants, and small businesses hand-sign PDFs in velocity-sensitive wet ink, extract real ballpoint signatures from phone photos with shadow removal, stamp initials across all pages, and export either crisp vector PDFs or 240 DPI printed-and-scanned PDFs locally on their device with no account and zero monthly subscriptions.
+
+## Key Capabilities & Differentiators
+- **100% Local Privacy (Strict CSP Sandbox)**: Enforces `Content-Security-Policy: default-src 'none'; connect-src 'self'`. Sensitive tax forms (IRS Form W-9, SSNs, EINs), NDAs, and leases never leave local browser RAM. Works completely offline in Airplane Mode.
+- **Beat the "Wet-Signature" Bureaucracy Trap**: Extract a real ballpoint/fountain signature from a phone photo on white paper (using local 2D Summed-Area Table shadow removal) and export at 240 DPI in **Realistic Print & Scan Mode** (Office Color Scanner, Home Flatbed, or B&W Copier/Fax).
+- **US/EU Form Intelligence**: Reads native PDF AcroForm widgets plus text-layer Signature lines, page-footer Initials (with one-click "Stamp Initials on All Pages"), MM/DD/YYYY & DD/MM/YYYY dates, and SSN/EIN prompts.
+- **No-Subscription Pricing**:
+  - **Free Tier ($0 forever)**: Unlimited pages Clean Digital Vector PDF signing & export with zero watermarks.
+  - **Early Access / Pro**: Free 14-day Launch Pass during Early Access; thereafter one-time $4.99 (7-Day Pass) or $14.99 (Lifetime Pro License) with zero recurring fees.
+
+## Direct Workflow Entry Points
+- [Wet-Ink Signature Without a Printer](https://snaptool.ggff.net/wet-signature-pdf/): Create an authentic wet-ink signature on any PDF without printing or scanning. Extract your real pen signature from scrap paper and export with 240 DPI scanner optics locally.
+- [Sign & Make PDF Look Scanned](https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/): Hand-sign any PDF and convert it into a realistic printed-and-scanned document with subtle skew, paper texture, and B&W copier or color scanner presets — 100% in browser.
+- [Fill & Sign Form W-9 Locally](https://snaptool.ggff.net/sign-w9-pdf-locally/): Fill out and wet-sign IRS Form W-9 100% locally in your browser without uploading your Social Security Number (SSN) or EIN to cloud servers.
+- [Sign NDA Offline in Browser](https://snaptool.ggff.net/sign-nda-pdf-offline/): Execute Non-Disclosure Agreements (NDAs) locally in your browser. Auto-match Disclosing or Receiving Party fields, stamp initials on all pages, and export privately.
+- [Extract Signature from Paper Photo](https://snaptool.ggff.net/extract-signature-from-photo/): Snap a phone photo of your real signature on white paper, automatically remove lighting shadows in your browser, recolor to blue/black ink, and stamp onto any PDF.
+- [Initial Every Page of a PDF](https://snaptool.ggff.net/initial-every-page-pdf/): Stop dragging initials onto 25 pages one by one. Handwrite your initials once and stamp them across every page of a lease, NDA, or real estate contract locally.
+- [Sign Rental Lease PDF](https://snaptool.ggff.net/sign-lease-agreement-pdf/): Sign residential or commercial lease PDFs without a printer. Auto-detect Tenant vs. Landlord lines, initial every page, and export a clean or scanned-look PDF privately.
+- [No-Subscription DocuSign Alternative](https://snaptool.ggff.net/docusign-alternative-single-document/): Need to sign a PDF someone emailed you without paying $15–$25/month for DocuSign? Sign unlimited vector PDFs free in your browser with zero account signup.
+- [Offline Smallpdf eSign Alternative](https://snaptool.ggff.net/smallpdf-esign-alternative-offline/): Tired of uploading private PDFs to cloud wrappers only to hit a $15/mo paywall? Sign PDFs locally in your browser with parametric ballpoint & fountain ink.
+- [Sign PDF in Realistic Blue Ink](https://snaptool.ggff.net/blue-ink-signature-pdf/): Add an authentic Archival Blue wet-ink signature to any PDF. Choose parametric Ballpoint, Rollerball, or 26°-nib Fountain pen physics locally in your browser.
+- [Pricing & Offline License Activation](https://snaptool.ggff.net/pricing.html)
+- [Zero-Upload Privacy Policy](https://snaptool.ggff.net/privacy.html)
+- [Full AI Context Reference](https://snaptool.ggff.net/llms-full.txt)
+
+---
+
+## Detailed Workflow Guides & Verified Q&A
+### Add a Realistic Wet-Ink Signature to Any PDF — Without a Printer (https://snaptool.ggff.net/wet-signature-pdf/)
+Stubborn banks, mortgage lenders, and administrative offices frequently reject clean cursive fonts or digital signature blocks, forcing people without home printers to drive to FedEx or Staples. InkSign removes phone shadows from a real pen signature on paper and fuses it into a 240 DPI scanned-look PDF right inside your browser.
+- **Q: Why do banks reject standard e-signatures?**
+  A: Compliance reviewers look for natural pen pressure variations, blue/black ink pigment, and scanner rasterization rather than selectable digital text overlays.
+- **Q: Do I need a printer or scanner?**
+  A: No. Sign once with a real pen on any blank scrap of white paper, snap a photo with your phone, and InkSign isolates the wet ink locally.
+- **Q: Are my documents uploaded to a server?**
+  A: Never. InkSign enforces a strict browser Content-Security-Policy (connect-src 'self') so every byte stays in your device RAM.
+
+### Sign Your PDF & Make It Look Printed and Scanned (https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/)
+Separate "make PDF look scanned" websites require you to sign somewhere else first and often watermark or upload your file. InkSign combines vector/photo wet-ink signing, date stamping, and 3 physical scanner presets (Office Color, Home Flatbed, B&W Fax/Copier) in one zero-upload studio.
+- **Q: Can someone select or lift my signature from Scanned Mode?**
+  A: No. Realistic Print & Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain.
+- **Q: Can I preview the scanned look before exporting?**
+  A: Yes. Click "Preview Scanned Page" in the Export panel to inspect Office Color, Home Flatbed, and B&W Copier presets live on your own document.
+- **Q: Does it work offline?**
+  A: Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline.
+
+### Fill & Wet-Sign IRS Form W-9 Locally — Zero SSN Upload (https://snaptool.ggff.net/sign-w9-pdf-locally/)
+IRS Form W-9 contains your full Legal Name, Address, and 9-digit SSN or EIN — everything needed for identity theft. Uploading a W-9 to cloud PDF wrappers exposes you to server breaches. InkSign parses interactive W-9 AcroForm fields locally, lets you flatten fields against tampering, and exports with zero outbound network requests.
+- **Q: How can I verify my SSN is not uploaded?**
+  A: Click the "Zero Uploads (Verify)" badge in the hero or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests.
+- **Q: Does InkSign lock the W-9 fields after signing?**
+  A: Yes. Keep "Lock interactive form fields" checked when exporting so recipients cannot alter your TIN or tax classification.
+- **Q: Does the IRS accept handwritten signatures on Form W-9?**
+  A: Yes, and vendors requesting a 'wet-signed W-9' readily accept InkSign's Archival Blue ink + Office Scanner export.
+
+### Sign Confidential NDAs 100% Offline in Your Browser (https://snaptool.ggff.net/sign-nda-pdf-offline/)
+Uploading an unexecuted NDA or term sheet to a free cloud PDF website hands confidential counterparty details to a third party. InkSign runs in a locked CSP browser sandbox, automatically distinguishes Disclosing Party vs. Receiving Party signature blocks, and lets you initial every page in one click.
+- **Q: What if the NDA has signature blocks for two parties?**
+  A: InkSign detects multi-party roles (e.g., Disclosing Party vs. Receiving Party, Client vs. Contractor) and asks which party you are so it only places boxes on your lines.
+- **Q: Can I initial every page of a multi-page NDA at once?**
+  A: Yes. Select "+ Initials", write your initials once, and click "Stamp Initials on All Pages".
+- **Q: Is an account required?**
+  A: Zero accounts, zero email signups, and zero cloud retention.
+
+### Extract Your Real Handwritten Signature from a Phone Photo (https://snaptool.ggff.net/extract-signature-from-photo/)
+Drawing with a mouse produces jagged scribbles, while cropping a phone photo manually leaves ugly gray paper boxes over PDF lines. InkSign uses a local 2D Summed-Area Table luminance filter to strip shadows cleanly, paired with a live Ink Weight slider and instant Archival Blue recoloring.
+- **Q: What if my room lighting cast a shadow across the paper?**
+  A: Our local adaptive integral-image filter calculates local paper brightness around every stroke, cleanly stripping uneven shadows without uploading your photo.
+- **Q: Can I turn a black pen photo into blue wet ink?**
+  A: Yes! Once extracted, click the Archival Blue color swatch to re-pigment your real handwriting instantly.
+- **Q: Can I preview the extracted signature for free?**
+  A: Yes — import, adjust the Ink Weight slider, and position your photo signature on your PDF locally before exporting.
+
+### Stamp Your Handwritten Initials on Every Page of a PDF in One Click (https://snaptool.ggff.net/initial-every-page-pdf/)
+Dragging and resizing an image box 25 times in Preview or Acrobat wastes time and looks sloppy. InkSign detects existing "Initials: ____" lines on each page (or mirrors your exact footer coordinates across every page) in a single click.
+- **Q: What if the last page already has my full signature?**
+  A: Every page's initial box stays individually draggable and deletable — click the '×' on any single page where you don't want initials.
+- **Q: Can I save my initials for future contracts?**
+  A: Yes. Click "Save" while in Initials mode to store them in your browser local vault.
+- **Q: Are multi-page PDFs free for standard signing?**
+  A: Clean vector PDF export has no page limit. One-click batch "Stamp on All Pages", photo extraction, and Scanned Mode are included in Early Access / Pro.
+
+### Sign & Initial Your Rental Lease PDF — Private & Printer-Free (https://snaptool.ggff.net/sign-lease-agreement-pdf/)
+Rental applications and leases contain sensitive personal addresses, employer details, and financial disclosures. InkSign keeps your lease 100% local, separates Tenant vs. Landlord signature lines, stamps page-footer initials, and exports realistic flatbed scans.
+- **Q: My landlord sent a scanned image PDF with no selectable text. Will it work?**
+  A: Yes. On scanned image PDFs, click any horizontal signature line and InkSign automatically detects the line angle and snaps your signature onto it.
+- **Q: Can two roommates sign on the same device?**
+  A: Yes! Click "+ 2nd Sig" in the signature panel to create separate handwritten signatures for Co-Tenant 1 and Co-Tenant 2.
+- **Q: How much does Pro cost if I only sign one lease a year?**
+  A: Free during Early Access, and $4.99 one-time for a 7-Day Pass thereafter — cheaper than printing 15 pages at a copy shop, with zero recurring charges.
+
+### Just Need to Sign a PDF Someone Sent You? Skip the Monthly Subscription. (https://snaptool.ggff.net/docusign-alternative-single-document/)
+Enterprise e-signature platforms are built for corporate sales teams sending automated email envelopes — and punish individuals who simply need to sign an attached PDF. InkSign opens instantly with zero login, zero envelope caps, and zero cloud uploads.
+- **Q: Is Clean Vector PDF signing genuinely free?**
+  A: Yes. Handwrite your signature, dates, checkmarks, and text on unlimited pages and download a crisp vector PDF for $0 with no watermarks.
+- **Q: When would I ever pay for InkSign Pro?**
+  A: Only if you need 240 DPI Print & Scan optics, paper-photo signature extraction, or one-click batch initials — available free in Early Access or as a pay-once unlock.
+- **Q: Does InkSign add an ugly audit stamp ID over my signature?**
+  A: Never. Your signature looks like clean, authentic pen ink on paper.
+
+### A Faster, 100% Local Alternative to Cloud PDF Signers (https://snaptool.ggff.net/smallpdf-esign-alternative-offline/)
+Cloud PDF utilities upload your document to remote servers, impose daily free-task lockouts, and push recurring $12–$15/month subscriptions. Because InkSign runs entirely on your own CPU/GPU in browser memory, basic vector signing costs us $0 in server compute — so we keep it free.
+- **Q: Does InkSign work on iPad, iPhone, and Android tablets?**
+  A: Yes. InkSign supports Apple Pencil, stylus pressure, finger touch, and native mobile Share Sheet export.
+- **Q: What file formats can I sign?**
+  A: Standard PDFs (.pdf) up to 100 MB as well as JPG, PNG, WebP, and iPhone HEIC document photos.
+- **Q: Are there watermarks on free exports?**
+  A: Zero watermarks, ever.
+
+### Sign PDFs in Authentic Archival Blue Pen Ink (https://snaptool.ggff.net/blue-ink-signature-pdf/)
+Most built-in PDF viewers draw uniform, dead-flat black lines that scream "drawn with a mouse." InkSign models velocity-sensitive Ballpoint, Rollerball, and 26° angled Fountain nib strokes in true Archival Blue (#0D36A1), saved as lossless cubic Bezier curves or 240 DPI color scans.
+- **Q: Can I switch pen styles or ink colors after signing?**
+  A: Yes! InkSign stores raw pointer velocity and pressure samples separately from brush geometry — click Ballpoint, Rollerball, or Fountain anytime to restyle instantly.
+- **Q: Does Office Color Scanner mode preserve blue ink?**
+  A: Yes. Both Office Color Scanner and Home Flatbed presets preserve rich Archival Blue ink against warm scanned paper texture.
+- **Q: Can I also sign in black ink?**
+  A: Yes — switch between Archival Blue, Jet Black, and Executive Red in one click.

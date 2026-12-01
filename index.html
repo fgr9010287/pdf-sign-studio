@@ -7,7 +7,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Sign PDFs in realistic wet ink & make them look printed and scanned — 100% locally in your browser. Zero uploads, no account, works offline.">
   <title>InkSign · Private Local PDF Signer &amp; Wet-Ink Studio</title>
+  <!-- seo-meta-start -->
   <link rel="canonical" href="https://snaptool.ggff.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkSign">
+  <meta property="og:title" content="InkSign · Private Local PDF Signer &amp; Wet-Ink Studio">
+  <meta property="og:description" content="Sign PDFs in realistic wet ink &amp; make them look printed and scanned — 100% locally in your browser. Zero uploads, no account, works offline.">
+  <meta property="og:url" content="https://snaptool.ggff.net/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="InkSign · Private Local PDF Signer &amp; Wet-Ink Studio">
+  <meta name="twitter:description" content="Sign PDFs in realistic wet ink &amp; make them look printed and scanned — 100% locally in your browser. Zero uploads, no account, works offline.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"InkSign","url":"https://snaptool.ggff.net/","applicationCategory":"BusinessApplication","operatingSystem":"All","browserRequirements":"Requires HTML5 Canvas and WebAssembly (modern Chrome, Safari, Firefox, Edge)","description":"Sign PDFs in realistic wet ink & make them look printed and scanned — 100% locally in your browser. Zero uploads, no account, works offline.","featureList":["100% client-side PDF & image signing with zero server uploads (strict CSP)","Velocity-sensitive Ballpoint, Rollerball, Fountain, and Felt-Tip wet-ink physics","2D Summed-Area Table phone photo signature extraction & shadow removal","240 DPI Realistic Print & Scan PDF export (Office Color, Flatbed, B&W Copier)","One-click Stamp Initials on All Pages & US/EU W-9/NDA field detection"],"offers":[{"@type":"Offer","name":"Free Clean Vector Studio","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Lifetime Pro License","price":"14.99","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is InkSign?","acceptedAnswer":{"@type":"Answer","text":"InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scanner-look studio. It lets individuals, freelancers, tenants, and small businesses hand-sign PDFs in velocity-sensitive wet ink, extract real ballpoint signatures from phone photos with shadow removal, stamp initials across all pages, and export either crisp vector PDFs or 240 DPI printed-and-scanned PDFs locally on their device with no account and zero monthly subscriptions."}},{"@type":"Question","name":"Are my tax forms (IRS Form W-9), NDAs, or leases uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"Never. InkSign enforces a strict browser Content-Security-Policy (default-src 'none'; connect-src 'self') so outbound file uploads are blocked by the browser engine itself. Every byte stays in local device RAM and works completely offline."}},{"@type":"Question","name":"How do I sign a PDF and make it look printed and scanned without a printer?","acceptedAnswer":{"@type":"Answer","text":"Open your PDF in InkSign, handwrite your signature (or extract a photo of your real pen signature on white paper), switch Export Mode to Realistic Print & Scan (240 DPI Office Color, Home Flatbed, or B&W Copier), and download directly."}},{"@type":"Question","name":"Is InkSign free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Unlimited-page Clean Vector PDF signing is $0 forever with zero watermarks and no signup. Pro tools (240 DPI Print & Scan optics, paper-photo ink extraction, and one-click all-page initials) are free during Early Access and priced as a one-time $4.99 7-Day Pass or $14.99 Lifetime License — never a recurring subscription."}}]}]}</script>
+  <!-- seo-meta-end -->
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css">
@@ -132,6 +143,27 @@
         <a href="./docusign-alternative-single-document/">No-Subscription DocuSign Alternative</a>
         <a href="./smallpdf-esign-alternative-offline/">Offline Smallpdf eSign Alternative</a>
         <a href="./blue-ink-signature-pdf/">Sign PDF in Realistic Blue Ink</a>
+      </div>
+      <div class="faq-minimal-wrap">
+        <h2 class="section-heading-sm">Common <span>Questions</span></h2>
+        <div class="bento-faq-list">
+          <details class="bento-faq">
+            <summary>What is InkSign?</summary>
+            <p>InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scanner-look studio. It lets individuals, freelancers, tenants, and small businesses hand-sign PDFs in velocity-sensitive wet ink, extract real ballpoint signatures from phone photos with shadow removal, stamp initials across all pages, and export either crisp vector PDFs or 240 DPI printed-and-scanned PDFs locally on their device with no account and zero monthly subscriptions.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Are my tax forms (IRS Form W-9), NDAs, or leases uploaded to any server?</summary>
+            <p>Never. InkSign enforces a strict browser Content-Security-Policy (default-src 'none'; connect-src 'self') so outbound file uploads are blocked by the browser engine itself. Every byte stays in local device RAM and works completely offline.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>How do I sign a PDF and make it look printed and scanned without a printer?</summary>
+            <p>Open your PDF in InkSign, handwrite your signature (or extract a photo of your real pen signature on white paper), switch Export Mode to Realistic Print &amp; Scan (240 DPI Office Color, Home Flatbed, or B&amp;W Copier), and download directly.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Is InkSign free to use?</summary>
+            <p>Yes. Unlimited-page Clean Vector PDF signing is $0 forever with zero watermarks and no signup. Pro tools (240 DPI Print &amp; Scan optics, paper-photo ink extraction, and one-click all-page initials) are free during Early Access and priced as a one-time $4.99 7-Day Pass or $14.99 Lifetime License — never a recurring subscription.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -348,6 +380,16 @@
         </div>
         <div class="scan-preview-stage">
           <canvas id="scanPreviewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="proEarlyAccessBox" class="ea-launch-box" hidden>
+        <div class="ea-launch-tag">EARLY ACCESS · LAUNCH PREVIEW</div>
+        <h4 class="ea-launch-title">Pro Features Are Free During Early Access</h4>
+        <p class="ea-launch-desc">Paid checkout ($4.99 7-Day Pass · $14.99 Lifetime) opens soon. Unlock Realistic Print &amp; Scan, Photo Ink Extractor &amp; All-Page Initials free on this browser today — or join the waitlist to lock 50% off Lifetime Pro.</p>
+        <div class="ea-launch-actions">
+          <button type="button" id="unlockEarlyAccessBtn" class="btn-primary">Unlock Free Early Access →</button>
+          <a id="joinWaitlistBtn" href="mailto:jiangtch@live.cn" class="btn-tool">Join Pro Waitlist (50% Off)</a>
         </div>
       </div>
 

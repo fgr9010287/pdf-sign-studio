@@ -7,8 +7,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Hand-sign any PDF and convert it into a realistic printed-and-scanned document with subtle skew, paper texture, and B&amp;W copier or color scanner presets — 100% in browser.">
   <title>Sign PDF &amp; Make It Look Printed and Scanned Locally · InkSign</title>
+  <!-- seo-meta-start -->
   <link rel="canonical" href="https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can someone select or lift my signature from Scanned Mode?","acceptedAnswer":{"@type":"Answer","text":"No. Realistic Print & Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain."}},{"@type":"Question","name":"Can I preview the scanned look before paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Preview Scanned Page\" in the Export panel to inspect Office Color, Home Flatbed, and B&W Copier presets live on your own document."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline."}}]}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkSign">
+  <meta property="og:title" content="Sign PDF &amp; Make It Look Printed and Scanned Locally · InkSign">
+  <meta property="og:description" content="Hand-sign any PDF and convert it into a realistic printed-and-scanned document with subtle skew, paper texture, and B&amp;W copier or color scanner presets — 100% in browser.">
+  <meta property="og:url" content="https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sign PDF &amp; Make It Look Printed and Scanned Locally · InkSign">
+  <meta name="twitter:description" content="Hand-sign any PDF and convert it into a realistic printed-and-scanned document with subtle skew, paper texture, and B&amp;W copier or color scanner presets — 100% in browser.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"InkSign","item":"https://snaptool.ggff.net/"},{"@type":"ListItem","position":2,"name":"Sign & Make PDF Look Scanned","item":"https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can someone select or lift my signature from Scanned Mode?","acceptedAnswer":{"@type":"Answer","text":"No. Realistic Print & Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain."}},{"@type":"Question","name":"Can I preview the scanned look before exporting?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Preview Scanned Page\" in the Export panel to inspect Office Color, Home Flatbed, and B&W Copier presets live on your own document."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline."}}]}]}</script>
+  <!-- seo-meta-end -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../style.css">
@@ -124,18 +134,20 @@
       <div class="seo-body-card">
         <h2>Overview</h2>
         <p>Separate &quot;make PDF look scanned&quot; websites require you to sign somewhere else first and often watermark or upload your file. InkSign combines vector/photo wet-ink signing, date stamping, and 3 physical scanner presets (Office Color, Home Flatbed, B&amp;W Fax/Copier) in one zero-upload studio.</p>
-        <h2 class="mt-section">FAQ</h2>
-        <div class="faq-item">
-          <h3>Can someone select or lift my signature from Scanned Mode?</h3>
-          <p>No. Realistic Print &amp; Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can I preview the scanned look before paying?</h3>
-          <p>Yes. Click &quot;Preview Scanned Page&quot; in the Export panel to inspect Office Color, Home Flatbed, and B&amp;W Copier presets live on your own document.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Does it work offline?</h3>
-          <p>Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline.</p>
+        <h2 class="mt-section">Frequently Asked Questions</h2>
+        <div class="bento-faq-list">
+          <details class="bento-faq">
+            <summary>Can someone select or lift my signature from Scanned Mode?</summary>
+            <p>No. Realistic Print &amp; Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Can I preview the scanned look before exporting?</summary>
+            <p>Yes. Click &quot;Preview Scanned Page&quot; in the Export panel to inspect Office Color, Home Flatbed, and B&amp;W Copier presets live on your own document.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Does it work offline?</summary>
+            <p>Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline.</p>
+          </details>
         </div>
       </div>
       <h2 class="section-heading-sm">Related <span>Tools</span></h2>
@@ -365,6 +377,16 @@
         </div>
         <div class="scan-preview-stage">
           <canvas id="scanPreviewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="proEarlyAccessBox" class="ea-launch-box" hidden>
+        <div class="ea-launch-tag">EARLY ACCESS · LAUNCH PREVIEW</div>
+        <h4 class="ea-launch-title">Pro Features Are Free During Early Access</h4>
+        <p class="ea-launch-desc">Paid checkout ($4.99 7-Day Pass · $14.99 Lifetime) opens soon. Unlock Realistic Print &amp; Scan, Photo Ink Extractor &amp; All-Page Initials free on this browser today — or join the waitlist to lock 50% off Lifetime Pro.</p>
+        <div class="ea-launch-actions">
+          <button type="button" id="unlockEarlyAccessBtn" class="btn-primary">Unlock Free Early Access →</button>
+          <a id="joinWaitlistBtn" href="mailto:jiangtch@live.cn" class="btn-tool">Join Pro Waitlist (50% Off)</a>
         </div>
       </div>
 

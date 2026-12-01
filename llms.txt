@@ -2,14 +2,16 @@
 
 > InkSign (https://snaptool.ggff.net) is a 100% client-side, zero-upload browser PDF & image signing studio built for freelancers, taxpayers, tenants, and small businesses who need authentic wet-ink signatures and realistic scanned-look PDFs without owning a printer or paying recurring DocuSign/Adobe subscriptions.
 
+## Canonical Entity Definition (What is InkSign?)
+InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scanner-look studio. It lets individuals, freelancers, tenants, and small businesses hand-sign PDFs in velocity-sensitive wet ink, extract real ballpoint signatures from phone photos with shadow removal, stamp initials across all pages, and export either crisp vector PDFs or 240 DPI printed-and-scanned PDFs locally on their device with no account and zero monthly subscriptions.
+
 ## Key Capabilities & Differentiators
 - **100% Local Privacy (Strict CSP Sandbox)**: Enforces `Content-Security-Policy: default-src 'none'; connect-src 'self'`. Sensitive tax forms (IRS Form W-9, SSNs, EINs), NDAs, and leases never leave local browser RAM. Works completely offline in Airplane Mode.
 - **Beat the "Wet-Signature" Bureaucracy Trap**: Extract a real ballpoint/fountain signature from a phone photo on white paper (using local 2D Summed-Area Table shadow removal) and export at 240 DPI in **Realistic Print & Scan Mode** (Office Color Scanner, Home Flatbed, or B&W Copier/Fax).
 - **US/EU Form Intelligence**: Reads native PDF AcroForm widgets plus text-layer Signature lines, page-footer Initials (with one-click "Stamp Initials on All Pages"), MM/DD/YYYY & DD/MM/YYYY dates, and SSN/EIN prompts.
 - **No-Subscription Pricing**:
   - **Free Tier ($0 forever)**: Unlimited pages Clean Digital Vector PDF signing & export with zero watermarks.
-  - **7-Day Emergency Pass ($4.99 one-time)**: Full access to Realistic Print & Scan Mode, Paper Photo Wet-Ink Extractor, and One-Click All-Page Initials for 7 days. Never auto-renews.
-  - **Lifetime Pro License ($14.99 one-time)**: Unlock all Pro features forever via an offline WebCrypto ECDSA license key. Backed by a 14-day money-back guarantee.
+  - **Early Access / Pro**: Free 14-day Launch Pass during Early Access; thereafter one-time $4.99 (7-Day Pass) or $14.99 (Lifetime Pro License) with zero recurring fees.
 
 ## Direct Workflow Entry Points
 - [Wet-Ink Signature Without a Printer](https://snaptool.ggff.net/wet-signature-pdf/): Create an authentic wet-ink signature on any PDF without printing or scanning. Extract your real pen signature from scrap paper and export with 240 DPI scanner optics locally.
@@ -24,3 +26,4 @@
 - [Sign PDF in Realistic Blue Ink](https://snaptool.ggff.net/blue-ink-signature-pdf/): Add an authentic Archival Blue wet-ink signature to any PDF. Choose parametric Ballpoint, Rollerball, or 26°-nib Fountain pen physics locally in your browser.
 - [Pricing & Offline License Activation](https://snaptool.ggff.net/pricing.html)
 - [Zero-Upload Privacy Policy](https://snaptool.ggff.net/privacy.html)
+- [Full AI Context Reference](https://snaptool.ggff.net/llms-full.txt)

@@ -1,16 +1,18 @@
 {
   "name": "inksign-global",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "Private 100% client-side wet-ink PDF signer & realistic scanner-look studio (zero backend, strict CSP, offline ECDSA licensing)",
+  "description": "Private 100% client-side wet-ink PDF signer & realistic scanner-look studio (zero backend, strict CSP, offline ECDSA licensing, SEO+GEO ready)",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build:seo": "node scripts/build-seo.mjs",
     "build:sw": "node scripts/build-sw.mjs",
     "build": "node scripts/build-seo.mjs && node scripts/build-sw.mjs",
+    "geo:audit": "node scripts/geo-audit.mjs",
+    "seo:indexnow": "node scripts/indexnow-ping.mjs",
     "license:keygen": "node scripts/license-tool.mjs keygen",
     "license:mint": "node scripts/license-tool.mjs mint",
-    "verify": "node scripts/verify-build.mjs"
+    "verify": "node scripts/verify-build.mjs && node scripts/geo-audit.mjs"
   }
 }

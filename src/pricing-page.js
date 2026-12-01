@@ -1,22 +1,65 @@
-import { SITE_CONFIG } from './site-config.js';
-import { loadActiveLicense, activateLicenseToken, clearSavedLicense } from './license.js';
+import { SITE_CONFIG, buildWaitlistMailto } from './site-config.js';
+import {
+  loadActiveLicense,
+  activateLicenseToken,
+  grantEarlyAccessPass,
+  consumeUrlLicenseParam,
+  clearSavedLicense,
+} from './license.js';
 
 const $ = id => document.getElementById(id);
+const isEarlyMode = SITE_CONFIG.billingMode === 'early_access';
+const waitlistHref = buildWaitlistMailto();
 
-$('checkout7dBtn').href = SITE_CONFIG.creem.pass7dUrl;
-$('checkoutLifeBtn').href = SITE_CONFIG.creem.lifetimeUrl;
+if ($('pricingWaitlistTopBtn')) $('pricingWaitlistTopBtn').href = waitlistHref;
+
+if (isEarlyMode) {
+  $('checkout7dBtn').href = './';
+  $('checkout7dBtn').textContent = 'Unlock Free Early Access →';
+  $('checkout7dBtn').onclick = async e => {
+    e.preventDefault();
+    grantEarlyAccessPass(SITE_CONFIG.earlyAccessDays || 14);
+    await syncStatus();
+  };
+  $('checkoutLifeBtn').href = waitlistHref;
+  $('checkoutLifeBtn').removeAttribute('target');
+  $('checkoutLifeBtn').textContent = 'Join Waitlist (50% Off Launch) →';
+} else {
+  $('checkout7dBtn').href = SITE_CONFIG.creem.pass7dUrl;
+  $('checkout7dBtn').target = '_blank';
+  $('checkout7dBtn').rel = 'noopener';
+  $('checkout7dBtn').textContent = `Buy 7-Day Pass (${SITE_CONFIG.pricing.pass7d.price}) →`;
+
+  $('checkoutLifeBtn').href = SITE_CONFIG.creem.lifetimeUrl;
+  $('checkoutLifeBtn').target = '_blank';
+  $('checkoutLifeBtn').rel = 'noopener';
+  $('checkoutLifeBtn').textContent = `Buy Lifetime Pro (${SITE_CONFIG.pricing.lifetime.price}) →`;
+}
+
+if ($('pricingGrantEaBtn')) {
+  $('pricingGrantEaBtn').onclick = async () => {
+    grantEarlyAccessPass(SITE_CONFIG.earlyAccessDays || 14);
+    await syncStatus();
+  };
+}
 
 async function syncStatus() {
   const st = await loadActiveLicense();
   const box = $('pricingActiveBanner');
+  const eaBanner = $('pricingEarlyBanner');
   if (st.active) {
     box.hidden = false;
-    const expStr = st.exp
-      ? `7-Day Pass active until ${new Date(st.exp * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
-      : 'Lifetime Pro License active on this browser';
+    if (eaBanner) eaBanner.hidden = true;
+    const expStr =
+      st.tier === 'ea' && st.exp
+        ? `Early Access Launch Pass active until ${new Date(st.exp * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+        : st.exp
+          ? `7-Day Pass active until ${new Date(st.exp * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+          : 'Lifetime Pro License active on this browser';
     $('pricingActiveText').textContent = `✦ ${expStr} — return to the Studio anytime to export.`;
   } else {
     box.hidden = true;
+    if (eaBanner) eaBanner.hidden = !isEarlyMode;
   }
 }
 
@@ -45,4 +88,7 @@ $('pricingRemoveKeyBtn').onclick = async () => {
   await syncStatus();
 };
 
-syncStatus();
+(async () => {
+  await consumeUrlLicenseParam();
+  await syncStatus();
+})();

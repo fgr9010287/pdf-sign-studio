@@ -1734,6 +1734,106 @@ a:hover {
   padding-left: 20px;
 }
 
+/* ==================== Early Access Launch Card & Minimal Accordion FAQ ==================== */
+.ea-launch-box {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.14), rgba(38, 38, 41, 0.92));
+  border: 1px solid rgba(99, 102, 241, 0.38);
+  margin-bottom: 14px;
+}
+
+.ea-launch-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a5b4fc;
+  margin-bottom: 6px;
+}
+
+.ea-launch-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg-bright);
+}
+
+.ea-launch-desc {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--fg-body);
+}
+
+.ea-launch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.faq-minimal-wrap {
+  margin-top: 36px;
+}
+
+.bento-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bento-faq {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0 18px;
+  transition: border-color 0.16s ease;
+}
+
+.bento-faq:hover,
+.bento-faq[open] {
+  border-color: var(--border-hover);
+}
+
+.bento-faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fg-bright);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  user-select: none;
+}
+
+.bento-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.bento-faq summary::after {
+  content: '+';
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--fg-muted);
+  transition: transform 0.15s ease;
+}
+
+.bento-faq[open] summary::after {
+  content: '−';
+  color: #a5b4fc;
+}
+
+.bento-faq p {
+  margin: 0 0 15px;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--fg-body);
+}
+
 @media (max-width: 680px) {
   .landing-shell { padding: 40px 16px 44px; }
   .upload-shell { padding: 16px; }

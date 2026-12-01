@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Static Programmatic SEO + GEO (llms.txt / sitemap.xml / robots.txt) Builder for InkSign Global
-// Generates 10 high-intent landing directories that embed the full zero-upload Signing Studio directly above the fold.
+// Static Programmatic SEO + GEO (llms.txt / llms-full.txt / sitemap.xml / AI-explicit robots.txt / IndexNow) Builder
+// Generates 10 high-intent landing directories + Homepage entity JSON-LD ("What is InkSign?" Q1) with idempotent meta blocks.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,7 +8,46 @@ import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/site-config.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const BASE_HTML = readFileSync(join(ROOT, 'index.html'), 'utf8');
+
+export const AI_CRAWLERS = [
+  'Googlebot',
+  'Google-Extended',
+  'Bingbot',
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-Web',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Applebot',
+  'Applebot-Extended',
+  'DuckDuckBot',
+  'Bytespider',
+  'CCBot',
+  'Meta-ExternalAgent',
+  'YouBot',
+];
+
+export const HOME_FAQS = [
+  [
+    'What is InkSign?',
+    'InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scanner-look studio. It lets individuals, freelancers, tenants, and small businesses hand-sign PDFs in velocity-sensitive wet ink, extract real ballpoint signatures from phone photos with shadow removal, stamp initials across all pages, and export either crisp vector PDFs or 240 DPI printed-and-scanned PDFs locally on their device with no account and zero monthly subscriptions.',
+  ],
+  [
+    'Are my tax forms (IRS Form W-9), NDAs, or leases uploaded to any server?',
+    "Never. InkSign enforces a strict browser Content-Security-Policy (default-src 'none'; connect-src 'self') so outbound file uploads are blocked by the browser engine itself. Every byte stays in local device RAM and works completely offline.",
+  ],
+  [
+    'How do I sign a PDF and make it look printed and scanned without a printer?',
+    'Open your PDF in InkSign, handwrite your signature (or extract a photo of your real pen signature on white paper), switch Export Mode to Realistic Print & Scan (240 DPI Office Color, Home Flatbed, or B&W Copier), and download directly.',
+  ],
+  [
+    'Is InkSign free to use?',
+    'Yes. Unlimited-page Clean Vector PDF signing is $0 forever with zero watermarks and no signup. Pro tools (240 DPI Print & Scan optics, paper-photo ink extraction, and one-click all-page initials) are free during Early Access and priced as a one-time $4.99 7-Day Pass or $14.99 Lifetime License — never a recurring subscription.',
+  ],
+];
 
 export const SEO_PAGES = [
   {
@@ -23,7 +62,7 @@ export const SEO_PAGES = [
     faqs: [
       ['Why do banks reject standard e-signatures?', 'Compliance reviewers look for natural pen pressure variations, blue/black ink pigment, and scanner rasterization rather than selectable digital text overlays.'],
       ['Do I need a printer or scanner?', 'No. Sign once with a real pen on any blank scrap of white paper, snap a photo with your phone, and InkSign isolates the wet ink locally.'],
-      ['Are my documents uploaded to a server?', 'Never. InkSign enforces a strict browser Content-Security-Policy (connect-src \'self\') so every byte stays in your device RAM.'],
+      ['Are my documents uploaded to a server?', "Never. InkSign enforces a strict browser Content-Security-Policy (connect-src 'self') so every byte stays in your device RAM."],
     ],
   },
   {
@@ -37,7 +76,7 @@ export const SEO_PAGES = [
     why: 'Separate "make PDF look scanned" websites require you to sign somewhere else first and often watermark or upload your file. InkSign combines vector/photo wet-ink signing, date stamping, and 3 physical scanner presets (Office Color, Home Flatbed, B&W Fax/Copier) in one zero-upload studio.',
     faqs: [
       ['Can someone select or lift my signature from Scanned Mode?', 'No. Realistic Print & Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain.'],
-      ['Can I preview the scanned look before paying?', 'Yes. Click "Preview Scanned Page" in the Export panel to inspect Office Color, Home Flatbed, and B&W Copier presets live on your own document.'],
+      ['Can I preview the scanned look before exporting?', 'Yes. Click "Preview Scanned Page" in the Export panel to inspect Office Color, Home Flatbed, and B&W Copier presets live on your own document.'],
       ['Does it work offline?', 'Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline.'],
     ],
   },
@@ -51,9 +90,9 @@ export const SEO_PAGES = [
     sub: 'Never upload your Social Security Number or EIN to random "free PDF editor" servers. InkSign detects W-9 AcroForm boxes, checkboxes, SSNs, and dates strictly in local RAM.',
     why: 'IRS Form W-9 contains your full Legal Name, Address, and 9-digit SSN or EIN — everything needed for identity theft. Uploading a W-9 to cloud PDF wrappers exposes you to server breaches. InkSign parses interactive W-9 AcroForm fields locally, lets you flatten fields against tampering, and exports with zero outbound network requests.',
     faqs: [
-      ['How can I verify my SSN is not uploaded?', 'Click the green "Verify Zero-Upload" badge in the top bar or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests.'],
-      ['Does InkSign lock the W-9 fields after signing?', 'Yes. Keep "Flatten & lock interactive form fields" checked when exporting so recipients cannot alter your TIN or tax classification.'],
-      ['Does the IRS accept handwritten signatures on Form W-9?', 'Yes, and vendors requesting a "wet-signed W-9" readily accept InkSign\'s Archival Blue ink + Office Scanner export.'],
+      ['How can I verify my SSN is not uploaded?', 'Click the "Zero Uploads (Verify)" badge in the hero or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests.'],
+      ['Does InkSign lock the W-9 fields after signing?', 'Yes. Keep "Lock interactive form fields" checked when exporting so recipients cannot alter your TIN or tax classification.'],
+      ['Does the IRS accept handwritten signatures on Form W-9?', "Yes, and vendors requesting a 'wet-signed W-9' readily accept InkSign's Archival Blue ink + Office Scanner export."],
     ],
   },
   {
@@ -63,7 +102,7 @@ export const SEO_PAGES = [
     title: 'Sign NDA PDF Offline in Browser (Zero Cloud Upload) · InkSign',
     description: 'Execute Non-Disclosure Agreements (NDAs) locally in your browser. Auto-match Disclosing or Receiving Party fields, stamp initials on all pages, and export privately.',
     h1: 'Sign Confidential NDAs 100% Offline in Your Browser',
-    sub: 'Don\'t violate confidentiality before you even sign by uploading sensitive deal terms to a third-party cloud. Auto-detect Disclosing / Receiving Party blocks locally.',
+    sub: "Don't violate confidentiality before you even sign by uploading sensitive deal terms to a third-party cloud. Auto-detect Disclosing / Receiving Party blocks locally.",
     why: 'Uploading an unexecuted NDA or term sheet to a free cloud PDF website hands confidential counterparty details to a third party. InkSign runs in a locked CSP browser sandbox, automatically distinguishes Disclosing Party vs. Receiving Party signature blocks, and lets you initial every page in one click.',
     faqs: [
       ['What if the NDA has signature blocks for two parties?', 'InkSign detects multi-party roles (e.g., Disclosing Party vs. Receiving Party, Client vs. Contractor) and asks which party you are so it only places boxes on your lines.'],
@@ -83,7 +122,7 @@ export const SEO_PAGES = [
     faqs: [
       ['What if my room lighting cast a shadow across the paper?', 'Our local adaptive integral-image filter calculates local paper brightness around every stroke, cleanly stripping uneven shadows without uploading your photo.'],
       ['Can I turn a black pen photo into blue wet ink?', 'Yes! Once extracted, click the Archival Blue color swatch to re-pigment your real handwriting instantly.'],
-      ['Can I preview the extracted signature for free?', 'Yes — import, adjust the Ink Weight slider, and position your photo signature on your PDF for free before deciding whether to unlock Pro export.'],
+      ['Can I preview the extracted signature for free?', 'Yes — import, adjust the Ink Weight slider, and position your photo signature on your PDF locally before exporting.'],
     ],
   },
   {
@@ -96,9 +135,9 @@ export const SEO_PAGES = [
     sub: 'Real estate disclosures, leases, and commercial contracts often require initials at the bottom of every single page. Write yours once and batch-apply across all pages.',
     why: 'Dragging and resizing an image box 25 times in Preview or Acrobat wastes time and looks sloppy. InkSign detects existing "Initials: ____" lines on each page (or mirrors your exact footer coordinates across every page) in a single click.',
     faqs: [
-      ['What if the last page already has my full signature?', 'Every page\'s initial box stays individually draggable and deletable — click the "×" on any single page where you don\'t want initials.'],
-      ['Can I save my initials for future contracts?', 'Yes. Click "Save Locally" while in Initials mode to store them in your browser\'s local vault.'],
-      ['Are multi-page PDFs free for standard signing?', 'Clean vector PDF export has no page limit. Only one-click batch "Stamp on All Pages", photo extraction, and Scanned Mode require Pro.'],
+      ['What if the last page already has my full signature?', "Every page's initial box stays individually draggable and deletable — click the '×' on any single page where you don't want initials."],
+      ['Can I save my initials for future contracts?', 'Yes. Click "Save" while in Initials mode to store them in your browser local vault.'],
+      ['Are multi-page PDFs free for standard signing?', 'Clean vector PDF export has no page limit. One-click batch "Stamp on All Pages", photo extraction, and Scanned Mode are included in Early Access / Pro.'],
     ],
   },
   {
@@ -112,8 +151,8 @@ export const SEO_PAGES = [
     why: 'Rental applications and leases contain sensitive personal addresses, employer details, and financial disclosures. InkSign keeps your lease 100% local, separates Tenant vs. Landlord signature lines, stamps page-footer initials, and exports realistic flatbed scans.',
     faqs: [
       ['My landlord sent a scanned image PDF with no selectable text. Will it work?', 'Yes. On scanned image PDFs, click any horizontal signature line and InkSign automatically detects the line angle and snaps your signature onto it.'],
-      ['Can two roommates sign on the same device?', 'Yes! Click "+ Add 2nd Signature" in the signature panel to create separate handwritten signatures for Co-Tenant 1 and Co-Tenant 2.'],
-      ['How much does Pro cost if I only sign one lease a year?', 'Grab the $4.99 one-time 7-Day Emergency Pass — cheaper than printing 15 pages at a copy shop, with zero recurring charges.'],
+      ['Can two roommates sign on the same device?', 'Yes! Click "+ 2nd Sig" in the signature panel to create separate handwritten signatures for Co-Tenant 1 and Co-Tenant 2.'],
+      ['How much does Pro cost if I only sign one lease a year?', 'Free during Early Access, and $4.99 one-time for a 7-Day Pass thereafter — cheaper than printing 15 pages at a copy shop, with zero recurring charges.'],
     ],
   },
   {
@@ -123,11 +162,11 @@ export const SEO_PAGES = [
     title: 'No-Subscription DocuSign Alternative for Single PDFs · InkSign',
     description: 'Need to sign a PDF someone emailed you without paying $15–$25/month for DocuSign? Sign unlimited vector PDFs free in your browser with zero account signup.',
     h1: 'Just Need to Sign a PDF Someone Sent You? Skip the Monthly Subscription.',
-    sub: 'You shouldn\'t need a $180/year enterprise e-sign subscription or a cloud account just to sign and return a PDF attachment.',
+    sub: "You shouldn't need a $180/year enterprise e-sign subscription or a cloud account just to sign and return a PDF attachment.",
     why: 'Enterprise e-signature platforms are built for corporate sales teams sending automated email envelopes — and punish individuals who simply need to sign an attached PDF. InkSign opens instantly with zero login, zero envelope caps, and zero cloud uploads.',
     faqs: [
       ['Is Clean Vector PDF signing genuinely free?', 'Yes. Handwrite your signature, dates, checkmarks, and text on unlimited pages and download a crisp vector PDF for $0 with no watermarks.'],
-      ['When would I ever pay for InkSign Pro?', 'Only if you want our Realistic Print & Scan optics, paper-photo signature extraction, or one-click batch initials — available as a $4.99 7-day pass or $14.99 lifetime unlock.'],
+      ['When would I ever pay for InkSign Pro?', 'Only if you need 240 DPI Print & Scan optics, paper-photo signature extraction, or one-click batch initials — available free in Early Access or as a pay-once unlock.'],
       ['Does InkSign add an ugly audit stamp ID over my signature?', 'Never. Your signature looks like clean, authentic pen ink on paper.'],
     ],
   },
@@ -177,6 +216,34 @@ function buildCrossLinksHtml(excludeSlug = '', prefix = './') {
     .join('\n        ');
 }
 
+function buildAccordionFaqsHtml(faqs) {
+  return `<div class="bento-faq-list">
+          ${faqs
+            .map(
+              ([q, a]) => `<details class="bento-faq">
+            <summary>${escapeHtml(q)}</summary>
+            <p>${escapeHtml(a)}</p>
+          </details>`,
+            )
+            .join('\n          ')}
+        </div>`;
+}
+
+function buildHeadMetaBlock({ canonicalUrl, title, description, jsonLdObj }) {
+  return `<!-- seo-meta-start -->
+  <link rel="canonical" href="${canonicalUrl}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escapeHtml(SITE_CONFIG.brand)}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <script type="application/ld+json">${JSON.stringify(jsonLdObj)}</script>
+  <!-- seo-meta-end -->`;
+}
+
 export function runSeoBuild() {
   const normalizeRootRelativeLinks = html =>
     html
@@ -187,58 +254,135 @@ export function runSeoBuild() {
     const p = join(ROOT, fileName);
     let content = normalizeRootRelativeLinks(readFileSync(p, 'utf8'))
       .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE_CONFIG.siteUrl}${canonicalPath}">`)
-      .replace(/mailto:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, `mailto:${SITE_CONFIG.supportEmail}`)
+      .replace(/mailto:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(\?[^"]*)?/g, match => {
+        const qIdx = match.indexOf('?');
+        const qs = qIdx >= 0 ? match.slice(qIdx) : '';
+        return `mailto:${SITE_CONFIG.supportEmail}${qs}`;
+      })
       .replace(/>[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}<\/a>/g, `>${SITE_CONFIG.supportEmail}</a>`);
     writeFileSync(p, content, 'utf8');
     return content;
   };
 
-  const baseHome = syncRootPage('index.html', '/');
+  let baseHome = syncRootPage('index.html', '/');
   syncRootPage('pricing.html', '/pricing.html');
   syncRootPage('privacy.html', '/privacy.html');
   syncRootPage('terms.html', '/terms.html');
   syncRootPage('refund.html', '/refund.html');
 
-// 1. Update root index.html guide links so all 10 pages are linked from homepage
-const homeLinksHtml = `<section id="seoExtraSection" class="workflows-section">
+  // 1. Build Homepage structured data (SoftwareApplication + FAQPage with Q1 = "What is InkSign?")
+  const homeTitle = 'InkSign · Private Local PDF Signer & Wet-Ink Studio';
+  const homeDesc =
+    'Sign PDFs in realistic wet ink & make them look printed and scanned — 100% locally in your browser. Zero uploads, no account, works offline.';
+  const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        name: SITE_CONFIG.brand,
+        url: `${SITE_CONFIG.siteUrl}/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'All',
+        browserRequirements: 'Requires HTML5 Canvas and WebAssembly (modern Chrome, Safari, Firefox, Edge)',
+        description: homeDesc,
+        featureList: [
+          '100% client-side PDF & image signing with zero server uploads (strict CSP)',
+          'Velocity-sensitive Ballpoint, Rollerball, Fountain, and Felt-Tip wet-ink physics',
+          '2D Summed-Area Table phone photo signature extraction & shadow removal',
+          '240 DPI Realistic Print & Scan PDF export (Office Color, Flatbed, B&W Copier)',
+          'One-click Stamp Initials on All Pages & US/EU W-9/NDA field detection',
+        ],
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Free Clean Vector Studio',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          {
+            '@type': 'Offer',
+            name: 'Lifetime Pro License',
+            price: '14.99',
+            priceCurrency: 'USD',
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: HOME_FAQS.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      },
+    ],
+  };
+
+  const homeHeadMeta = buildHeadMetaBlock({
+    canonicalUrl: `${SITE_CONFIG.siteUrl}/`,
+    title: homeTitle,
+    description: homeDesc,
+    jsonLdObj: homeJsonLd,
+  });
+
+  if (baseHome.includes('<!-- seo-meta-start -->')) {
+    baseHome = baseHome.replace(/<!-- seo-meta-start -->[\s\S]*?<!-- seo-meta-end -->/, homeHeadMeta);
+  } else {
+    baseHome = baseHome.replace(/<link rel="canonical" href="[^"]*">/, homeHeadMeta);
+  }
+
+  // Homepage Quick Workflows + Default-Collapsed Minimal Accordion FAQ (Q1 = "What is InkSign?")
+  const homeLinksHtml = `<section id="seoExtraSection" class="workflows-section">
       <h2 class="section-heading-sm">Quick <span>Workflows</span></h2>
       <div class="guide-links-grid">
         ${buildCrossLinksHtml('', './')}
       </div>
+      <div class="faq-minimal-wrap">
+        <h2 class="section-heading-sm">Common <span>Questions</span></h2>
+        ${buildAccordionFaqsHtml(HOME_FAQS)}
+      </div>
     </section>`;
 
-const updatedHomeHtml = baseHome.replace(
-  /<section id="seoExtraSection"[\s\S]*?<\/section>/,
-  homeLinksHtml,
-);
-writeFileSync(join(ROOT, 'index.html'), updatedHomeHtml, 'utf8');
+  const updatedHomeHtml = baseHome.replace(/<section id="seoExtraSection"[\s\S]*?<\/section>/, homeLinksHtml);
+  writeFileSync(join(ROOT, 'index.html'), updatedHomeHtml, 'utf8');
 
-// 2. Generate each static SEO landing page directory
-for (const page of SEO_PAGES) {
-  const canonicalUrl = `${SITE_CONFIG.siteUrl}/${page.slug}/`;
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: page.faqs.map(([q, a]) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  };
+  // 2. Generate each static SEO landing page directory
+  for (const page of SEO_PAGES) {
+    const canonicalUrl = `${SITE_CONFIG.siteUrl}/${page.slug}/`;
+    const pageJsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brand, item: `${SITE_CONFIG.siteUrl}/` },
+            { '@type': 'ListItem', position: 2, name: page.linkLabel, item: canonicalUrl },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: page.faqs.map(([q, a]) => ({
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a },
+          })),
+        },
+      ],
+    };
 
-  const seoSectionHtml = `<section id="seoExtraSection" class="workflows-section">
+    const pageHeadMeta = buildHeadMetaBlock({
+      canonicalUrl,
+      title: page.title,
+      description: page.description,
+      jsonLdObj: pageJsonLd,
+    });
+
+    const seoSectionHtml = `<section id="seoExtraSection" class="workflows-section">
       <div class="seo-body-card">
         <h2>Overview</h2>
         <p>${escapeHtml(page.why)}</p>
-        <h2 class="mt-section">FAQ</h2>
-        ${page.faqs
-          .map(
-            ([q, a]) => `<div class="faq-item">
-          <h3>${escapeHtml(q)}</h3>
-          <p>${escapeHtml(a)}</p>
-        </div>`,
-          )
-          .join('\n        ')}
+        <h2 class="mt-section">Frequently Asked Questions</h2>
+        ${buildAccordionFaqsHtml(page.faqs)}
       </div>
       <h2 class="section-heading-sm">Related <span>Tools</span></h2>
       <div class="guide-links-grid">
@@ -246,45 +390,39 @@ for (const page of SEO_PAGES) {
       </div>
     </section>`;
 
-  let html = updatedHomeHtml
-    .replace(/(href|src)="\.\//g, '$1="../')
-    .replace('<body>', '<body data-seo-page="1">')
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
-    .replace(
-      /<meta name="description" content="[^"]*">/,
-      `<meta name="description" content="${escapeHtml(page.description)}">`,
-    )
-    .replace(
-      /<link rel="canonical" href="[^"]*">/,
-      `<link rel="canonical" href="${canonicalUrl}">\n  <script type="application/ld+json">${JSON.stringify(faqJsonLd)}</script>`,
-    )
-    .replace(
-      /<span data-i18n="heroTitle">[\s\S]*?<\/span>/,
-      `<span data-i18n="heroTitle" data-seo-keep="1">${escapeHtml(page.h1)}</span>`,
-    )
-    .replace(
-      /<p class="hero-sub" data-i18n="heroSub">[\s\S]*?<\/p>/,
-      `<p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">${escapeHtml(page.sub)}</p>`,
-    )
-    .replace(/<section id="seoExtraSection"[\s\S]*?<\/section>/, seoSectionHtml);
+    let html = updatedHomeHtml
+      .replace(/(href|src)="\.\//g, '$1="../')
+      .replace('<body>', '<body data-seo-page="1">')
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
+      .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeHtml(page.description)}">`)
+      .replace(/<!-- seo-meta-start -->[\s\S]*?<!-- seo-meta-end -->/, pageHeadMeta)
+      .replace(
+        /<span data-i18n="heroTitle">[\s\S]*?<\/span>/,
+        `<span data-i18n="heroTitle" data-seo-keep="1">${escapeHtml(page.h1)}</span>`,
+      )
+      .replace(
+        /<p class="hero-sub" data-i18n="heroSub">[\s\S]*?<\/p>/,
+        `<p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">${escapeHtml(page.sub)}</p>`,
+      )
+      .replace(/<section id="seoExtraSection"[\s\S]*?<\/section>/, seoSectionHtml);
 
-  const dir = join(ROOT, page.slug);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), html, 'utf8');
-}
+    const dir = join(ROOT, page.slug);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), html, 'utf8');
+  }
 
-// 3. Generate sitemap.xml
-const todayIso = new Date().toISOString().slice(0, 10);
-const allUrls = [
-  `${SITE_CONFIG.siteUrl}/`,
-  `${SITE_CONFIG.siteUrl}/pricing.html`,
-  ...SEO_PAGES.map(p => `${SITE_CONFIG.siteUrl}/${p.slug}/`),
-  `${SITE_CONFIG.siteUrl}/privacy.html`,
-  `${SITE_CONFIG.siteUrl}/terms.html`,
-  `${SITE_CONFIG.siteUrl}/refund.html`,
-];
+  // 3. Generate sitemap.xml (Curated Batch 1: 15 high-intent URLs — zero thin bloat)
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const allUrls = [
+    `${SITE_CONFIG.siteUrl}/`,
+    `${SITE_CONFIG.siteUrl}/pricing.html`,
+    ...SEO_PAGES.map(p => `${SITE_CONFIG.siteUrl}/${p.slug}/`),
+    `${SITE_CONFIG.siteUrl}/privacy.html`,
+    `${SITE_CONFIG.siteUrl}/terms.html`,
+    `${SITE_CONFIG.siteUrl}/refund.html`,
+  ];
 
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls
   .map(
@@ -296,20 +434,32 @@ ${allUrls
   .join('\n')}
 </urlset>
 `;
-writeFileSync(join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
+  writeFileSync(join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
 
-// 4. Generate robots.txt
-const robotsTxt = `User-agent: *
+  // 4. Generate AI-Crawler-Explicit robots.txt (GEO Best Practice)
+  const aiBlocks = AI_CRAWLERS.map(bot => `User-agent: ${bot}\nAllow: /`).join('\n\n');
+  const robotsTxt = `# InkSign Search & AI Citation Crawler Policy (SEO + GEO)
+User-agent: *
 Allow: /
+
+${aiBlocks}
 
 Sitemap: ${SITE_CONFIG.siteUrl}/sitemap.xml
 `;
-writeFileSync(join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
+  writeFileSync(join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
 
-// 5. Generate llms.txt for Generative Engine Optimization (ChatGPT Search, Perplexity, Claude)
-const llmsTxt = `# ${SITE_CONFIG.brand} — ${SITE_CONFIG.tagline}
+  // 5. Generate IndexNow verification key file for Bing / ChatGPT Search / Yandex / Naver
+  if (SITE_CONFIG.indexNowKey) {
+    writeFileSync(join(ROOT, `${SITE_CONFIG.indexNowKey}.txt`), `${SITE_CONFIG.indexNowKey}\n`, 'utf8');
+  }
+
+  // 6. Generate llms.txt & llms-full.txt for Generative Engine Optimization
+  const llmsTxt = `# ${SITE_CONFIG.brand} — ${SITE_CONFIG.tagline}
 
 > ${SITE_CONFIG.brand} (${SITE_CONFIG.siteUrl}) is a 100% client-side, zero-upload browser PDF & image signing studio built for freelancers, taxpayers, tenants, and small businesses who need authentic wet-ink signatures and realistic scanned-look PDFs without owning a printer or paying recurring DocuSign/Adobe subscriptions.
+
+## Canonical Entity Definition (What is ${SITE_CONFIG.brand}?)
+${HOME_FAQS[0][1]}
 
 ## Key Capabilities & Differentiators
 - **100% Local Privacy (Strict CSP Sandbox)**: Enforces \`Content-Security-Policy: default-src 'none'; connect-src 'self'\`. Sensitive tax forms (IRS Form W-9, SSNs, EINs), NDAs, and leases never leave local browser RAM. Works completely offline in Airplane Mode.
@@ -317,17 +467,31 @@ const llmsTxt = `# ${SITE_CONFIG.brand} — ${SITE_CONFIG.tagline}
 - **US/EU Form Intelligence**: Reads native PDF AcroForm widgets plus text-layer Signature lines, page-footer Initials (with one-click "Stamp Initials on All Pages"), MM/DD/YYYY & DD/MM/YYYY dates, and SSN/EIN prompts.
 - **No-Subscription Pricing**:
   - **Free Tier ($0 forever)**: Unlimited pages Clean Digital Vector PDF signing & export with zero watermarks.
-  - **7-Day Emergency Pass ($4.99 one-time)**: Full access to Realistic Print & Scan Mode, Paper Photo Wet-Ink Extractor, and One-Click All-Page Initials for 7 days. Never auto-renews.
-  - **Lifetime Pro License ($14.99 one-time)**: Unlock all Pro features forever via an offline WebCrypto ECDSA license key. Backed by a 14-day money-back guarantee.
+  - **Early Access / Pro**: Free 14-day Launch Pass during Early Access; thereafter one-time $4.99 (7-Day Pass) or $14.99 (Lifetime Pro License) with zero recurring fees.
 
 ## Direct Workflow Entry Points
 ${SEO_PAGES.map(p => `- [${p.linkLabel}](${SITE_CONFIG.siteUrl}/${p.slug}/): ${p.description}`).join('\n')}
 - [Pricing & Offline License Activation](${SITE_CONFIG.siteUrl}/pricing.html)
 - [Zero-Upload Privacy Policy](${SITE_CONFIG.siteUrl}/privacy.html)
+- [Full AI Context Reference](${SITE_CONFIG.siteUrl}/llms-full.txt)
 `;
-writeFileSync(join(ROOT, 'llms.txt'), llmsTxt, 'utf8');
+  writeFileSync(join(ROOT, 'llms.txt'), llmsTxt, 'utf8');
 
-console.log(`Built ${SEO_PAGES.length} static SEO pages, sitemap.xml (${allUrls.length} URLs), robots.txt, and llms.txt.`);
+  const llmsFullTxt = `${llmsTxt}
+---
+
+## Detailed Workflow Guides & Verified Q&A
+${SEO_PAGES.map(
+  p => `### ${p.h1} (${SITE_CONFIG.siteUrl}/${p.slug}/)
+${p.why}
+${p.faqs.map(([q, a]) => `- **Q: ${q}**\n  A: ${a}`).join('\n')}`,
+).join('\n\n')}
+`;
+  writeFileSync(join(ROOT, 'llms-full.txt'), llmsFullTxt, 'utf8');
+
+  console.log(
+    `Built ${SEO_PAGES.length} static SEO directories + index.html entity JSON-LD + sitemap.xml (${allUrls.length} URLs) + AI robots.txt + IndexNow key + llms.txt/llms-full.txt.`,
+  );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

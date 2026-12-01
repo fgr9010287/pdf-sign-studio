@@ -1,11 +1,16 @@
-// Centralized brand, domain, pricing, and Creem checkout configuration.
-// Replace SITE_URL, SUPPORT_EMAIL, and checkoutUrl values in one place once your live domain & Creem links are ready.
+// Centralized brand, domain, billing mode, pricing, and IndexNow configuration.
+// Switch `billingMode` from 'early_access' to 'live' once your Creem / Lemon Squeezy checkout links are approved.
 
 export const SITE_CONFIG = {
   brand: 'InkSign',
   tagline: 'Private Wet-Ink & Scanned-Look PDF Signer',
   siteUrl: 'https://snaptool.ggff.net',
   supportEmail: 'jiangtch@live.cn',
+  // 'early_access': zero dead checkout links; lets early users unlock a free 14-day Launch Pass + join the 50%-off Pro waitlist.
+  // 'live': switches Pro modal & pricing.html to real Creem / MoR paid checkout links.
+  billingMode: 'early_access',
+  earlyAccessDays: 14,
+  indexNowKey: '7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a',
   creem: {
     pass7dUrl: 'https://www.creem.io/payment/inksign-7d-pass',
     lifetimeUrl: 'https://www.creem.io/payment/inksign-lifetime',
@@ -25,3 +30,11 @@ export const SITE_CONFIG = {
     },
   },
 };
+
+export function buildWaitlistMailto(email = SITE_CONFIG.supportEmail) {
+  const subject = encodeURIComponent('InkSign Pro Waitlist — 50% Launch Discount');
+  const body = encodeURIComponent(
+    'Hi,\n\nPlease notify me when InkSign Lifetime Pro checkout opens and send my 50% early-supporter discount link.\n\nUse case (optional): ',
+  );
+  return `mailto:${email}?subject=${subject}&body=${body}`;
+}

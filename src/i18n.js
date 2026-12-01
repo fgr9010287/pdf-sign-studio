@@ -6,7 +6,7 @@ export const COPY = {
   privacyBadge: 'Zero Uploads (Verify)',
   reopen: 'Open Another',
   unlockProBtn: 'Unlock Pro',
-  proActiveBtn: tier => (tier === '7d' ? '✦ Pro (7d)' : '✦ Pro'),
+  proActiveBtn: tier => (tier === 'ea' ? '✦ Early Access' : tier === '7d' ? '✦ Pro (7d)' : '✦ Pro'),
   heroTitle: 'Privacy-First Wet-Ink PDF Signer',
   heroSub: 'All signing, shadow removal, and realistic scanner rendering happen locally on your device.',
   dropTitle: 'Click to choose a file or drag and drop here',
@@ -150,5 +150,6 @@ export const COPY = {
   licenseInvalidFormat: 'Invalid key format (keys start with INKSIGN1).',
   licenseBadSig: 'Invalid license signature. Check your copied key.',
   licenseExpired: 'This 7-Day Pass has expired.',
-  licenseSuccess: tier => (tier === '7d' ? '7-Day Pass activated!' : 'Lifetime Pro unlocked!'),
+  licenseSuccess: tier =>
+    tier === 'ea' ? 'Early Access unlocked!' : tier === '7d' ? '7-Day Pass activated!' : 'Lifetime Pro unlocked!',
 };

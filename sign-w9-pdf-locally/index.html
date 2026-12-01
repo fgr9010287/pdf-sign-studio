@@ -7,8 +7,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Fill out and wet-sign IRS Form W-9 100% locally in your browser without uploading your Social Security Number (SSN) or EIN to cloud servers.">
   <title>Fill &amp; Sign IRS Form W-9 Locally in Browser (Zero Upload) · InkSign</title>
+  <!-- seo-meta-start -->
   <link rel="canonical" href="https://snaptool.ggff.net/sign-w9-pdf-locally/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I verify my SSN is not uploaded?","acceptedAnswer":{"@type":"Answer","text":"Click the green \"Verify Zero-Upload\" badge in the top bar or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests."}},{"@type":"Question","name":"Does InkSign lock the W-9 fields after signing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keep \"Flatten & lock interactive form fields\" checked when exporting so recipients cannot alter your TIN or tax classification."}},{"@type":"Question","name":"Does the IRS accept handwritten signatures on Form W-9?","acceptedAnswer":{"@type":"Answer","text":"Yes, and vendors requesting a \"wet-signed W-9\" readily accept InkSign's Archival Blue ink + Office Scanner export."}}]}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkSign">
+  <meta property="og:title" content="Fill &amp; Sign IRS Form W-9 Locally in Browser (Zero Upload) · InkSign">
+  <meta property="og:description" content="Fill out and wet-sign IRS Form W-9 100% locally in your browser without uploading your Social Security Number (SSN) or EIN to cloud servers.">
+  <meta property="og:url" content="https://snaptool.ggff.net/sign-w9-pdf-locally/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Fill &amp; Sign IRS Form W-9 Locally in Browser (Zero Upload) · InkSign">
+  <meta name="twitter:description" content="Fill out and wet-sign IRS Form W-9 100% locally in your browser without uploading your Social Security Number (SSN) or EIN to cloud servers.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"InkSign","item":"https://snaptool.ggff.net/"},{"@type":"ListItem","position":2,"name":"Fill & Sign Form W-9 Locally","item":"https://snaptool.ggff.net/sign-w9-pdf-locally/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I verify my SSN is not uploaded?","acceptedAnswer":{"@type":"Answer","text":"Click the \"Zero Uploads (Verify)\" badge in the hero or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests."}},{"@type":"Question","name":"Does InkSign lock the W-9 fields after signing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keep \"Lock interactive form fields\" checked when exporting so recipients cannot alter your TIN or tax classification."}},{"@type":"Question","name":"Does the IRS accept handwritten signatures on Form W-9?","acceptedAnswer":{"@type":"Answer","text":"Yes, and vendors requesting a 'wet-signed W-9' readily accept InkSign's Archival Blue ink + Office Scanner export."}}]}]}</script>
+  <!-- seo-meta-end -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../style.css">
@@ -124,18 +134,20 @@
       <div class="seo-body-card">
         <h2>Overview</h2>
         <p>IRS Form W-9 contains your full Legal Name, Address, and 9-digit SSN or EIN — everything needed for identity theft. Uploading a W-9 to cloud PDF wrappers exposes you to server breaches. InkSign parses interactive W-9 AcroForm fields locally, lets you flatten fields against tampering, and exports with zero outbound network requests.</p>
-        <h2 class="mt-section">FAQ</h2>
-        <div class="faq-item">
-          <h3>How can I verify my SSN is not uploaded?</h3>
-          <p>Click the green &quot;Verify Zero-Upload&quot; badge in the top bar or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Does InkSign lock the W-9 fields after signing?</h3>
-          <p>Yes. Keep &quot;Flatten &amp; lock interactive form fields&quot; checked when exporting so recipients cannot alter your TIN or tax classification.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Does the IRS accept handwritten signatures on Form W-9?</h3>
-          <p>Yes, and vendors requesting a &quot;wet-signed W-9&quot; readily accept InkSign's Archival Blue ink + Office Scanner export.</p>
+        <h2 class="mt-section">Frequently Asked Questions</h2>
+        <div class="bento-faq-list">
+          <details class="bento-faq">
+            <summary>How can I verify my SSN is not uploaded?</summary>
+            <p>Click the &quot;Zero Uploads (Verify)&quot; badge in the hero or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Does InkSign lock the W-9 fields after signing?</summary>
+            <p>Yes. Keep &quot;Lock interactive form fields&quot; checked when exporting so recipients cannot alter your TIN or tax classification.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Does the IRS accept handwritten signatures on Form W-9?</summary>
+            <p>Yes, and vendors requesting a 'wet-signed W-9' readily accept InkSign's Archival Blue ink + Office Scanner export.</p>
+          </details>
         </div>
       </div>
       <h2 class="section-heading-sm">Related <span>Tools</span></h2>
@@ -365,6 +377,16 @@
         </div>
         <div class="scan-preview-stage">
           <canvas id="scanPreviewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="proEarlyAccessBox" class="ea-launch-box" hidden>
+        <div class="ea-launch-tag">EARLY ACCESS · LAUNCH PREVIEW</div>
+        <h4 class="ea-launch-title">Pro Features Are Free During Early Access</h4>
+        <p class="ea-launch-desc">Paid checkout ($4.99 7-Day Pass · $14.99 Lifetime) opens soon. Unlock Realistic Print &amp; Scan, Photo Ink Extractor &amp; All-Page Initials free on this browser today — or join the waitlist to lock 50% off Lifetime Pro.</p>
+        <div class="ea-launch-actions">
+          <button type="button" id="unlockEarlyAccessBtn" class="btn-primary">Unlock Free Early Access →</button>
+          <a id="joinWaitlistBtn" href="mailto:jiangtch@live.cn" class="btn-tool">Join Pro Waitlist (50% Off)</a>
         </div>
       </div>
 

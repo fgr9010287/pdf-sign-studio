@@ -7,8 +7,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Sign residential or commercial lease PDFs without a printer. Auto-detect Tenant vs. Landlord lines, initial every page, and export a clean or scanned-look PDF privately.">
   <title>Sign &amp; Initial Rental Lease Agreement PDF Locally · InkSign</title>
+  <!-- seo-meta-start -->
   <link rel="canonical" href="https://snaptool.ggff.net/sign-lease-agreement-pdf/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My landlord sent a scanned image PDF with no selectable text. Will it work?","acceptedAnswer":{"@type":"Answer","text":"Yes. On scanned image PDFs, click any horizontal signature line and InkSign automatically detects the line angle and snaps your signature onto it."}},{"@type":"Question","name":"Can two roommates sign on the same device?","acceptedAnswer":{"@type":"Answer","text":"Yes! Click \"+ Add 2nd Signature\" in the signature panel to create separate handwritten signatures for Co-Tenant 1 and Co-Tenant 2."}},{"@type":"Question","name":"How much does Pro cost if I only sign one lease a year?","acceptedAnswer":{"@type":"Answer","text":"Grab the $4.99 one-time 7-Day Emergency Pass — cheaper than printing 15 pages at a copy shop, with zero recurring charges."}}]}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkSign">
+  <meta property="og:title" content="Sign &amp; Initial Rental Lease Agreement PDF Locally · InkSign">
+  <meta property="og:description" content="Sign residential or commercial lease PDFs without a printer. Auto-detect Tenant vs. Landlord lines, initial every page, and export a clean or scanned-look PDF privately.">
+  <meta property="og:url" content="https://snaptool.ggff.net/sign-lease-agreement-pdf/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sign &amp; Initial Rental Lease Agreement PDF Locally · InkSign">
+  <meta name="twitter:description" content="Sign residential or commercial lease PDFs without a printer. Auto-detect Tenant vs. Landlord lines, initial every page, and export a clean or scanned-look PDF privately.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"InkSign","item":"https://snaptool.ggff.net/"},{"@type":"ListItem","position":2,"name":"Sign Rental Lease PDF","item":"https://snaptool.ggff.net/sign-lease-agreement-pdf/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My landlord sent a scanned image PDF with no selectable text. Will it work?","acceptedAnswer":{"@type":"Answer","text":"Yes. On scanned image PDFs, click any horizontal signature line and InkSign automatically detects the line angle and snaps your signature onto it."}},{"@type":"Question","name":"Can two roommates sign on the same device?","acceptedAnswer":{"@type":"Answer","text":"Yes! Click \"+ 2nd Sig\" in the signature panel to create separate handwritten signatures for Co-Tenant 1 and Co-Tenant 2."}},{"@type":"Question","name":"How much does Pro cost if I only sign one lease a year?","acceptedAnswer":{"@type":"Answer","text":"Free during Early Access, and $4.99 one-time for a 7-Day Pass thereafter — cheaper than printing 15 pages at a copy shop, with zero recurring charges."}}]}]}</script>
+  <!-- seo-meta-end -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../style.css">
@@ -124,18 +134,20 @@
       <div class="seo-body-card">
         <h2>Overview</h2>
         <p>Rental applications and leases contain sensitive personal addresses, employer details, and financial disclosures. InkSign keeps your lease 100% local, separates Tenant vs. Landlord signature lines, stamps page-footer initials, and exports realistic flatbed scans.</p>
-        <h2 class="mt-section">FAQ</h2>
-        <div class="faq-item">
-          <h3>My landlord sent a scanned image PDF with no selectable text. Will it work?</h3>
-          <p>Yes. On scanned image PDFs, click any horizontal signature line and InkSign automatically detects the line angle and snaps your signature onto it.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can two roommates sign on the same device?</h3>
-          <p>Yes! Click &quot;+ Add 2nd Signature&quot; in the signature panel to create separate handwritten signatures for Co-Tenant 1 and Co-Tenant 2.</p>
-        </div>
-        <div class="faq-item">
-          <h3>How much does Pro cost if I only sign one lease a year?</h3>
-          <p>Grab the $4.99 one-time 7-Day Emergency Pass — cheaper than printing 15 pages at a copy shop, with zero recurring charges.</p>
+        <h2 class="mt-section">Frequently Asked Questions</h2>
+        <div class="bento-faq-list">
+          <details class="bento-faq">
+            <summary>My landlord sent a scanned image PDF with no selectable text. Will it work?</summary>
+            <p>Yes. On scanned image PDFs, click any horizontal signature line and InkSign automatically detects the line angle and snaps your signature onto it.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Can two roommates sign on the same device?</summary>
+            <p>Yes! Click &quot;+ 2nd Sig&quot; in the signature panel to create separate handwritten signatures for Co-Tenant 1 and Co-Tenant 2.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>How much does Pro cost if I only sign one lease a year?</summary>
+            <p>Free during Early Access, and $4.99 one-time for a 7-Day Pass thereafter — cheaper than printing 15 pages at a copy shop, with zero recurring charges.</p>
+          </details>
         </div>
       </div>
       <h2 class="section-heading-sm">Related <span>Tools</span></h2>
@@ -365,6 +377,16 @@
         </div>
         <div class="scan-preview-stage">
           <canvas id="scanPreviewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="proEarlyAccessBox" class="ea-launch-box" hidden>
+        <div class="ea-launch-tag">EARLY ACCESS · LAUNCH PREVIEW</div>
+        <h4 class="ea-launch-title">Pro Features Are Free During Early Access</h4>
+        <p class="ea-launch-desc">Paid checkout ($4.99 7-Day Pass · $14.99 Lifetime) opens soon. Unlock Realistic Print &amp; Scan, Photo Ink Extractor &amp; All-Page Initials free on this browser today — or join the waitlist to lock 50% off Lifetime Pro.</p>
+        <div class="ea-launch-actions">
+          <button type="button" id="unlockEarlyAccessBtn" class="btn-primary">Unlock Free Early Access →</button>
+          <a id="joinWaitlistBtn" href="mailto:jiangtch@live.cn" class="btn-tool">Join Pro Waitlist (50% Off)</a>
         </div>
       </div>
 

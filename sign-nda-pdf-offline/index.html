@@ -7,8 +7,18 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Execute Non-Disclosure Agreements (NDAs) locally in your browser. Auto-match Disclosing or Receiving Party fields, stamp initials on all pages, and export privately.">
   <title>Sign NDA PDF Offline in Browser (Zero Cloud Upload) · InkSign</title>
+  <!-- seo-meta-start -->
   <link rel="canonical" href="https://snaptool.ggff.net/sign-nda-pdf-offline/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if the NDA has signature blocks for two parties?","acceptedAnswer":{"@type":"Answer","text":"InkSign detects multi-party roles (e.g., Disclosing Party vs. Receiving Party, Client vs. Contractor) and asks which party you are so it only places boxes on your lines."}},{"@type":"Question","name":"Can I initial every page of a multi-page NDA at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select \"+ Initials\", write your initials once, and click \"Stamp Initials on All Pages\"."}},{"@type":"Question","name":"Is an account required?","acceptedAnswer":{"@type":"Answer","text":"Zero accounts, zero email signups, and zero cloud retention."}}]}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InkSign">
+  <meta property="og:title" content="Sign NDA PDF Offline in Browser (Zero Cloud Upload) · InkSign">
+  <meta property="og:description" content="Execute Non-Disclosure Agreements (NDAs) locally in your browser. Auto-match Disclosing or Receiving Party fields, stamp initials on all pages, and export privately.">
+  <meta property="og:url" content="https://snaptool.ggff.net/sign-nda-pdf-offline/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sign NDA PDF Offline in Browser (Zero Cloud Upload) · InkSign">
+  <meta name="twitter:description" content="Execute Non-Disclosure Agreements (NDAs) locally in your browser. Auto-match Disclosing or Receiving Party fields, stamp initials on all pages, and export privately.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"InkSign","item":"https://snaptool.ggff.net/"},{"@type":"ListItem","position":2,"name":"Sign NDA Offline in Browser","item":"https://snaptool.ggff.net/sign-nda-pdf-offline/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if the NDA has signature blocks for two parties?","acceptedAnswer":{"@type":"Answer","text":"InkSign detects multi-party roles (e.g., Disclosing Party vs. Receiving Party, Client vs. Contractor) and asks which party you are so it only places boxes on your lines."}},{"@type":"Question","name":"Can I initial every page of a multi-page NDA at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select \"+ Initials\", write your initials once, and click \"Stamp Initials on All Pages\"."}},{"@type":"Question","name":"Is an account required?","acceptedAnswer":{"@type":"Answer","text":"Zero accounts, zero email signups, and zero cloud retention."}}]}]}</script>
+  <!-- seo-meta-end -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../style.css">
@@ -124,18 +134,20 @@
       <div class="seo-body-card">
         <h2>Overview</h2>
         <p>Uploading an unexecuted NDA or term sheet to a free cloud PDF website hands confidential counterparty details to a third party. InkSign runs in a locked CSP browser sandbox, automatically distinguishes Disclosing Party vs. Receiving Party signature blocks, and lets you initial every page in one click.</p>
-        <h2 class="mt-section">FAQ</h2>
-        <div class="faq-item">
-          <h3>What if the NDA has signature blocks for two parties?</h3>
-          <p>InkSign detects multi-party roles (e.g., Disclosing Party vs. Receiving Party, Client vs. Contractor) and asks which party you are so it only places boxes on your lines.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can I initial every page of a multi-page NDA at once?</h3>
-          <p>Yes. Select &quot;+ Initials&quot;, write your initials once, and click &quot;Stamp Initials on All Pages&quot;.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Is an account required?</h3>
-          <p>Zero accounts, zero email signups, and zero cloud retention.</p>
+        <h2 class="mt-section">Frequently Asked Questions</h2>
+        <div class="bento-faq-list">
+          <details class="bento-faq">
+            <summary>What if the NDA has signature blocks for two parties?</summary>
+            <p>InkSign detects multi-party roles (e.g., Disclosing Party vs. Receiving Party, Client vs. Contractor) and asks which party you are so it only places boxes on your lines.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Can I initial every page of a multi-page NDA at once?</summary>
+            <p>Yes. Select &quot;+ Initials&quot;, write your initials once, and click &quot;Stamp Initials on All Pages&quot;.</p>
+          </details>
+          <details class="bento-faq">
+            <summary>Is an account required?</summary>
+            <p>Zero accounts, zero email signups, and zero cloud retention.</p>
+          </details>
         </div>
       </div>
       <h2 class="section-heading-sm">Related <span>Tools</span></h2>
@@ -365,6 +377,16 @@
         </div>
         <div class="scan-preview-stage">
           <canvas id="scanPreviewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="proEarlyAccessBox" class="ea-launch-box" hidden>
+        <div class="ea-launch-tag">EARLY ACCESS · LAUNCH PREVIEW</div>
+        <h4 class="ea-launch-title">Pro Features Are Free During Early Access</h4>
+        <p class="ea-launch-desc">Paid checkout ($4.99 7-Day Pass · $14.99 Lifetime) opens soon. Unlock Realistic Print &amp; Scan, Photo Ink Extractor &amp; All-Page Initials free on this browser today — or join the waitlist to lock 50% off Lifetime Pro.</p>
+        <div class="ea-launch-actions">
+          <button type="button" id="unlockEarlyAccessBtn" class="btn-primary">Unlock Free Early Access →</button>
+          <a id="joinWaitlistBtn" href="mailto:jiangtch@live.cn" class="btn-tool">Join Pro Waitlist (50% Off)</a>
         </div>
       </div>
 

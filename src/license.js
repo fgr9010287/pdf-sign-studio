@@ -1,7 +1,8 @@
-// 100% Offline Cryptographic License Verifier (WebCrypto ECDSA P-256 + SHA-256)
+// 100% Offline Cryptographic License Verifier (WebCrypto ECDSA P-256 + SHA-256) + Launch Early-Access Pass
 // Zero network calls, zero third-party dependencies, works inside strict `connect-src 'self'` CSP.
 
 const LICENSE_STORAGE_KEY = 'inksign.pro.license.v1';
+const EARLY_ACCESS_STORAGE_KEY = 'inksign.pro.early_access.v1';
 
 // Default public key JWK (paired with `scripts/license-tool.mjs`; replace via `npm run license:keygen` for production)
 export const DEFAULT_PUBLIC_JWK = {
@@ -90,21 +91,37 @@ export async function verifyLicenseToken(rawToken, publicJwk = DEFAULT_PUBLIC_JW
 }
 
 export async function loadActiveLicense(publicJwk = DEFAULT_PUBLIC_JWK) {
+  const nowSec = Math.floor(Date.now() / 1000);
   try {
     const saved = globalThis.localStorage?.getItem(LICENSE_STORAGE_KEY);
-    if (!saved) return { active: false };
-    const res = await verifyLicenseToken(saved, publicJwk);
-    if (!res.valid) {
+    if (saved) {
+      const res = await verifyLicenseToken(saved, publicJwk, nowSec);
+      if (res.valid) {
+        return {
+          active: true,
+          tier: res.tier,
+          exp: res.exp,
+          id: res.id,
+          token: res.token,
+        };
+      }
       if (res.reason === 'EXPIRED') return { active: false, expired: true };
-      return { active: false };
     }
-    return {
-      active: true,
-      tier: res.tier,
-      exp: res.exp,
-      id: res.id,
-      token: res.token,
-    };
+
+    const eaRaw = globalThis.localStorage?.getItem(EARLY_ACCESS_STORAGE_KEY);
+    if (eaRaw) {
+      const ea = JSON.parse(eaRaw);
+      if (ea && ea.exp > nowSec) {
+        return {
+          active: true,
+          tier: 'ea',
+          exp: ea.exp,
+          id: 'early-access',
+          token: '',
+        };
+      }
+    }
+    return { active: false };
   } catch {
     return { active: false };
   }
@@ -119,8 +136,37 @@ export async function activateLicenseToken(rawToken, publicJwk = DEFAULT_PUBLIC_
   return res;
 }
 
+export function grantEarlyAccessPass(days = 14) {
+  const exp = Math.floor(Date.now() / 1000) + Math.round(days * 86400);
+  try {
+    globalThis.localStorage?.setItem(EARLY_ACCESS_STORAGE_KEY, JSON.stringify({ v: 1, exp }));
+  } catch {}
+  return { valid: true, tier: 'ea', exp };
+}
+
+export async function consumeUrlLicenseParam(publicJwk = DEFAULT_PUBLIC_JWK) {
+  try {
+    if (!globalThis.location?.search) return null;
+    const params = new URLSearchParams(globalThis.location.search);
+    const candidate = params.get('license') || params.get('key');
+    if (!candidate) return null;
+    const res = await activateLicenseToken(candidate, publicJwk);
+    if (res.valid && globalThis.history?.replaceState) {
+      params.delete('license');
+      params.delete('key');
+      const qs = params.toString();
+      const cleanUrl = globalThis.location.pathname + (qs ? `?${qs}` : '') + globalThis.location.hash;
+      globalThis.history.replaceState(null, '', cleanUrl);
+    }
+    return res;
+  } catch {
+    return null;
+  }
+}
+
 export function clearSavedLicense() {
   try {
     globalThis.localStorage?.removeItem(LICENSE_STORAGE_KEY);
+    globalThis.localStorage?.removeItem(EARLY_ACCESS_STORAGE_KEY);
   } catch {}
 }
