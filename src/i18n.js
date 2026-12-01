@@ -8,7 +8,7 @@ export const COPY = {
   unlockProBtn: 'Unlock Pro',
   proActiveBtn: tier => (tier === 'ea' ? '✦ Early Access' : tier === '7d' ? '✦ Pro (7d)' : '✦ Pro'),
   heroTitle: 'Privacy-First Wet-Ink PDF Signer',
-  heroSub: 'All signing, shadow removal, and realistic scanner rendering happen locally on your device.',
+  heroSub: 'Sign PDF files in realistic wet ink, strip paper-photo shadows, and export 240 DPI scanned PDFs locally on your device.',
   dropTitle: 'Click to choose a file or drag and drop here',
   dropSub: 'PDF or Image · Your files never leave your device.',
   dropSubTouch: 'Tap to choose a PDF or image · 100% local on your device.',

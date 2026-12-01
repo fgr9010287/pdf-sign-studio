@@ -54,8 +54,8 @@ export const SEO_PAGES = [
     slug: 'wet-signature-pdf',
     linkLabel: 'Wet-Ink Signature Without a Printer',
     eyebrow: 'Beat the Wet-Signature Trap · Zero Printer Needed',
-    title: 'Wet Signature PDF Online (No Printer, 100% Local) · InkSign',
-    description: 'Create an authentic wet-ink signature on any PDF without printing or scanning. Extract your real pen signature from scrap paper and export with 240 DPI scanner optics locally.',
+    title: 'Wet Signature PDF Online (No Printer, Local) · InkSign',
+    description: 'Create an authentic wet-ink signature on any PDF without a printer. Extract your real pen signature from scrap paper and export at 240 DPI locally.',
     h1: 'Add a Realistic Wet-Ink Signature to Any PDF — Without a Printer',
     sub: 'Bank, law firm, or compliance team rejected a typed digital font? Snap a photo of your real ballpoint signature on scrap paper, stamp it locally, and export with realistic scanner paper grain.',
     why: 'Stubborn banks, mortgage lenders, and administrative offices frequently reject clean cursive fonts or digital signature blocks, forcing people without home printers to drive to FedEx or Staples. InkSign removes phone shadows from a real pen signature on paper and fuses it into a 240 DPI scanned-look PDF right inside your browser.',
@@ -69,8 +69,8 @@ export const SEO_PAGES = [
     slug: 'sign-and-make-pdf-look-scanned',
     linkLabel: 'Sign & Make PDF Look Scanned',
     eyebrow: 'Sign + 240 DPI Flatbed Scanner Optics in One Step',
-    title: 'Sign PDF & Make It Look Printed and Scanned Locally · InkSign',
-    description: 'Hand-sign any PDF and convert it into a realistic printed-and-scanned document with subtle skew, paper texture, and B&W copier or color scanner presets — 100% in browser.',
+    title: 'Sign PDF & Make It Look Printed and Scanned · InkSign',
+    description: 'Hand-sign any PDF and convert it into a realistic 240 DPI printed-and-scanned document with paper grain, subtle skew, and B&W or color scanner presets.',
     h1: 'Sign Your PDF & Make It Look Printed and Scanned',
     sub: 'Combine real ballpoint handwriting with authentic office-scanner paper grain, subtle feed skew (±0.3°), and full rasterization — all processed offline in your browser.',
     why: 'Separate "make PDF look scanned" websites require you to sign somewhere else first and often watermark or upload your file. InkSign combines vector/photo wet-ink signing, date stamping, and 3 physical scanner presets (Office Color, Home Flatbed, B&W Fax/Copier) in one zero-upload studio.',
@@ -84,8 +84,8 @@ export const SEO_PAGES = [
     slug: 'sign-w9-pdf-locally',
     linkLabel: 'Fill & Sign Form W-9 Locally',
     eyebrow: 'Keep Your SSN & EIN Off Third-Party Clouds',
-    title: 'Fill & Sign IRS Form W-9 Locally in Browser (Zero Upload) · InkSign',
-    description: 'Fill out and wet-sign IRS Form W-9 100% locally in your browser without uploading your Social Security Number (SSN) or EIN to cloud servers.',
+    title: 'Fill & Sign IRS Form W-9 Locally (Zero Upload) · InkSign',
+    description: 'Fill out and wet-sign IRS Form W-9 100% locally in your browser without uploading your Social Security Number (SSN) or EIN to third-party cloud servers.',
     h1: 'Fill & Wet-Sign IRS Form W-9 Locally — Zero SSN Upload',
     sub: 'Never upload your Social Security Number or EIN to random "free PDF editor" servers. InkSign detects W-9 AcroForm boxes, checkboxes, SSNs, and dates strictly in local RAM.',
     why: 'IRS Form W-9 contains your full Legal Name, Address, and 9-digit SSN or EIN — everything needed for identity theft. Uploading a W-9 to cloud PDF wrappers exposes you to server breaches. InkSign parses interactive W-9 AcroForm fields locally, lets you flatten fields against tampering, and exports with zero outbound network requests.',
@@ -99,8 +99,8 @@ export const SEO_PAGES = [
     slug: 'sign-nda-pdf-offline',
     linkLabel: 'Sign NDA Offline in Browser',
     eyebrow: 'Confidential Agreements Stay Confidential',
-    title: 'Sign NDA PDF Offline in Browser (Zero Cloud Upload) · InkSign',
-    description: 'Execute Non-Disclosure Agreements (NDAs) locally in your browser. Auto-match Disclosing or Receiving Party fields, stamp initials on all pages, and export privately.',
+    title: 'Sign NDA PDF Offline in Browser (Zero Upload) · InkSign',
+    description: 'Execute Non-Disclosure Agreements (NDAs) 100% locally in your browser. Auto-match Disclosing or Receiving Party fields, initial all pages, and export.',
     h1: 'Sign Confidential NDAs 100% Offline in Your Browser',
     sub: "Don't violate confidentiality before you even sign by uploading sensitive deal terms to a third-party cloud. Auto-detect Disclosing / Receiving Party blocks locally.",
     why: 'Uploading an unexecuted NDA or term sheet to a free cloud PDF website hands confidential counterparty details to a third party. InkSign runs in a locked CSP browser sandbox, automatically distinguishes Disclosing Party vs. Receiving Party signature blocks, and lets you initial every page in one click.',
@@ -114,8 +114,8 @@ export const SEO_PAGES = [
     slug: 'extract-signature-from-photo',
     linkLabel: 'Extract Signature from Paper Photo',
     eyebrow: '2D Integral-Image Shadow Removal · Zero Uploads',
-    title: 'Extract Handwritten Signature from Photo (No Shadows, Local) · InkSign',
-    description: 'Snap a phone photo of your real signature on white paper, automatically remove lighting shadows in your browser, recolor to blue/black ink, and stamp onto any PDF.',
+    title: 'Extract Signature from Photo (No Shadows) · InkSign',
+    description: 'Snap a phone photo of your real signature on white paper, strip uneven desk shadows locally in your browser, recolor to blue ink, and stamp any PDF.',
     h1: 'Extract Your Real Handwritten Signature from a Phone Photo',
     sub: 'Hate how trackpad signatures look? Sign once on plain white paper with your favorite pen, import the photo, and remove uneven desk shadows locally in milliseconds.',
     why: 'Drawing with a mouse produces jagged scribbles, while cropping a phone photo manually leaves ugly gray paper boxes over PDF lines. InkSign uses a local 2D Summed-Area Table luminance filter to strip shadows cleanly, paired with a live Ink Weight slider and instant Archival Blue recoloring.',
@@ -129,8 +129,8 @@ export const SEO_PAGES = [
     slug: 'initial-every-page-pdf',
     linkLabel: 'Initial Every Page of a PDF',
     eyebrow: 'Sign 20-Page Contracts in 10 Seconds',
-    title: 'Add Handwritten Initials to Every Page of a PDF at Once · InkSign',
-    description: 'Stop dragging initials onto 25 pages one by one. Handwrite your initials once and stamp them across every page of a lease, NDA, or real estate contract locally.',
+    title: 'Add Initials to Every Page of a PDF in 1 Click · InkSign',
+    description: 'Stop dragging initials onto 25 pages one by one. Handwrite your initials once and stamp them across every page of a lease, NDA, or contract locally.',
     h1: 'Stamp Your Handwritten Initials on Every Page of a PDF in One Click',
     sub: 'Real estate disclosures, leases, and commercial contracts often require initials at the bottom of every single page. Write yours once and batch-apply across all pages.',
     why: 'Dragging and resizing an image box 25 times in Preview or Acrobat wastes time and looks sloppy. InkSign detects existing "Initials: ____" lines on each page (or mirrors your exact footer coordinates across every page) in a single click.',
@@ -144,8 +144,8 @@ export const SEO_PAGES = [
     slug: 'sign-lease-agreement-pdf',
     linkLabel: 'Sign Rental Lease PDF',
     eyebrow: 'Built for Tenants & Independent Landlords',
-    title: 'Sign & Initial Rental Lease Agreement PDF Locally · InkSign',
-    description: 'Sign residential or commercial lease PDFs without a printer. Auto-detect Tenant vs. Landlord lines, initial every page, and export a clean or scanned-look PDF privately.',
+    title: 'Sign & Initial Rental Lease PDF Locally · InkSign',
+    description: 'Sign residential or commercial lease PDFs without a printer. Auto-detect Tenant vs. Landlord lines, initial every page, and export scanned PDFs locally.',
     h1: 'Sign & Initial Your Rental Lease PDF — Private & Printer-Free',
     sub: 'Landlord emailed a 15-page PDF lease asking you to "print, initial each page, sign, and scan back"? Finish the entire lease in 60 seconds without leaving your browser.',
     why: 'Rental applications and leases contain sensitive personal addresses, employer details, and financial disclosures. InkSign keeps your lease 100% local, separates Tenant vs. Landlord signature lines, stamps page-footer initials, and exports realistic flatbed scans.',
@@ -159,8 +159,8 @@ export const SEO_PAGES = [
     slug: 'docusign-alternative-single-document',
     linkLabel: 'No-Subscription DocuSign Alternative',
     eyebrow: 'Zero Accounts · Zero Envelopes · Zero Monthly Fees',
-    title: 'No-Subscription DocuSign Alternative for Single PDFs · InkSign',
-    description: 'Need to sign a PDF someone emailed you without paying $15–$25/month for DocuSign? Sign unlimited vector PDFs free in your browser with zero account signup.',
+    title: 'No-Subscription DocuSign Alternative for PDFs · InkSign',
+    description: 'Need to sign a PDF someone emailed you without paying $15–$25/mo for DocuSign? Sign unlimited vector PDFs free in your browser with zero account signup.',
     h1: 'Just Need to Sign a PDF Someone Sent You? Skip the Monthly Subscription.',
     sub: "You shouldn't need a $180/year enterprise e-sign subscription or a cloud account just to sign and return a PDF attachment.",
     why: 'Enterprise e-signature platforms are built for corporate sales teams sending automated email envelopes — and punish individuals who simply need to sign an attached PDF. InkSign opens instantly with zero login, zero envelope caps, and zero cloud uploads.',
@@ -174,8 +174,8 @@ export const SEO_PAGES = [
     slug: 'smallpdf-esign-alternative-offline',
     linkLabel: 'Offline Smallpdf eSign Alternative',
     eyebrow: 'No Daily Task Caps · No Surprise Paywalls · 100% Local',
-    title: 'Private Offline Alternative to Smallpdf eSign · InkSign',
-    description: 'Tired of uploading private PDFs to cloud wrappers only to hit a $15/mo paywall? Sign PDFs locally in your browser with parametric ballpoint & fountain ink.',
+    title: 'Private Offline Smallpdf eSign Alternative · InkSign',
+    description: 'Tired of uploading private PDFs to cloud wrappers only to hit a $15/mo paywall? Sign PDFs locally in your browser with realistic ballpoint & fountain ink.',
     h1: 'A Faster, 100% Local Alternative to Cloud PDF Signers',
     sub: 'Zero waiting for file uploads, zero daily document limits on vector signing, and zero cloud retention of your private paperwork.',
     why: 'Cloud PDF utilities upload your document to remote servers, impose daily free-task lockouts, and push recurring $12–$15/month subscriptions. Because InkSign runs entirely on your own CPU/GPU in browser memory, basic vector signing costs us $0 in server compute — so we keep it free.',
@@ -189,8 +189,8 @@ export const SEO_PAGES = [
     slug: 'blue-ink-signature-pdf',
     linkLabel: 'Sign PDF in Realistic Blue Ink',
     eyebrow: 'Archival Royal Blue · Ballpoint, Rollerball & Fountain Physics',
-    title: 'Sign PDF in Realistic Blue Ink (Ballpoint & Fountain Pen) · InkSign',
-    description: 'Add an authentic Archival Blue wet-ink signature to any PDF. Choose parametric Ballpoint, Rollerball, or 26°-nib Fountain pen physics locally in your browser.',
+    title: 'Sign PDF in Realistic Blue Ink (Local Studio) · InkSign',
+    description: 'Add an authentic Archival Blue wet-ink signature to any PDF. Choose parametric Ballpoint, Rollerball, or 26°-nib Fountain pen physics in your browser.',
     h1: 'Sign PDFs in Authentic Archival Blue Pen Ink',
     sub: 'Attorneys, notaries, and banks prefer blue ink because it distinguishes an original wet signature from a black-and-white photocopy.',
     why: 'Most built-in PDF viewers draw uniform, dead-flat black lines that scream "drawn with a mouse." InkSign models velocity-sensitive Ballpoint, Rollerball, and 26° angled Fountain nib strokes in true Archival Blue (#0D36A1), saved as lossless cubic Bezier curves or 240 DPI color scans.',
@@ -221,7 +221,7 @@ function buildAccordionFaqsHtml(faqs) {
           ${faqs
             .map(
               ([q, a]) => `<details class="bento-faq">
-            <summary>${escapeHtml(q)}</summary>
+            <summary><h3 class="faq-q">${escapeHtml(q)}</h3></summary>
             <p>${escapeHtml(a)}</p>
           </details>`,
             )
@@ -230,6 +230,8 @@ function buildAccordionFaqsHtml(faqs) {
 }
 
 function buildHeadMetaBlock({ canonicalUrl, title, description, jsonLdObj }) {
+  const ogImgUrl = `${SITE_CONFIG.siteUrl}/og-card.png`;
+  const ldTag = jsonLdObj ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLdObj)}</script>` : '';
   return `<!-- seo-meta-start -->
   <link rel="canonical" href="${canonicalUrl}">
   <meta property="og:type" content="website">
@@ -237,10 +239,14 @@ function buildHeadMetaBlock({ canonicalUrl, title, description, jsonLdObj }) {
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${ogImgUrl}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(SITE_CONFIG.brand)} — Privacy-First Wet-Ink PDF Signer">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <script type="application/ld+json">${JSON.stringify(jsonLdObj)}</script>
+  <meta name="twitter:image" content="${ogImgUrl}">${ldTag}
   <!-- seo-meta-end -->`;
 }
 
@@ -253,13 +259,28 @@ export function runSeoBuild() {
   const syncRootPage = (fileName, canonicalPath) => {
     const p = join(ROOT, fileName);
     let content = normalizeRootRelativeLinks(readFileSync(p, 'utf8'))
-      .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE_CONFIG.siteUrl}${canonicalPath}">`)
       .replace(/mailto:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(\?[^"]*)?/g, match => {
         const qIdx = match.indexOf('?');
         const qs = qIdx >= 0 ? match.slice(qIdx) : '';
         return `mailto:${SITE_CONFIG.supportEmail}${qs}`;
       })
       .replace(/>[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}<\/a>/g, `>${SITE_CONFIG.supportEmail}</a>`);
+
+    if (fileName !== 'index.html') {
+      const tMatch = /<title>([\s\S]*?)<\/title>/.exec(content);
+      const dMatch = /<meta name="description" content="([^"]*)">/.exec(content);
+      const metaBlock = buildHeadMetaBlock({
+        canonicalUrl: `${SITE_CONFIG.siteUrl}${canonicalPath}`,
+        title: tMatch ? tMatch[1].replace(/&amp;/g, '&') : SITE_CONFIG.brand,
+        description: dMatch ? dMatch[1].replace(/&amp;/g, '&') : SITE_CONFIG.tagline,
+        jsonLdObj: null,
+      });
+      if (content.includes('<!-- seo-meta-start -->')) {
+        content = content.replace(/<!-- seo-meta-start -->[\s\S]*?<!-- seo-meta-end -->/, metaBlock);
+      } else {
+        content = content.replace(/<link rel="canonical" href="[^"]*">/, metaBlock);
+      }
+    }
     writeFileSync(p, content, 'utf8');
     return content;
   };
@@ -271,9 +292,9 @@ export function runSeoBuild() {
   syncRootPage('refund.html', '/refund.html');
 
   // 1. Build Homepage structured data (SoftwareApplication + FAQPage with Q1 = "What is InkSign?")
-  const homeTitle = 'InkSign · Private Local PDF Signer & Wet-Ink Studio';
+  const homeTitle = 'InkSign · Private Local Wet-Ink PDF Signer Studio';
   const homeDesc =
-    'Sign PDFs in realistic wet ink & make them look printed and scanned — 100% locally in your browser. Zero uploads, no account, works offline.';
+    'Sign PDF files in realistic wet ink & make them look printed and scanned — 100% locally in your browser. Zero uploads, no account, works offline.';
   const homeJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -333,7 +354,7 @@ export function runSeoBuild() {
 
   // Homepage Quick Workflows + Default-Collapsed Minimal Accordion FAQ (Q1 = "What is InkSign?")
   const homeLinksHtml = `<section id="seoExtraSection" class="workflows-section">
-      <h2 class="section-heading-sm">Quick <span>Workflows</span></h2>
+      <h2 class="section-heading-sm">Quick <span>PDF Signing Workflows</span></h2>
       <div class="guide-links-grid">
         ${buildCrossLinksHtml('', './')}
       </div>

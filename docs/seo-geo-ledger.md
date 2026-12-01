@@ -15,6 +15,7 @@
 | :--- | :--- | :--- | :--- |
 | **DNS CNAME (`snaptool.ggff.net`)** | `fgr9010287.github.io` | **Blocked (`SERVFAIL` on public DNS)** | Add `CNAME` record `snaptool` → `fgr9010287.github.io` (DNS Only / grey cloud first if Cloudflare) in `ggff.net` DNS panel |
 | **Repo `CNAME` File** | `snaptool.ggff.net` | **Deferred until DNS resolves** | Once `dig snaptool.ggff.net` resolves to GitHub Pages IPs, add `CNAME` to repo root & enable HTTPS in GitHub Pages Settings |
+| **Creem Merchant Review Domain Warning** | Top-level apex domain (e.g. `.com` / `.app` / `.tools` / `.online`) | **Important Pre-Billing Note** | `snaptool.ggff.net` is fine for cold-start SEO testing, **but do NOT submit a `*.ggff.net` free subdomain to Creem merchant review** (Creem requires a paid top-level apex domain and locks rejected accounts for 3 months!). Bind a `$1–$8` Spaceship/Cloudflare top-level domain (with 301 redirect from `snaptool.ggff.net`) before applying to Creem. |
 
 ---
 
