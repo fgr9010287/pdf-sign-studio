@@ -24,8 +24,8 @@
 | Platform | Primary AI / Search Fed | Property URL | Sitemap | IndexNow / Push | Status | Submitted At | Next Check | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **IndexNow Network** | **Bing, ChatGPT Search, Copilot, Yandex, Naver** | `https://snaptool.ggff.net/` | — | **Wave 1A (`7` URLs) Accepted (`HTTP 202`)** | **Submitted** | `2026-12-02` | `2026-12-05` (`D+3`) | Pushed `/`, `/pricing.html`, and top 5 wet-ink / scanned / W-9 / NDA / photo slugs |
-| **Google Search Console** | **Google Search, AI Overviews, Gemini** | `sc-domain:snaptool.ggff.net` | `https://snaptool.ggff.net/sitemap.xml` | Inspect `/` + top 3 slugs | **Ready for Login** | — | `D+7` after submit | Add TXT record in Cloudflare DNS (`snaptool.ggff.net`) to verify Domain Property in 30s |
-| **Bing Webmaster Tools** | **Bing, ChatGPT Search, DuckDuckGo** | `https://snaptool.ggff.net/` | `https://snaptool.ggff.net/sitemap.xml` | Already pinged via IndexNow | **Ready for Login** | — | `D+3` after submit | Click **"Import from Google Search Console"** for 1-click zero-DNS verification |
+| **Google Search Console** | **Google Search, AI Overviews, Gemini** | `sc-domain:snaptool.ggff.net` | **`sitemap.xml` Submitted (15 URLs)** | URL Inspection ready | **Verified & Submitted** | `2026-12-02` | `2026-12-09` (`D+7`) | Watch *Pages* report for Wave 1 indexing ratio (`>= 60%`) & impressions |
+| **Bing Webmaster Tools** | **Bing, ChatGPT Search, DuckDuckGo** | `https://snaptool.ggff.net/` | **`sitemap.xml` Submitted (15 URLs)** | Wave 1A (`7` URLs) pushed via IndexNow | **Verified & Submitted** | `2026-12-02` | `2026-12-05` (`D+3`) | Imported/verified; check Bing Index Explorer + push Wave 1B on `D+3` |
 | **Baidu / Toutiao / Sogou** | Baidu, Doubao (豆包), Yuanbao (元宝) | — | Deferred (Pure English global edition) | — | **Deferred** | — | When/if `/zh/` launches | Current `main` branch enforces 0-CJK pure English targeting US/EU/UK |
 
 ---
@@ -50,3 +50,4 @@
   - Verified Cloudflare NS propagation (`bill.ns.cloudflare.com` / `zita.ns.cloudflare.com`), bound `CNAME` (`commit ccadbce`), and confirmed live `https://snaptool.ggff.net/` (`HTTP 200` + TLS active).
   - Executed `npm run seo:indexnow -- --batch core` → **Accepted (`HTTP 202`)** for 7 core URLs (syndicated to Bing / ChatGPT Search).
   - Passed live URL `/geo-audit` (`7/7 PASS` on `https://snaptool.ggff.net`).
+  - Verified domain & submitted `sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools** (`2026-12-02`). Next check: `2026-12-05` (`D+3` Bing indexing check + Wave 1B IndexNow push).
