@@ -1,10 +1,11 @@
 {
-  "name": "墨签 InkSign · PDF 与图片手写签署",
-  "short_name": "墨签 InkSign",
-  "description": "纯浏览器本地运行的 PDF 与图片手写签名、填日期、填号码工具，文件绝不上传。",
+  "name": "InkSign · Private Wet-Ink PDF Signer",
+  "short_name": "InkSign",
+  "description": "Sign PDFs in realistic wet ink & make them look printed and scanned — 100% locally in your browser with zero uploads.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f5f0",
+  "background_color": "#f5f4ef",
   "theme_color": "#121726",
   "icons": [
     {

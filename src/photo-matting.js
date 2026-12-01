@@ -1,13 +1,14 @@
-// 纸面手写签名拍照抠图：使用二维积分图计算局部自适应亮度均值，消除阴影与光照不均
+// Handwritten paper signature photo extractor:
+// Uses a 2D Summed-Area Table (integral image) to remove uneven lighting & phone shadows locally,
+// with real-time ink contrast / weight adjustment.
 
-export function extractSignatureMask(rgba, width, height) {
+export function preparePhotoContrastField(rgba, width, height) {
   const total = width * height;
   const lum = new Float32Array(total);
   for (let i = 0; i < total; i++) {
     lum[i] = 0.299 * rgba[i * 4] + 0.587 * rgba[i * 4 + 1] + 0.114 * rgba[i * 4 + 2];
   }
 
-  // 构建二维积分图 (Summed-Area Table)
   const stride = width + 1;
   const sat = new Float64Array(stride * (height + 1));
   for (let y = 0; y < height; y++) {
@@ -19,20 +20,37 @@ export function extractSignatureMask(rgba, width, height) {
   }
 
   const radius = Math.max(8, Math.round(Math.max(width, height) / 24));
-  const rawAlpha = new Uint8Array(total);
+  const delta = new Float32Array(total);
   for (let y = 0; y < height; y++) {
     const y0 = Math.max(0, y - radius), y1 = Math.min(height, y + radius + 1);
     for (let x = 0; x < width; x++) {
       const x0 = Math.max(0, x - radius), x1 = Math.min(width, x + radius + 1);
       const area = (x1 - x0) * (y1 - y0);
       const localSum = sat[y1 * stride + x1] - sat[y0 * stride + x1] - sat[y1 * stride + x0] + sat[y0 * stride + x0];
-      const localMean = localSum / area;
-      const diff = localMean - lum[y * width + x] - 11;
-      rawAlpha[y * width + x] = diff <= 0 ? 0 : Math.min(255, Math.round((diff / 44) * 255));
+      delta[y * width + x] = localSum / area - lum[y * width + x];
     }
   }
 
-  // 忽略画面最外圈 3%（常有桌面边缘或取景框暗角），按行列墨迹统计紧凑包围盒
+  return { delta, width, height };
+}
+
+/**
+ * Extracts cropped alpha mask from precomputed contrast field.
+ * @param {object} field - result from preparePhotoContrastField
+ * @param {number} boost - ink contrast boost (-15 to +20, default 0)
+ */
+export function buildMaskFromContrastField(field, boost = 0) {
+  const { delta, width, height } = field;
+  const total = width * height;
+  const floor = Math.max(3, 11 - boost * 0.42);
+  const span = Math.max(18, 44 - boost * 1.15);
+
+  const rawAlpha = new Uint8Array(total);
+  for (let i = 0; i < total; i++) {
+    const diff = delta[i] - floor;
+    rawAlpha[i] = diff <= 0 ? 0 : Math.min(255, Math.round((diff / span) * 255));
+  }
+
   const marginX = Math.floor(width * 0.03);
   const marginY = Math.floor(height * 0.03);
   const colHits = new Uint32Array(width);
@@ -40,7 +58,7 @@ export function extractSignatureMask(rgba, width, height) {
 
   for (let y = marginY; y < height - marginY; y++) {
     for (let x = marginX; x < width - marginX; x++) {
-      if (rawAlpha[y * width + x] > 88) {
+      if (rawAlpha[y * width + x] > 82) {
         colHits[x]++;
         rowHits[y]++;
       }
@@ -62,11 +80,11 @@ export function extractSignatureMask(rgba, width, height) {
   let strongPixels = 0;
   for (let y = top; y <= bottom; y++) {
     for (let x = left; x <= right; x++) {
-      if (rawAlpha[y * width + x] > 88) strongPixels++;
+      if (rawAlpha[y * width + x] > 82) strongPixels++;
     }
   }
   const boxArea = (right - left + 1) * (bottom - top + 1);
-  if (strongPixels < 30 || strongPixels > boxArea * 0.62) return null;
+  if (strongPixels < 26 || strongPixels > boxArea * 0.68) return null;
 
   const pad = Math.round(Math.max(right - left, bottom - top) * 0.04) + 2;
   left = Math.max(0, left - pad);
@@ -86,7 +104,12 @@ export function extractSignatureMask(rgba, width, height) {
     }
   }
 
-  return { alpha, width: cropW, height: cropH };
+  return { alpha, width: cropW, height: cropH, isPhoto: true };
+}
+
+export function extractSignatureMask(rgba, width, height, boost = 0) {
+  const field = preparePhotoContrastField(rgba, width, height);
+  return buildMaskFromContrastField(field, boost);
 }
 
 export function tintSignatureMask(alpha, width, height, rgbUnit) {

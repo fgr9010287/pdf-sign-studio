@@ -14,6 +14,8 @@ const MIME_TYPES = {
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -53,12 +55,12 @@ const server = createServer((req, res) => {
       return;
     }
     createReadStream(filePath).pipe(res);
-  } catch (err) {
+  } catch {
     res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Internal Server Error');
   }
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`InkSign local server running at http://${HOST}:${PORT}`);
+  console.log(`InkSign Global local server running at http://${HOST}:${PORT}`);
 });

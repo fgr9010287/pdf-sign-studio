@@ -1,29 +1,46 @@
-// 运行环境与文件类型严格校验（仅接收 PDF 与图片）
+// Runtime environment detection, date formatting, and strict file-type validation (PDF & Images only)
 
 export function detectInAppBrowser(ua = navigator.userAgent || '') {
-  if (/MicroMessenger/i.test(ua)) return 'wechat';
-  if (/\bQQ\/|Weibo|DingTalk|Lark\/|Feishu|BytedanceWebview|aweme|XiaoHongShu|Instagram|FBAN|FBAV|Line\//i.test(ua)) {
+  if (/\bInstagram|FBAN|FBAV|TikTok|BytedanceWebview|Reddit|LinkedInApp|Twitter|Line\/|Snapchat|MicroMessenger/i.test(ua)) {
     return 'inapp';
   }
   return null;
 }
 
-export function formatTodayString(lang = 'zh', d = new Date()) {
-  if (lang === 'zh') {
-    return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+export function detectDefaultDateOrder() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (/^America\//i.test(tz)) return 'MDY';
+    const loc = navigator.language || 'en-US';
+    if (/-US|-CA|-PH/i.test(loc)) return 'MDY';
+    return 'DMY';
+  } catch {
+    return 'MDY';
   }
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+export function formatTodayParts(order = 'MDY', d = new Date()) {
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const yyyy = String(d.getFullYear());
+  return order === 'DMY'
+    ? { roles: ['day', 'month', 'year'], hints: [dd, mm, yyyy], joined: `${dd}/${mm}/${yyyy}` }
+    : { roles: ['month', 'day', 'year'], hints: [mm, dd, yyyy], joined: `${mm}/${dd}/${yyyy}` };
+}
+
+export function formatTodayString(order = 'MDY', d = new Date()) {
+  return formatTodayParts(order, d).joined;
 }
 
 /**
- * 严格校验输入文件：仅允许 PDF 或主流图片格式
- * 返回 'pdf' | 'image'，若为 Word/Excel 等其他格式抛出明确错误码
+ * Strictly accepts PDF or mainstream raster images only.
+ * Rejects Word/Excel/Office documents with a clear actionable error code.
  */
 export function classifySupportedFile(bytes, fileName = '', mimeType = '') {
   const header = new TextDecoder('latin1').decode(bytes.subarray(0, Math.min(1024, bytes.byteLength)));
   if (header.includes('%PDF-')) return 'pdf';
 
-  if (/\.(docx?|xlsx?|pptx?|wps|pages|numbers|rtf|txt|csv)$/i.test(fileName)) {
+  if (/\.(docx?|xlsx?|pptx?|pages|numbers|rtf|txt|csv|odt)$/i.test(fileName)) {
     throw new Error('ERR_OFFICE_NOT_SUPPORTED');
   }
 

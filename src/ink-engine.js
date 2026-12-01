@@ -1,57 +1,56 @@
-// 参数化手写笔迹引擎：原始物理采样与笔锋几何分离，写完仍可无损换笔、换墨色
+// Parametric wet-ink stroke engine: decouples raw pointer physics from pen geometry & ink pigment
 
 export const BRUSH_LIST = [
-  { id: 'gel', labelZh: '中性笔', labelEn: 'Gel Pen' },
-  { id: 'fountain', labelZh: '钢笔', labelEn: 'Fountain' },
-  { id: 'brush', labelZh: '毛笔', labelEn: 'Brush' },
-  { id: 'marker', labelZh: '马克笔', labelEn: 'Marker' },
+  { id: 'ballpoint', label: 'Ballpoint' },
+  { id: 'gel', label: 'Rollerball' },
+  { id: 'fountain', label: 'Fountain' },
+  { id: 'marker', label: 'Felt Tip' },
 ];
 
 export const INK_COLORS = {
-  black: { rgb: [0.07, 0.09, 0.15], hex: '#121726', labelZh: '碳黑', labelEn: 'Carbon Black' },
-  blue: { rgb: [0.06, 0.22, 0.62], hex: '#0f389e', labelZh: '签字蓝', labelEn: 'Archival Blue' },
-  red: { rgb: [0.76, 0.11, 0.13], hex: '#c21c21', labelZh: '印泥红', labelEn: 'Vermilion Red' },
+  blue: { rgb: [0.05, 0.21, 0.63], hex: '#0d36a1', label: 'Archival Blue (Wet-Ink)' },
+  black: { rgb: [0.08, 0.09, 0.13], hex: '#141721', label: 'Jet Black' },
+  red: { rgb: [0.74, 0.12, 0.15], hex: '#bd1f26', label: 'Executive Red' },
 };
 
-const NIB_RAD = (26 * Math.PI) / 180; // 26° 斜切钢笔尖方向
+const NIB_RAD = (26 * Math.PI) / 180; // 26° angled fountain nib
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
 export function colorToCss(colorId) {
-  const c = INK_COLORS[colorId]?.rgb || INK_COLORS.black.rgb;
+  const c = INK_COLORS[colorId]?.rgb || INK_COLORS.blue.rgb;
   return `rgb(${c.map(v => Math.round(v * 255)).join(',')})`;
 }
 
 export function colorToRgbUnit(colorId) {
-  return INK_COLORS[colorId]?.rgb || INK_COLORS.black.rgb;
+  return INK_COLORS[colorId]?.rgb || INK_COLORS.blue.rgb;
 }
 
 function targetWidth(brushId, points, idx, base, speed, pressure) {
-  const pressScale = 0.74 + 0.52 * pressure; // 无压感设备默认 pressure=0.5 -> 系数 1.0
+  const pressScale = 0.76 + 0.48 * pressure;
   switch (brushId) {
     case 'marker':
-      return base * 1.42;
+      return base * 1.38;
     case 'fountain': {
       const prev = points[Math.max(0, idx - 1)];
       const next = points[Math.min(points.length - 1, idx + 1)];
       const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
       const nibFactor = Math.abs(Math.sin(angle + NIB_RAD));
       const speedMod = clamp(1.08 - speed * 0.11, 0.78, 1.08);
-      return base * (0.28 + 0.82 * nibFactor) * speedMod * pressScale;
-    }
-    case 'brush': {
-      const speedMod = clamp(1.18 - speed * 0.42, 0.26, 1.18);
-      return base * 1.92 * speedMod * pressScale;
+      return base * (0.3 + 0.8 * nibFactor) * speedMod * pressScale;
     }
     case 'gel':
+      return clamp(base * (1.04 - speed * 0.24), base * 0.52, base * 1.04) * pressScale;
+    case 'ballpoint':
     default:
-      return clamp(base * (1 - speed * 0.24), base * 0.5, base) * pressScale;
+      // Crisp, slightly narrower oil-based ballpoint line favored on bank & tax forms
+      return clamp(base * 0.82 * (0.98 - speed * 0.14), base * 0.52, base * 0.86) * pressScale;
   }
 }
 
 /**
- * 将原始采样点 [[{x, y, base, speed, pressure}, ...], ...] 转换为带实时线宽的笔迹
+ * Converts raw pointer samples [[{x, y, base, speed, pressure}, ...], ...] into styled variable-width strokes
  */
-export function computeStyledStrokes(rawStrokes, brushId = 'gel') {
+export function computeStyledStrokes(rawStrokes, brushId = 'ballpoint') {
   return rawStrokes.map(stroke => {
     if (!stroke.length) return [];
     const arcLen = [0];
@@ -62,10 +61,10 @@ export function computeStyledStrokes(rawStrokes, brushId = 'gel') {
     let smoothW = null;
 
     return stroke.map((pt, i) => {
-      const base = pt.base || 4.5;
+      const base = pt.base || 4.4;
       const t = targetWidth(brushId, stroke, i, base, pt.speed || 0, pt.pressure ?? 0.5);
       if (smoothW === null) {
-        smoothW = brushId === 'gel' ? base * 0.82 : t;
+        smoothW = brushId === 'ballpoint' ? base * 0.72 : t;
       } else if (brushId === 'marker') {
         smoothW = t;
       } else {
@@ -73,10 +72,9 @@ export function computeStyledStrokes(rawStrokes, brushId = 'gel') {
       }
 
       let finalW = smoothW;
-      if (brushId === 'brush' && totalLen > base * 3) {
-        const entry = clamp(arcLen[i] / (base * 2.4), 0, 1);
-        const exit = clamp((totalLen - arcLen[i]) / (base * 4.2), 0, 1);
-        finalW *= (0.34 + 0.66 * Math.sqrt(entry)) * (0.24 + 0.76 * exit);
+      if (brushId === 'ballpoint' && totalLen > base * 2.5) {
+        const exit = clamp((totalLen - arcLen[i]) / (base * 2.2), 0, 1);
+        finalW *= 0.68 + 0.32 * exit;
       }
       return { x: pt.x, y: pt.y, w: finalW };
     });
@@ -114,7 +112,7 @@ export function normalizeStrokes(shapedStrokes) {
 }
 
 /**
- * 相邻采样点取中点构造连续二次贝塞尔曲线段，消除折线棱角
+ * Builds continuous quadratic Bezier segments from adjacent midpoints for smooth curves
  */
 export function toQuadraticSegments(shapedStrokes) {
   const segs = [];
@@ -138,7 +136,7 @@ export function toQuadraticSegments(shapedStrokes) {
   return segs;
 }
 
-export function drawShapedStrokes(ctx, shapedStrokes, rgbUnit = INK_COLORS.black.rgb) {
+export function drawShapedStrokes(ctx, shapedStrokes, rgbUnit = INK_COLORS.blue.rgb) {
   ctx.save();
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';

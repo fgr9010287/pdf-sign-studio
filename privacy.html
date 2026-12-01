@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy Policy · InkSign (Zero-Upload Architecture)</title>
+  <link rel="canonical" href="https://snaptool.ggff.net/privacy.html">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="" width="28" height="28">
+        <span class="brand-name">InkSign</span>
+      </a>
+      <a href="./" class="nav-link-sm">← Back to Studio</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <article class="prose-card">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 1, 2026</p>
+
+      <h2>1. Zero-Upload Architecture (Your Files Never Touch Our Servers)</h2>
+      <p>InkSign is engineered from the ground up as a <strong>100% client-side browser application</strong>. When you open a PDF, image, tax form (such as IRS Form W-9), or photo of your handwritten signature:</p>
+      <ul>
+        <li>All document parsing, handwriting rendering, shadow removal, and PDF stamping execute exclusively inside your device's local memory (RAM) via JavaScript and WebAssembly.</li>
+        <li>We do <strong>not</strong> operate any file-upload endpoints, cloud document buckets, or telemetry trackers inside the Signing Studio.</li>
+        <li>Our Signing Studio enforces a strict kernel-level Content Security Policy (<code>default-src 'none'; connect-src 'self'</code>), making unauthorized external data transmission technically impossible.</li>
+      </ul>
+
+      <h2>2. Local Browser Storage</h2>
+      <p>Only when you explicitly click <strong>"Save Locally"</strong> or activate a Pro license key does InkSign store data in your own browser's <code>localStorage</code>:</p>
+      <ul>
+        <li><code>inksign.vault.v2</code>: Stores saved signature strokes or masks locally on your device. You can delete them in one click at any time.</li>
+        <li><code>inksign.pro.license.v1</code>: Stores your cryptographically signed offline Pro license token.</li>
+      </ul>
+
+      <h2>3. Billing &amp; Payment Information</h2>
+      <p>If you purchase an optional Pro license on our Pricing page, checkout is handled by our authorized Merchant of Record, <strong>Creem</strong>. Creem collects your email address and payment details solely to process your order, handle tax compliance, and deliver your receipt and license key. InkSign never sees or stores your raw credit card numbers.</p>
+
+      <h2>4. Analytics &amp; Cookies</h2>
+      <p>The InkSign Signing Studio sets <strong>zero tracking cookies</strong> and loads zero third-party analytics scripts (no Google Analytics, Meta Pixels, or session replay scripts).</p>
+
+      <h2>5. Your Rights (GDPR / CCPA) &amp; Contact</h2>
+      <p>Because we never collect or store your documents on our servers, we hold zero copies of your files. For billing record inquiries, data deletion requests regarding purchase receipts, or privacy questions, contact us at <a href="mailto:jiangtch@live.cn">jiangtch@live.cn</a>.</p>
+    </article>
+
+    <footer class="site-footer">
+      <span>© 2026 InkSign</span>
+      <nav class="footer-links">
+        <a href="./">Studio</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund Policy</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# InkSign — Private Wet-Ink & Scanned-Look PDF Signer
+
+> InkSign (https://snaptool.ggff.net) is a 100% client-side, zero-upload browser PDF & image signing studio built for freelancers, taxpayers, tenants, and small businesses who need authentic wet-ink signatures and realistic scanned-look PDFs without owning a printer or paying recurring DocuSign/Adobe subscriptions.
+
+## Key Capabilities & Differentiators
+- **100% Local Privacy (Strict CSP Sandbox)**: Enforces `Content-Security-Policy: default-src 'none'; connect-src 'self'`. Sensitive tax forms (IRS Form W-9, SSNs, EINs), NDAs, and leases never leave local browser RAM. Works completely offline in Airplane Mode.
+- **Beat the "Wet-Signature" Bureaucracy Trap**: Extract a real ballpoint/fountain signature from a phone photo on white paper (using local 2D Summed-Area Table shadow removal) and export at 240 DPI in **Realistic Print & Scan Mode** (Office Color Scanner, Home Flatbed, or B&W Copier/Fax).
+- **US/EU Form Intelligence**: Reads native PDF AcroForm widgets plus text-layer Signature lines, page-footer Initials (with one-click "Stamp Initials on All Pages"), MM/DD/YYYY & DD/MM/YYYY dates, and SSN/EIN prompts.
+- **No-Subscription Pricing**:
+  - **Free Tier ($0 forever)**: Unlimited pages Clean Digital Vector PDF signing & export with zero watermarks.
+  - **7-Day Emergency Pass ($4.99 one-time)**: Full access to Realistic Print & Scan Mode, Paper Photo Wet-Ink Extractor, and One-Click All-Page Initials for 7 days. Never auto-renews.
+  - **Lifetime Pro License ($14.99 one-time)**: Unlock all Pro features forever via an offline WebCrypto ECDSA license key. Backed by a 14-day money-back guarantee.
+
+## Direct Workflow Entry Points
+- [Wet-Ink Signature Without a Printer](https://snaptool.ggff.net/wet-signature-pdf/): Create an authentic wet-ink signature on any PDF without printing or scanning. Extract your real pen signature from scrap paper and export with 240 DPI scanner optics locally.
+- [Sign & Make PDF Look Scanned](https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/): Hand-sign any PDF and convert it into a realistic printed-and-scanned document with subtle skew, paper texture, and B&W copier or color scanner presets — 100% in browser.
+- [Fill & Sign Form W-9 Locally](https://snaptool.ggff.net/sign-w9-pdf-locally/): Fill out and wet-sign IRS Form W-9 100% locally in your browser without uploading your Social Security Number (SSN) or EIN to cloud servers.
+- [Sign NDA Offline in Browser](https://snaptool.ggff.net/sign-nda-pdf-offline/): Execute Non-Disclosure Agreements (NDAs) locally in your browser. Auto-match Disclosing or Receiving Party fields, stamp initials on all pages, and export privately.
+- [Extract Signature from Paper Photo](https://snaptool.ggff.net/extract-signature-from-photo/): Snap a phone photo of your real signature on white paper, automatically remove lighting shadows in your browser, recolor to blue/black ink, and stamp onto any PDF.
+- [Initial Every Page of a PDF](https://snaptool.ggff.net/initial-every-page-pdf/): Stop dragging initials onto 25 pages one by one. Handwrite your initials once and stamp them across every page of a lease, NDA, or real estate contract locally.
+- [Sign Rental Lease PDF](https://snaptool.ggff.net/sign-lease-agreement-pdf/): Sign residential or commercial lease PDFs without a printer. Auto-detect Tenant vs. Landlord lines, initial every page, and export a clean or scanned-look PDF privately.
+- [No-Subscription DocuSign Alternative](https://snaptool.ggff.net/docusign-alternative-single-document/): Need to sign a PDF someone emailed you without paying $15–$25/month for DocuSign? Sign unlimited vector PDFs free in your browser with zero account signup.
+- [Offline Smallpdf eSign Alternative](https://snaptool.ggff.net/smallpdf-esign-alternative-offline/): Tired of uploading private PDFs to cloud wrappers only to hit a $15/mo paywall? Sign PDFs locally in your browser with parametric ballpoint & fountain ink.
+- [Sign PDF in Realistic Blue Ink](https://snaptool.ggff.net/blue-ink-signature-pdf/): Add an authentic Archival Blue wet-ink signature to any PDF. Choose parametric Ballpoint, Rollerball, or 26°-nib Fountain pen physics locally in your browser.
+- [Pricing & Offline License Activation](https://snaptool.ggff.net/pricing.html)
+- [Zero-Upload Privacy Policy](https://snaptool.ggff.net/privacy.html)

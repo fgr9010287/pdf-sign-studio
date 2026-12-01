@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; font-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="纯浏览器本地运行的 PDF 与图片全手写签署工具：支持手写签名、手写日期、手写文字与长串证件号码，文件绝不上传。">
-  <title>墨签 InkSign · 本地 PDF 与图片全手写签署</title>
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="src/app.js"></script>
+  <meta name="description" content="Sign PDFs in realistic wet ink & make them look printed and scanned — 100% locally in your browser. Fill W-9s, NDAs, and leases with zero cloud uploads and no subscriptions.">
+  <title>InkSign · Private Wet-Ink PDF Signer &amp; Scanned-Look Studio</title>
+  <link rel="canonical" href="https://snaptool.ggff.net/">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
 </head>
 <body>
   <div id="inAppBanner" class="inapp-banner" role="note" hidden></div>
@@ -18,42 +19,73 @@
   <header class="topbar">
     <div class="topbar-left">
       <a class="brand" href="./">
-        <img src="icon.svg" alt="" width="28" height="28">
-        <span class="brand-name" data-i18n="brand">墨签 InkSign</span>
+        <img src="./icon.svg" alt="" width="28" height="28">
+        <span class="brand-name" data-i18n="brand">InkSign</span>
       </a>
-      <span class="privacy-pill" data-i18n="privacyBadge">纯本地运行 · 零上传</span>
+      <button type="button" id="zeroUploadBtn" class="privacy-pill" data-i18n="privacyBadge">100% Local · Verify Zero-Upload</button>
       <span id="docName" class="doc-name"></span>
     </div>
     <div class="topbar-right">
-      <button type="button" id="reopenBtn" class="btn-ghost" hidden data-i18n="reopen">换一份文件</button>
-      <button type="button" id="langBtn" class="btn-ghost" data-i18n="langToggle">EN</button>
+      <button type="button" id="reopenBtn" class="btn-ghost" hidden data-i18n="reopen">Open Another</button>
+      <a href="./pricing.html" target="_blank" rel="noopener" class="nav-link-sm">Pricing</a>
+      <button type="button" id="proBadgeBtn" class="btn-pro-pill">Unlock Pro</button>
     </div>
   </header>
 
   <main id="landingView" class="landing">
     <div class="landing-card">
-      <h1 data-i18n="heroTitle">在浏览器里亲手写下签名、日期与文字号码</h1>
-      <p class="hero-sub" data-i18n="heroSub"></p>
+      <div class="eyebrow-pill">No Printer · No Cloud Upload · No Monthly Subscription</div>
+      <h1 data-i18n="heroTitle">Sign PDFs in Wet Ink &amp; Make Them Look Printed and Scanned</h1>
+      <p class="hero-sub" data-i18n="heroSub">Fill &amp; hand-sign W-9s, NDAs, leases, and bank forms 100% locally in browser memory. Extract real pen signatures from paper photos or export with realistic scanner optics — zero cloud uploads, zero subscriptions.</p>
 
       <label id="dropZone" class="drop-zone" tabindex="0" role="button">
         <input type="file" id="fileInput" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/heic,image/heif,image/bmp,image/gif,image/tiff,image/*">
-        <div class="drop-icon" aria-hidden="true">PDF / IMG</div>
-        <strong class="drop-title" data-i18n="dropTitle"></strong>
-        <span id="dropSubText" class="drop-sub" data-i18n="dropSub"></span>
+        <div class="drop-icon" aria-hidden="true">LOCAL PDF / IMAGE</div>
+        <strong class="drop-title" data-i18n="dropTitle">Click to select, or drop a PDF / Image here</strong>
+        <span id="dropSubText" class="drop-sub" data-i18n="dropSub">Supports PDF (.pdf) &amp; Images (JPG / PNG / WebP / HEIC) · Files never leave your device</span>
       </label>
 
       <div class="sample-row">
-        <button type="button" id="sampleBtn" class="btn-link" data-i18n="trySample"></button>
+        <span class="sample-label">Instant demo:</span>
+        <button type="button" id="sampleNdaBtn" class="btn-link" data-i18n="tryNdaSample">Try 2-Page NDA Sample →</button>
+        <span class="sample-sep">·</span>
+        <button type="button" id="sampleW9Btn" class="btn-link" data-i18n="tryW9Sample">Try W-9 Tax Form Sample →</button>
       </div>
 
       <p id="landingErr" class="err-msg" role="alert"></p>
 
       <ul class="feature-list">
-        <li data-i18n="fact1"></li>
-        <li data-i18n="fact2"></li>
-        <li data-i18n="fact3"></li>
+        <li data-i18n="fact1">Beat the "wet signature" trap: extract a real pen signature from scrap paper &amp; export at 240 DPI with realistic scanner paper grain and micro-skew</li>
+        <li data-i18n="fact2">Smart US/EU form detection: auto-locates AcroForm boxes, Signature lines, page-footer Initials, MM/DD/YYYY dates, and SSN / EIN fields</li>
+        <li data-i18n="fact3">Hardware-grade privacy: strict Content-Security-Policy (connect-src 'self') physically blocks outbound network requests — works in Airplane Mode</li>
       </ul>
     </div>
+
+    <section id="seoExtraSection" class="seo-guides-card">
+      <h2>Popular Local Signing Workflows</h2>
+      <div class="guide-links-grid">
+        <a href="./wet-signature-pdf/">Wet-Ink Signature Without a Printer</a>
+        <a href="./sign-and-make-pdf-look-scanned/">Sign &amp; Make PDF Look Scanned</a>
+        <a href="./sign-w9-pdf-locally/">Fill &amp; Sign Form W-9 Locally</a>
+        <a href="./sign-nda-pdf-offline/">Sign NDA Offline in Browser</a>
+        <a href="./extract-signature-from-photo/">Extract Signature from Paper Photo</a>
+        <a href="./initial-every-page-pdf/">Initial Every Page of a PDF</a>
+        <a href="./sign-lease-agreement-pdf/">Sign Rental Lease PDF</a>
+        <a href="./docusign-alternative-single-document/">No-Subscription DocuSign Alternative</a>
+        <a href="./smallpdf-esign-alternative-offline/">Offline Smallpdf eSign Alternative</a>
+        <a href="./blue-ink-signature-pdf/">Sign PDF in Realistic Blue Ink</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 InkSign · 100% Client-Side PDF Studio</span>
+      <nav class="footer-links">
+        <a href="./pricing.html">Pricing</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">14-Day Refund</a>
+      </nav>
+    </footer>
   </main>
 
   <main id="studioView" class="studio" hidden>
@@ -62,16 +94,17 @@
 
       <div class="doc-toolbar">
         <div class="page-nav">
-          <button type="button" id="prevPageBtn" class="btn-tool" data-i18n="prevPage"></button>
+          <button type="button" id="prevPageBtn" class="btn-tool" data-i18n="prevPage">Prev</button>
           <span id="pageIndicator" class="page-indicator"></span>
-          <button type="button" id="nextPageBtn" class="btn-tool" data-i18n="nextPage"></button>
+          <button type="button" id="nextPageBtn" class="btn-tool" data-i18n="nextPage">Next</button>
         </div>
         <div class="insert-tools">
-          <span class="insert-label" data-i18n="insertLabel"></span>
-          <button type="button" id="addSigBtn" class="btn-tool btn-accent" data-i18n="addSig"></button>
-          <button type="button" id="addDateBtn" class="btn-tool" data-i18n="addDate"></button>
-          <button type="button" id="addTextBtn" class="btn-tool" data-i18n="addText"></button>
-          <button type="button" id="addCheckBtn" class="btn-tool" data-i18n="addCheck"></button>
+          <span class="insert-label" data-i18n="insertLabel">Add:</span>
+          <button type="button" id="addSigBtn" class="btn-tool btn-accent" data-i18n="addSig">+ Signature</button>
+          <button type="button" id="addInitialsBtn" class="btn-tool" data-i18n="addInitials">+ Initials</button>
+          <button type="button" id="addDateBtn" class="btn-tool" data-i18n="addDate">+ Date</button>
+          <button type="button" id="addTextBtn" class="btn-tool" data-i18n="addText">+ Text / SSN</button>
+          <button type="button" id="addCheckBtn" class="btn-tool" data-i18n="addCheck">+ Check ✓</button>
         </div>
       </div>
 
@@ -85,15 +118,16 @@
     <aside class="control-col">
       <section id="padPanel" class="panel pad-panel">
         <div class="panel-head">
-          <h2 id="padHeading"></h2>
+          <h2 id="padHeading">1. Handwrite Your Signature</h2>
           <div class="panel-head-actions">
+            <button type="button" id="dateOrderBtn" class="btn-ghost btn-sm" hidden>Format: MM/DD/YYYY</button>
             <button type="button" id="toggleInputModeBtn" class="btn-ghost btn-sm" hidden></button>
-            <button type="button" id="expandPadBtn" class="btn-ghost btn-sm" data-i18n="expandPad"></button>
+            <button type="button" id="expandPadBtn" class="btn-ghost btn-sm" data-i18n="expandPad">Wide Pad</button>
           </div>
         </div>
 
         <div class="target-bar">
-          <span class="target-bar-label" data-i18n="targetBarLabel"></span>
+          <span class="target-bar-label" data-i18n="targetBarLabel">Active item:</span>
           <div id="targetSwitcher" class="target-pills" role="group"></div>
         </div>
 
@@ -102,62 +136,108 @@
         <p id="padGuide" class="subtle-tip"></p>
 
         <div class="brush-bar">
-          <div id="brushGroup" class="brush-group" role="group" aria-label="Brushes"></div>
+          <div id="brushGroup" class="brush-group" role="group" aria-label="Pens"></div>
           <div id="colorGroup" class="color-group" role="group" aria-label="Ink Colors"></div>
         </div>
 
         <div id="vaultSection" class="vault-bar" hidden>
-          <span class="vault-label" data-i18n="vaultLabel"></span>
+          <span id="vaultLabelEl" class="vault-label">Saved signatures:</span>
           <div id="vaultList" class="vault-list"></div>
-          <button type="button" id="clearVaultBtn" class="btn-link btn-xs" data-i18n="clearVault"></button>
+          <button type="button" id="clearVaultBtn" class="btn-link btn-xs" data-i18n="clearVault">Clear All</button>
         </div>
 
         <div id="inkPaperWrap" class="ink-paper">
           <canvas id="inkCanvas"></canvas>
         </div>
 
+        <div id="photoTuneBar" class="photo-tune-bar" hidden>
+          <label for="photoBoostSlider" data-i18n="photoBoostLabel">Ink weight:</label>
+          <input type="range" id="photoBoostSlider" min="-14" max="20" step="1" value="0">
+          <span id="photoBoostVal" class="mono-val">0</span>
+        </div>
+
+        <div id="stampAllInitialsBar" class="batch-initials-bar" hidden>
+          <button type="button" id="stampAllInitialsBtn" class="btn-tool btn-pro-action"></button>
+          <span class="pro-mini-tag">PRO</span>
+        </div>
+
         <div class="pan-bar">
           <div class="pan-left-group">
-            <button type="button" id="panLeftBtn" class="btn-tool btn-sm" data-i18n="panLeft" disabled></button>
-            <button type="button" id="panResetBtn" class="btn-ghost btn-sm" data-i18n="panReset" hidden></button>
+            <button type="button" id="panLeftBtn" class="btn-tool btn-sm" data-i18n="panLeft" disabled>← Slide Left</button>
+            <button type="button" id="panResetBtn" class="btn-ghost btn-sm" data-i18n="panReset" hidden>Start</button>
           </div>
           <div class="pan-right-group">
-            <button type="button" id="panRightBtn" class="btn-tool btn-sm btn-pan-next" data-i18n="panRight"></button>
-            <button type="button" id="nextFieldBtn" class="btn-tool btn-sm btn-accent" data-i18n="nextUnfilledBtn" hidden></button>
+            <button type="button" id="panRightBtn" class="btn-tool btn-sm btn-pan-next" data-i18n="panRight">Continue Right →</button>
+            <button type="button" id="nextFieldBtn" class="btn-tool btn-sm btn-accent" data-i18n="nextUnfilledBtn" hidden>Next Field →</button>
           </div>
         </div>
 
         <div class="pad-actions">
-          <button type="button" id="undoBtn" class="btn-tool" data-i18n="undo"></button>
-          <button type="button" id="clearBtn" class="btn-tool" data-i18n="clear"></button>
-          <button type="button" id="locateBtn" class="btn-tool" data-i18n="locateOnPage"></button>
+          <button type="button" id="undoBtn" class="btn-tool" data-i18n="undo">Undo</button>
+          <button type="button" id="clearBtn" class="btn-tool" data-i18n="clear">Clear</button>
+          <button type="button" id="locateBtn" class="btn-tool" data-i18n="locateOnPage">Locate</button>
           <label class="toggle-wrap">
             <input type="checkbox" id="clickDrawToggle">
-            <span data-i18n="clickDrawMode"></span>
+            <span data-i18n="clickDrawMode">Click-to-draw</span>
           </label>
         </div>
 
         <div class="pad-extra">
-          <button type="button" id="photoImportBtn" class="btn-tool" data-i18n="importPhoto"></button>
+          <button type="button" id="photoImportBtn" class="btn-tool" data-i18n="importPhoto">📷 Extract from Paper Photo</button>
           <input type="file" id="photoInput" accept="image/*" hidden>
-          <button type="button" id="saveVaultBtn" class="btn-tool" data-i18n="saveToVault"></button>
-          <button type="button" id="newSigSetBtn" class="btn-link btn-xs" data-i18n="addAnotherSig"></button>
+          <button type="button" id="saveVaultBtn" class="btn-tool" data-i18n="saveToVault">Save Locally</button>
+          <button type="button" id="newSigSetBtn" class="btn-link btn-xs" data-i18n="addAnotherSig">+ Add 2nd Signature</button>
         </div>
 
         <p id="padStatus" class="status-note" role="status"></p>
       </section>
 
       <section class="panel">
-        <h2 data-i18n="placeTitle"></h2>
+        <h2 data-i18n="placeTitle">2. Review Placement &amp; Parties</h2>
         <p id="placeHint" class="subtle-tip"></p>
         <div id="partyPicker" class="party-picker" hidden></div>
       </section>
 
       <section class="panel export-panel">
-        <h2 data-i18n="exportTitle"></h2>
-        <button type="button" id="exportPrimaryBtn" class="btn-primary" disabled data-i18n="saveBtnPdf"></button>
-        <button type="button" id="exportPdfAltBtn" class="btn-link" hidden data-i18n="saveAlsoPdf"></button>
-        <button type="button" id="shareFileBtn" class="btn-tool" hidden data-i18n="shareBtn"></button>
+        <h2 data-i18n="exportTitle">3. Export Mode &amp; Download</h2>
+
+        <div class="export-modes" role="radiogroup" aria-label="Export Mode">
+          <label class="mode-card is-selected" id="modeCleanCard">
+            <input type="radio" name="exportMode" value="clean" checked>
+            <div>
+              <div class="mode-card-title" data-i18n="modeCleanTitle">Clean Digital Vector</div>
+              <div class="mode-card-sub" data-i18n="modeCleanSub">Free · Crisp Bezier curves, keeps selectable text</div>
+            </div>
+          </label>
+          <label class="mode-card" id="modeScanCard">
+            <input type="radio" name="exportMode" value="scan">
+            <div>
+              <div class="mode-card-title">
+                <span data-i18n="modeScanTitle">Realistic Print &amp; Scan</span>
+                <span class="pro-mini-tag">PRO</span>
+              </div>
+              <div class="mode-card-sub" data-i18n="modeScanSub">240 DPI paper grain + subtle skew for strict wet-ink checks</div>
+            </div>
+          </label>
+        </div>
+
+        <div id="scanOptionsBox" class="scan-options-box" hidden>
+          <select id="scanPresetSelect" class="scan-select" aria-label="Scanner Preset">
+            <option value="office">Office Color Scanner (240 DPI · Subtle Skew)</option>
+            <option value="flatbed">Home Flatbed Scan (Warm Paper · Lid Vignette)</option>
+            <option value="bw">B&amp;W Copier / Fax (High-Contrast Monochrome)</option>
+          </select>
+          <button type="button" id="previewScanBtn" class="btn-tool btn-sm" data-i18n="previewScanBtn">🔍 Preview Scanned Page</button>
+        </div>
+
+        <label id="flattenRow" class="flatten-row">
+          <input type="checkbox" id="flattenFormsToggle" checked>
+          <span data-i18n="flattenLabel">Flatten &amp; lock interactive form fields</span>
+        </label>
+
+        <button type="button" id="exportPrimaryBtn" class="btn-primary" disabled data-i18n="saveBtnPdf">Download Signed PDF</button>
+        <button type="button" id="exportPdfAltBtn" class="btn-link" hidden data-i18n="saveAlsoPdf">Also save as PDF</button>
+        <button type="button" id="shareFileBtn" class="btn-tool" hidden data-i18n="shareBtn">Share Signed File</button>
 
         <div id="inAppResult" class="inapp-result" hidden>
           <p class="subtle-tip" data-i18n="longPressSave"></p>
@@ -169,5 +249,81 @@
       </section>
     </aside>
   </main>
+
+  <!-- Zero-Upload Technical Proof Modal -->
+  <div id="zeroUploadModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="zuTitle">
+      <div class="modal-head">
+        <h3 id="zuTitle">🔒 Verify Zero-Upload in 15 Seconds</h3>
+        <button type="button" class="modal-close" data-close-modal="zeroUploadModal" aria-label="Close">×</button>
+      </div>
+      <p class="modal-lead">Unlike cloud e-sign platforms, InkSign has <strong>no file upload backend</strong>. Your SSN, tax IDs, contracts, and signatures never leave your device's RAM.</p>
+      <ol class="verify-steps">
+        <li><strong>Check Browser DevTools:</strong> Press <code>F12</code> (or <code>Cmd+Opt+I</code>) → open the <strong>Network</strong> tab → drop your PDF, sign, and download. You will see <strong>0 outbound network requests</strong>.</li>
+        <li><strong>Kernel-Enforced CSP Sandbox:</strong> Inspect this page's <code>Content-Security-Policy</code> meta tag: <code>default-src 'none'; connect-src 'self'</code>. Your browser physically blocks data transmission to any external server.</li>
+        <li><strong>Airplane Mode Test:</strong> Turn off Wi-Fi right now — handwriting, photo shadow removal, and realistic scanner export all run 100% offline.</li>
+      </ol>
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" data-close-modal="zeroUploadModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scanned Look Live Preview & Pro License Unlock Modal -->
+  <div id="proModal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div class="modal-head">
+        <h3 id="proModalTitle">✦ InkSign Pro — Wet-Ink &amp; Scanner Studio</h3>
+        <button type="button" class="modal-close" data-close-modal="proModal" aria-label="Close">×</button>
+      </div>
+
+      <p id="proTriggerReason" class="pro-reason-banner" hidden></p>
+
+      <div id="scanPreviewWrap" class="scan-preview-wrap" hidden>
+        <div class="scan-preview-bar">
+          <span>Live Scanned Output Preview (Current Page):</span>
+          <select id="modalPresetSelect" class="scan-select scan-select-sm" aria-label="Preview Scanner Preset">
+            <option value="office">Office Color Scanner</option>
+            <option value="flatbed">Home Flatbed Scan</option>
+            <option value="bw">B&amp;W Copier / Fax</option>
+          </select>
+        </div>
+        <div class="scan-preview-stage">
+          <canvas id="scanPreviewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div id="proPlansGrid" class="pro-plans-grid">
+        <div class="plan-box">
+          <div class="plan-tag">Skip One Trip to FedEx</div>
+          <div class="plan-name">7-Day Emergency Pass</div>
+          <div class="plan-price">$4.99 <small>one-time</small></div>
+          <p class="plan-desc">Unlimited Scanned-Look PDFs, paper-photo wet-ink extraction &amp; all-page initials for 7 days. Never auto-renews.</p>
+          <a id="buy7dLink" href="./pricing.html#pass-7d" target="_blank" rel="noopener" class="btn-tool btn-accent plan-btn">Get 7-Day Pass →</a>
+        </div>
+        <div class="plan-box plan-box-featured">
+          <div class="plan-tag plan-tag-hot">Most Popular · No Subscriptions</div>
+          <div class="plan-name">Lifetime Pro License</div>
+          <div class="plan-price">$14.99 <small>pay once</small></div>
+          <p class="plan-desc">Own all Pro features forever on your browser: Realistic Print &amp; Scan, Photo Ink Extractor, All-Page Initials &amp; 12-slot Vault.</p>
+          <a id="buyLifeLink" href="./pricing.html#lifetime" target="_blank" rel="noopener" class="btn-primary plan-btn">Get Lifetime Pro ($14.99) →</a>
+        </div>
+      </div>
+
+      <div class="license-box">
+        <label for="licenseInput">Already have a license key? Paste below to unlock offline:</label>
+        <div class="license-input-row">
+          <input type="text" id="licenseInput" placeholder="INKSIGN1.eyJ2Ijox..." spellcheck="false" autocomplete="off">
+          <button type="button" id="activateKeyBtn" class="btn-tool btn-accent">Activate</button>
+        </div>
+        <p id="licenseStatusMsg" class="status-note" role="status"></p>
+      </div>
+
+      <div id="proActiveInfo" class="pro-active-box" hidden>
+        <span id="proActiveText"></span>
+        <button type="button" id="deactivateKeyBtn" class="btn-link btn-xs">Remove key from this browser</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

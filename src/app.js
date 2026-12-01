@@ -1,7 +1,9 @@
-// 墨签 InkSign 主控制器（全字段手写版）：签名、日期、拆分年月日、长串证件号/文字均支持多笔锋亲手手写与无损矢量导出
+// InkSign Global Studio Controller:
+// 100% Client-Side Wet-Ink Handwriting, Photo Shadow Removal, AcroForm + US/EU Layout Detection,
+// All-Page Initials, Realistic Print & Scan Optics, and Offline ECDSA License Verification.
 
 import * as pdfjs from '../vendor/pdfjs/pdf.min.mjs';
-import { I18N } from './i18n.js';
+import { COPY as L } from './i18n.js';
 import {
   BRUSH_LIST,
   INK_COLORS,
@@ -12,7 +14,11 @@ import {
   normalizeStrokes,
   drawShapedStrokes,
 } from './ink-engine.js';
-import { extractSignatureMask, tintSignatureMask } from './photo-matting.js';
+import {
+  preparePhotoContrastField,
+  buildMaskFromContrastField,
+  tintSignatureMask,
+} from './photo-matting.js';
 import {
   loadSavedSignatures,
   saveSignatureToVault,
@@ -21,8 +27,10 @@ import {
 } from './sig-vault.js';
 import {
   detectSignatureZones,
+  detectInitialsZones,
   detectDateZones,
   detectTextPromptZones,
+  detectAcroFormZones,
   matchNearestSigOwner,
 } from './field-detector.js';
 import { findHorizontalRuleNear } from './line-snap.js';
@@ -30,20 +38,39 @@ import {
   openPdfDocument,
   wrapImageBytesAsPdf,
   stampPdfDocument,
+  buildRasterizedScanPdf,
   buildDemoPdfBytes,
   isAsciiPrintable,
   EncryptedPdfError,
 } from './pdf-stamper.js';
-import { detectInAppBrowser, formatTodayString, classifySupportedFile } from './env-utils.js';
+import {
+  applyScanOpticsToCanvas,
+  renderDocumentAsScannedPages,
+} from './scan-effect.js';
+import {
+  loadActiveLicense,
+  activateLicenseToken,
+  clearSavedLicense,
+} from './license.js';
+import {
+  detectInAppBrowser,
+  detectDefaultDateOrder,
+  formatTodayParts,
+  formatTodayString,
+  classifySupportedFile,
+} from './env-utils.js';
 
 const $ = id => document.getElementById(id);
 const VENDOR_PDFJS_URL = new URL('../vendor/pdfjs/', import.meta.url).href;
 const IN_APP_ENV = detectInAppBrowser();
 
-let lang = navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
-let L = I18N[lang];
+let dateOrder = detectDefaultDateOrder();
+let licenseState = { active: false };
+let exportMode = 'clean'; // 'clean' | 'scan'
+let scanPreset = 'office';
+let pendingExportAfterUnlock = null;
 
-// 以 Blob URL 启动 pdf.worker，使其严格继承页面 CSP
+// Spawn pdf.worker via same-origin Blob URL so strict CSP is inherited cleanly
 let workerInitPromise = null;
 function ensurePdfWorker() {
   return (workerInitPromise ??= (async () => {
@@ -54,7 +81,7 @@ function ensurePdfWorker() {
   })());
 }
 
-// 文档会话状态
+// Document session state
 let docState = null;
 let currentPage = 0;
 let overlayItems = [];
@@ -65,22 +92,40 @@ let pendingFocusItem = null;
 let lastExportedFile = null;
 let renderTask = null;
 
-// 多套可复用签名集（用于签名栏多处复用及甲/乙方区分）
-let sigSets = [{ id: 1, rawStrokes: [], photoMask: null, prevPhotoMask: null, brush: 'gel', color: 'black', panX: 0, compiled: null }];
+function makeBlankInkRecord(extra = {}) {
+  return {
+    rawStrokes: [],
+    photoField: null,
+    photoBoost: 0,
+    photoMask: null,
+    prevPhotoMask: null,
+    brush: 'ballpoint',
+    color: 'blue',
+    panX: 0,
+    compiled: null,
+    ...extra,
+  };
+}
+
+// Reusable signature sets + dedicated initials set
+let sigSets = [makeBlankInkRecord({ id: 1 })];
 let activeSigId = 1;
 let nextSigId = 2;
+let initialsSet = makeBlankInkRecord({ id: 'initials' });
 
-// 当前画板正在编辑的目标：{ mode: 'sig', sid: number } | { mode: 'item', itemId: string }
+// Active pad target: { mode: 'sig', sid: number } | { mode: 'initials' } | { mode: 'item', itemId: string }
 let editTarget = { mode: 'sig', sid: 1 };
 
-// 当前画板活跃工作区状态
+// Active pad working state
 let rawStrokes = [];
 let currentStroke = null;
 let lastMoveTs = 0;
 let padRectSize = null;
 let padPanX = 0;
-let brush = 'gel';
-let inkColor = 'black';
+let brush = 'ballpoint';
+let inkColor = 'blue';
+let photoField = null;
+let photoBoost = 0;
 let photoMask = null;
 let prevPhotoMask = null;
 let tintedPhotoCache = null;
@@ -103,6 +148,7 @@ function getEditingItem() {
 }
 
 function getTargetRecord() {
+  if (editTarget.mode === 'initials') return initialsSet;
   if (editTarget.mode === 'item') {
     const it = getEditingItem();
     if (it) return it;
@@ -115,6 +161,8 @@ function stashPadStateToRecord() {
   const rec = getTargetRecord();
   if (!rec) return;
   rec.rawStrokes = rawStrokes;
+  rec.photoField = photoField;
+  rec.photoBoost = photoBoost;
   rec.photoMask = photoMask;
   rec.prevPhotoMask = prevPhotoMask;
   rec.brush = brush;
@@ -128,13 +176,15 @@ function loadPadStateFromRecord(rec, inheritPenIfBlank = false) {
   const nextBlank = !nextStrokes.length && !nextMask;
 
   rawStrokes = nextStrokes;
+  photoField = rec.photoField || null;
+  photoBoost = rec.photoBoost || 0;
   photoMask = nextMask;
   prevPhotoMask = rec.prevPhotoMask || null;
   padPanX = rec.panX || 0;
 
   if (!inheritPenIfBlank || !nextBlank) {
-    brush = rec.brush || brush || 'gel';
-    inkColor = rec.color || inkColor || 'black';
+    brush = rec.brush || brush || 'ballpoint';
+    inkColor = rec.color || inkColor || 'blue';
   } else {
     rec.brush = brush;
     rec.color = inkColor;
@@ -149,6 +199,9 @@ function selectEditTarget(nextTarget) {
     activeSigId = nextTarget.sid;
     editTarget = { mode: 'sig', sid: activeSigId };
     loadPadStateFromRecord(getSigSet(activeSigId), false);
+  } else if (nextTarget.mode === 'initials') {
+    editTarget = { mode: 'initials' };
+    loadPadStateFromRecord(initialsSet, false);
   } else {
     const it = overlayItems.find(x => x.id === nextTarget.itemId);
     if (!it) return;
@@ -157,6 +210,8 @@ function selectEditTarget(nextTarget) {
       loadPadStateFromRecord(it, true);
     } else {
       rawStrokes = [];
+      photoField = null;
+      photoBoost = 0;
       photoMask = null;
       prevPhotoMask = null;
       padPanX = 0;
@@ -174,18 +229,15 @@ function selectEditTarget(nextTarget) {
 }
 
 function compiledForOverlayItem(item) {
-  if (item.kind === 'sig') {
-    return getSigSet(item.sid)?.compiled || null;
-  }
-  if (item.kind === 'hand') {
-    return item.compiled || null;
-  }
+  if (item.kind === 'sig') return getSigSet(item.sid)?.compiled || null;
+  if (item.kind === 'initials') return initialsSet.compiled || null;
+  if (item.kind === 'hand') return item.compiled || null;
   return null;
 }
 
 function isItemFilled(item) {
   if (item.kind === 'check') return true;
-  if (item.kind === 'sig' || item.kind === 'hand') return !!compiledForOverlayItem(item);
+  if (item.kind === 'sig' || item.kind === 'initials' || item.kind === 'hand') return !!compiledForOverlayItem(item);
   if (item.kind === 'text') return !!item.value?.trim();
   return false;
 }
@@ -205,7 +257,6 @@ function dataUrlToBytes(dataUrl) {
   return arr;
 }
 
-// ---------------- 多语言与画板标题栏刷新 ----------------
 function itemDisplayLabel(item) {
   if (item.customLabel) return item.customLabel;
   if (item.role === 'date') return L.roleDate;
@@ -215,21 +266,34 @@ function itemDisplayLabel(item) {
   return L.roleText;
 }
 
+function isDateRole(role) {
+  return role === 'date' || role === 'year' || role === 'month' || role === 'day';
+}
+
 function refreshPadHeaderAndControls() {
   const editingItem = getEditingItem();
-  const isSigMode = !editingItem;
+  const isSig = editTarget.mode === 'sig';
+  const isInit = editTarget.mode === 'initials';
   const isTypedItem = editingItem?.kind === 'text';
 
-  if (isSigMode) {
+  if (isSig) {
     $('padHeading').textContent = L.padTitleSig;
     $('padGuide').textContent = L.padGuideSig;
     $('toggleInputModeBtn').hidden = true;
+    $('dateOrderBtn').hidden = true;
+  } else if (isInit) {
+    $('padHeading').textContent = L.padTitleInitials;
+    $('padGuide').textContent = L.padGuideInitials;
+    $('toggleInputModeBtn').hidden = true;
+    $('dateOrderBtn').hidden = true;
   } else {
     const lbl = itemDisplayLabel(editingItem);
     $('padHeading').textContent = L.padTitleItem(lbl);
     $('padGuide').textContent = L.padGuideLong;
     $('toggleInputModeBtn').hidden = false;
     $('toggleInputModeBtn').textContent = isTypedItem ? L.switchToHand : L.switchToTyped;
+    $('dateOrderBtn').hidden = !isDateRole(editingItem.role);
+    $('dateOrderBtn').textContent = L.flipDateOrder(dateOrder);
   }
 
   $('inkPaperWrap').hidden = isTypedItem;
@@ -237,13 +301,24 @@ function refreshPadHeaderAndControls() {
   document.querySelector('.pad-actions').hidden = isTypedItem;
   $('photoImportBtn').hidden = isTypedItem;
 
-  // 仅在编辑「签名」时显示存入常用签名按钮与多签名标签
-  $('saveVaultBtn').hidden = !isSigMode;
+  $('photoTuneBar').hidden = isTypedItem || !photoField;
+  if (photoField) {
+    $('photoBoostSlider').value = String(photoBoost);
+    $('photoBoostVal').textContent = photoBoost > 0 ? `+${photoBoost}` : String(photoBoost);
+  }
+
+  const totalPages = docState?.pdfDoc?.numPages || 1;
+  const showBatchInit = isInit && totalPages > 1;
+  $('stampAllInitialsBar').hidden = !showBatchInit;
+  if (showBatchInit) {
+    $('stampAllInitialsBtn').textContent = L.stampAllPagesBtn(totalPages);
+  }
+
+  $('saveVaultBtn').hidden = !(isSig || isInit);
   $('saveVaultBtn').disabled = isPadBlank();
   $('panLeftBtn').disabled = padPanX <= 0;
   $('panResetBtn').hidden = padPanX <= 0;
 
-  // 检查是否还有待手写/待填写的框
   const nextUnfilled = findNextUnfilledTarget();
   $('nextFieldBtn').hidden = !nextUnfilled;
 
@@ -264,6 +339,17 @@ function renderTargetPills() {
     pill.onclick = () => selectEditTarget({ mode: 'sig', sid: s.id });
     wrap.append(pill);
   });
+
+  if (overlayItems.some(it => it.kind === 'initials') || editTarget.mode === 'initials') {
+    const initPill = document.createElement('button');
+    initPill.type = 'button';
+    const active = editTarget.mode === 'initials';
+    initPill.className = 'target-pill' + (initialsSet.compiled ? ' is-done' : '');
+    initPill.setAttribute('aria-pressed', String(active));
+    initPill.textContent = L.targetInitialsName;
+    initPill.onclick = () => selectEditTarget({ mode: 'initials' });
+    wrap.append(initPill);
+  }
 
   for (const it of overlayItems) {
     if (it.kind !== 'hand' && it.kind !== 'text') continue;
@@ -286,13 +372,17 @@ function renderTargetPills() {
 }
 
 function findNextUnfilledTarget() {
-  // 优先检查签名是否还没写（且页面上有签名框）
   for (const s of sigSets) {
     const usedOnDoc = overlayItems.some(it => it.kind === 'sig' && it.sid === s.id);
     const isCurrent = editTarget.mode === 'sig' && editTarget.sid === s.id;
     if (usedOnDoc && !s.compiled && !isCurrent) {
-      return { mode: 'sig', sid: s.id };
+      const box = overlayItems.find(it => it.kind === 'sig' && it.sid === s.id);
+      return { mode: 'sig', sid: s.id, page: box?.page };
     }
+  }
+  if (overlayItems.some(it => it.kind === 'initials') && !initialsSet.compiled && editTarget.mode !== 'initials') {
+    const box = overlayItems.find(it => it.kind === 'initials');
+    return { mode: 'initials', page: box?.page };
   }
   for (const it of overlayItems) {
     if (it.kind !== 'hand' && it.kind !== 'text') continue;
@@ -312,6 +402,15 @@ $('nextFieldBtn').onclick = () => {
   }
   selectEditTarget(next);
   scrollToActiveBox();
+};
+
+$('dateOrderBtn').onclick = () => {
+  dateOrder = dateOrder === 'MDY' ? 'DMY' : 'MDY';
+  const parts = formatTodayParts(dateOrder);
+  const ed = getEditingItem();
+  if (ed && ed.role === 'date') ed.guideHint = parts.joined;
+  refreshPadHeaderAndControls();
+  redrawSignaturePad();
 };
 
 $('toggleInputModeBtn').onclick = () => {
@@ -339,11 +438,13 @@ $('toggleInputModeBtn').onclick = () => {
   updateNavAndHints();
 };
 
-function applyTranslations() {
-  L = I18N[lang];
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.title = L.title;
+function initStaticCopy() {
+  const isSeoPage = document.body.dataset.seoPage === '1';
+  if (!isSeoPage) {
+    document.title = L.title;
+  }
   document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (isSeoPage && el.hasAttribute('data-seo-keep')) return;
     const key = el.dataset.i18n;
     if (typeof L[key] === 'string') el.textContent = L[key];
   });
@@ -355,32 +456,207 @@ function applyTranslations() {
 
   $('inAppBanner').hidden = !IN_APP_ENV;
   if (IN_APP_ENV) {
-    $('inAppBanner').textContent = IN_APP_ENV === 'wechat' ? L.inAppWechatTip : L.inAppOtherTip;
+    $('inAppBanner').textContent = L.inAppOtherTip;
   }
 
   refreshPadHeaderAndControls();
   refreshBrushControls();
   renderVaultList();
   redrawSignaturePad();
-  if (docState) {
-    updatePrimaryExportLabel();
-    updateNavAndHints();
-    renderOverlayBoxes();
-  }
 }
 
-$('langBtn').onclick = () => {
-  lang = lang === 'zh' ? 'en' : 'zh';
-  applyTranslations();
-};
+// ---------------- Pro Gate & License UI ----------------
+function detectRequiredProReason() {
+  if (licenseState.active || !docState) return null;
+  if (exportMode === 'scan') {
+    return { code: 'scan', msg: L.proReasonScan };
+  }
+  const active = overlayItems.filter(isItemFilled);
+  if (active.some(it => compiledForOverlayItem(it)?.isPhoto)) {
+    return { code: 'photo', msg: L.proReasonPhoto };
+  }
+  if (active.some(it => it.kind === 'initials' && it.batchStamped)) {
+    return { code: 'batch_initials', msg: L.proReasonBatchInitials };
+  }
+  return null;
+}
+
+function refreshLicenseUi() {
+  const badge = $('proBadgeBtn');
+  if (licenseState.active) {
+    badge.textContent = L.proActiveBtn(licenseState.tier);
+    badge.classList.add('is-active');
+    $('proPlansGrid').hidden = true;
+    $('proActiveInfo').hidden = false;
+    const expStr = licenseState.exp
+      ? `Valid until ${new Date(licenseState.exp * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+      : 'Lifetime browser license active';
+    $('proActiveText').textContent = `✦ Pro Unlocked (${expStr})`;
+  } else {
+    badge.textContent = L.unlockProBtn;
+    badge.classList.remove('is-active');
+    $('proPlansGrid').hidden = false;
+    $('proActiveInfo').hidden = true;
+  }
+  updatePrimaryExportLabel();
+}
 
 function updatePrimaryExportLabel() {
   if (!docState) return;
-  $('exportPrimaryBtn').textContent = docState.origImg ? L.saveBtnImg : L.saveBtnPdf;
-  $('exportPdfAltBtn').hidden = !docState.origImg;
+  const needPro = detectRequiredProReason();
+  const btn = $('exportPrimaryBtn');
+  if (needPro) {
+    btn.textContent = L.saveBtnPdfPro;
+    btn.classList.add('is-pro-cta');
+  } else {
+    btn.textContent = docState.origImg && exportMode === 'clean' ? L.saveBtnImg : L.saveBtnPdf;
+    btn.classList.remove('is-pro-cta');
+  }
+  $('exportPdfAltBtn').hidden = !(docState.origImg && exportMode === 'clean');
 }
 
-// ---------------- 打开与校验 PDF / 图片 ----------------
+async function renderModalScanPreview() {
+  const wrap = $('scanPreviewWrap');
+  if (!docState || isExportDisabled()) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  const presetId = $('modalPresetSelect').value || scanPreset;
+  try {
+    const activeItems = buildStampPayloadItems();
+    const stampedBytes = await stampPdfDocument(
+      docState.bytes,
+      activeItems,
+      docState.views.map(v => v.transform),
+      { flattenForms: $('flattenFormsToggle').checked },
+    );
+    const previewDoc = await pdfjs.getDocument({ data: stampedBytes, isEvalSupported: false }).promise;
+    const page = await previewDoc.getPage(currentPage + 1);
+    const vp1 = page.getViewport({ scale: 1 });
+    const scale = Math.min(1.45, 960 / Math.max(vp1.width, vp1.height));
+    const vp = page.getViewport({ scale });
+
+    const raw = document.createElement('canvas');
+    raw.width = Math.ceil(vp.width);
+    raw.height = Math.ceil(vp.height);
+    await page.render({ canvasContext: raw.getContext('2d'), canvas: raw, viewport: vp, intent: 'print' }).promise;
+    previewDoc.loadingTask.destroy();
+
+    const scanned = applyScanOpticsToCanvas(raw, presetId, currentPage);
+    const target = $('scanPreviewCanvas');
+    target.width = scanned.width;
+    target.height = scanned.height;
+    target.getContext('2d').drawImage(scanned, 0, 0);
+  } catch (err) {
+    console.error(err);
+    wrap.hidden = true;
+  }
+}
+
+async function openProModal(reasonMsg = '', showScanPreview = false) {
+  const banner = $('proTriggerReason');
+  banner.hidden = !reasonMsg;
+  banner.textContent = reasonMsg;
+  $('licenseStatusMsg').textContent = '';
+  $('licenseStatusMsg').classList.remove('is-err');
+  $('modalPresetSelect').value = scanPreset;
+  $('proModal').hidden = false;
+
+  if (showScanPreview && docState && !isExportDisabled()) {
+    await renderModalScanPreview();
+  } else {
+    $('scanPreviewWrap').hidden = true;
+  }
+}
+
+$('zeroUploadBtn').onclick = () => {
+  $('zeroUploadModal').hidden = false;
+};
+
+$('proBadgeBtn').onclick = () => {
+  pendingExportAfterUnlock = null;
+  openProModal('', exportMode === 'scan');
+};
+
+document.querySelectorAll('[data-close-modal]').forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.closeModal;
+    $(id).hidden = true;
+    if (id === 'proModal') pendingExportAfterUnlock = null;
+  };
+});
+
+[$('zeroUploadModal'), $('proModal')].forEach(backdrop => {
+  backdrop.onclick = e => {
+    if (e.target === backdrop) {
+      backdrop.hidden = true;
+      if (backdrop.id === 'proModal') pendingExportAfterUnlock = null;
+    }
+  };
+});
+
+$('modalPresetSelect').onchange = () => {
+  scanPreset = $('modalPresetSelect').value;
+  $('scanPresetSelect').value = scanPreset;
+  renderModalScanPreview();
+};
+
+$('activateKeyBtn').onclick = async () => {
+  const keyStr = $('licenseInput').value.trim();
+  const msgEl = $('licenseStatusMsg');
+  msgEl.classList.remove('is-err');
+  const res = await activateLicenseToken(keyStr);
+  if (!res.valid) {
+    msgEl.classList.add('is-err');
+    msgEl.textContent =
+      res.reason === 'EXPIRED'
+        ? L.licenseExpired
+        : res.reason === 'BAD_SIGNATURE'
+          ? L.licenseBadSig
+          : L.licenseInvalidFormat;
+    return;
+  }
+  licenseState = await loadActiveLicense();
+  refreshLicenseUi();
+  msgEl.textContent = L.licenseSuccess(res.tier);
+  $('licenseInput').value = '';
+
+  if (pendingExportAfterUnlock) {
+    const { forcePdf } = pendingExportAfterUnlock;
+    pendingExportAfterUnlock = null;
+    $('proModal').hidden = true;
+    await exportSignedDocument(forcePdf);
+  }
+};
+
+$('deactivateKeyBtn').onclick = async () => {
+  clearSavedLicense();
+  licenseState = { active: false };
+  refreshLicenseUi();
+};
+
+// Export Mode Radio & Scan Options
+document.querySelectorAll('input[name="exportMode"]').forEach(radio => {
+  radio.onchange = () => {
+    exportMode = radio.value;
+    $('modeCleanCard').classList.toggle('is-selected', exportMode === 'clean');
+    $('modeScanCard').classList.toggle('is-selected', exportMode === 'scan');
+    $('scanOptionsBox').hidden = exportMode !== 'scan';
+    updatePrimaryExportLabel();
+  };
+});
+
+$('scanPresetSelect').onchange = () => {
+  scanPreset = $('scanPresetSelect').value;
+};
+
+$('previewScanBtn').onclick = () => {
+  pendingExportAfterUnlock = null;
+  openProModal('', true);
+};
+
+// ---------------- Open & Validate PDF / Image ----------------
 async function convertImageBytesToPdfBundle(bytes, mimeType) {
   const blob = new Blob([bytes], { type: mimeType || 'image/jpeg' });
   const bitmap = await createImageBitmap(blob, { imageOrientation: 'from-image' });
@@ -423,6 +699,16 @@ function buildDownscaledGray(sourceCanvas) {
     gray[i] = (rgba[i * 4] * 299 + rgba[i * 4 + 1] * 587 + rgba[i * 4 + 2] * 114) / 1000;
   }
   return { gray, width, height };
+}
+
+function mergeNonOverlappingZones(primaryList, extraList) {
+  const out = [...primaryList];
+  for (const z of extraList) {
+    if (!out.some(o => o.page === z.page && Math.abs(o.x - z.x) < 64 && Math.abs(o.bottom - z.bottom) < 22)) {
+      out.push(z);
+    }
+  }
+  return out;
 }
 
 async function openDocumentBytes(rawBytes, fileName, mimeType = '') {
@@ -476,19 +762,45 @@ async function openDocumentBytes(rawBytes, fileName, mimeType = '') {
     if (perms) throw new Error('ERR_PASSWORD');
 
     const views = [];
-    const sigZones = [];
-    const dateZones = [];
-    const promptZones = [];
+    let sigZones = [];
+    let initialsZones = [];
+    let dateZones = [];
+    let promptZones = [];
+    let checkZones = [];
+    let hasAcroWidgets = false;
 
     for (let pIdx = 0; pIdx < pdfDoc.numPages; pIdx++) {
       const page = await pdfDoc.getPage(pIdx + 1);
       const vp = page.getViewport({ scale: 1 });
-      const textItems = (await page.getTextContent()).items;
+      const [textContent, annotations] = await Promise.all([
+        page.getTextContent(),
+        page.getAnnotations().catch(() => []),
+      ]);
       views.push({ w: vp.width, h: vp.height, transform: vp.transform });
 
-      for (const z of detectSignatureZones(textItems, vp)) sigZones.push({ page: pIdx, ...z });
-      for (const z of detectDateZones(textItems, vp)) dateZones.push({ page: pIdx, ...z });
-      for (const z of detectTextPromptZones(textItems, vp)) promptZones.push({ page: pIdx, ...z });
+      const acro = detectAcroFormZones(annotations, vp);
+      if (acro.sigZones.length || acro.initialsZones.length || acro.dateZones.length || acro.promptZones.length || acro.checkZones.length) {
+        hasAcroWidgets = true;
+      }
+
+      const withPage = list => list.map(z => ({ page: pIdx, ...z }));
+      sigZones = mergeNonOverlappingZones(
+        sigZones.concat(withPage(acro.sigZones)),
+        withPage(detectSignatureZones(textContent.items, vp)),
+      );
+      initialsZones = mergeNonOverlappingZones(
+        initialsZones.concat(withPage(acro.initialsZones)),
+        withPage(detectInitialsZones(textContent.items, vp)),
+      );
+      dateZones = mergeNonOverlappingZones(
+        dateZones.concat(withPage(acro.dateZones)),
+        withPage(detectDateZones(textContent.items, vp)),
+      );
+      promptZones = mergeNonOverlappingZones(
+        promptZones.concat(withPage(acro.promptZones)),
+        withPage(detectTextPromptZones(textContent.items, vp)),
+      );
+      checkZones = checkZones.concat(withPage(acro.checkZones));
     }
 
     const fieldObjs = await pdfDoc.getFieldObjects().catch(() => null);
@@ -501,8 +813,11 @@ async function openDocumentBytes(rawBytes, fileName, mimeType = '') {
       pdfDoc,
       views,
       sigZones,
+      initialsZones,
       dateZones,
       promptZones,
+      checkZones,
+      hasAcroWidgets,
       origImg,
       grayImg,
       chosenParty: null,
@@ -517,6 +832,8 @@ async function openDocumentBytes(rawBytes, fileName, mimeType = '') {
     lastExportedFile = null;
     $('inAppResult').hidden = true;
     $('shareFileBtn').hidden = true;
+    $('flattenRow').hidden = !hasAcroWidgets;
+    $('flattenFormsToggle').checked = hasAcroWidgets;
     $('pageStage').classList.toggle('tap-line-mode', !!grayImg && !sigZones.length);
 
     const hasCryptoSig = Object.values(fieldObjs || {}).flat().some(f => f.type === 'signature');
@@ -526,16 +843,19 @@ async function openDocumentBytes(rawBytes, fileName, mimeType = '') {
     $('studioView').hidden = false;
     $('reopenBtn').hidden = false;
     $('docName').textContent = fileName;
-    updatePrimaryExportLabel();
 
-    // 默认切回第 1 套签名
     selectEditTarget({ mode: 'sig', sid: sigSets[0].id });
     resizeSignaturePad();
 
-    const firstSaved = isPadBlank() ? loadSavedSignatures()[0] : null;
-    if (firstSaved) {
-      await applyVaultEntry(firstSaved);
+    const firstSavedSig = isPadBlank() ? loadSavedSignatures('sig')[0] : null;
+    if (firstSavedSig) {
+      await applyVaultEntry(firstSavedSig);
       docState.usedVault = true;
+    }
+
+    const firstSavedInit = !initialsSet.compiled ? loadSavedSignatures('initials')[0] : null;
+    if (firstSavedInit) {
+      await preloadInitialsFromVault(firstSavedInit);
     }
 
     const distinctParties = [...new Set(sigZones.map(z => z.party).filter(Boolean))];
@@ -546,7 +866,6 @@ async function openDocumentBytes(rawBytes, fileName, mimeType = '') {
     }
 
     compileActiveTarget();
-    // 若常用签名已自动载入，自动把画板切到下一处待手写框（例如手写日期框），开箱即写
     if (docState.usedVault) {
       const next = findNextUnfilledTarget();
       if (next) selectEditTarget(next);
@@ -554,6 +873,7 @@ async function openDocumentBytes(rawBytes, fileName, mimeType = '') {
       refreshPadHeaderAndControls();
     }
 
+    updatePrimaryExportLabel();
     const targetPage = overlayItems.length ? overlayItems[0].page : sigZones.length ? sigZones[0].page : 0;
     navigateToPage(targetPage);
     window.scrollTo(0, 0);
@@ -596,9 +916,14 @@ $('dropZone').onkeydown = e => {
   }
 };
 
-$('sampleBtn').onclick = async () => {
-  const bytes = await buildDemoPdfBytes();
-  await openDocumentBytes(bytes, 'sample-authorization.pdf', 'application/pdf');
+$('sampleNdaBtn').onclick = async () => {
+  const bytes = await buildDemoPdfBytes('nda');
+  await openDocumentBytes(bytes, 'mutual-nda-sample.pdf', 'application/pdf');
+};
+
+$('sampleW9Btn').onclick = async () => {
+  const bytes = await buildDemoPdfBytes('w9');
+  await openDocumentBytes(bytes, 'w9-tax-verification-sample.pdf', 'application/pdf');
 };
 
 $('reopenBtn').onclick = () => {
@@ -622,7 +947,7 @@ window.addEventListener('beforeunload', e => {
   if (hasUnsavedChanges) e.preventDefault();
 });
 
-// ---------------- 画板手写、辅助格线与横向平移续写 ----------------
+// ---------------- Handwriting Pad, Guides & Pan-to-Continue ----------------
 function getTintedPhotoCanvas() {
   if (tintedPhotoCache?.mask === photoMask && tintedPhotoCache.color === inkColor) {
     return tintedPhotoCache.canvas;
@@ -644,7 +969,6 @@ function drawPaperGuides(pw, ph) {
   const editingItem = getEditingItem();
   inkCtx.save();
 
-  // 基线虚线
   const baseY = Math.round(ph * 0.74);
   inkCtx.strokeStyle = '#e2e8f0';
   inkCtx.lineWidth = 1;
@@ -654,7 +978,6 @@ function drawPaperGuides(pw, ph) {
   inkCtx.lineTo(pw - 14, baseY);
   inkCtx.stroke();
 
-  // 手写日期或长号码时绘制竖向分格浅辅助线（随横向平移同步滚动，仅显示在画板上，绝不导出）
   if (editingItem && editingItem.kind === 'hand') {
     const cellW = 52;
     const offset = -(padPanX % cellW);
@@ -671,11 +994,13 @@ function drawPaperGuides(pw, ph) {
 
   inkCtx.setLineDash([]);
   inkCtx.fillStyle = '#94a3b8';
-  inkCtx.font = '12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+  inkCtx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   let watermark = L.canvasWatermarkSig;
-  if (editingItem) {
-    if (editingItem.role === 'date' || editingItem.role === 'year' || editingItem.role === 'month' || editingItem.role === 'day') {
-      watermark = L.canvasWatermarkDate(editingItem.guideHint || formatTodayString(lang));
+  if (editTarget.mode === 'initials') {
+    watermark = L.canvasWatermarkInitials;
+  } else if (editingItem) {
+    if (isDateRole(editingItem.role)) {
+      watermark = L.canvasWatermarkDate(editingItem.guideHint || formatTodayString(dateOrder));
     } else {
       watermark = L.canvasWatermarkText(itemDisplayLabel(editingItem));
     }
@@ -686,7 +1011,7 @@ function drawPaperGuides(pw, ph) {
 
 function redrawSignaturePad() {
   const pw = padRectSize?.w || 340;
-  const ph = padRectSize?.h || 162;
+  const ph = padRectSize?.h || 160;
   inkCtx.clearRect(0, 0, pw, ph);
   drawPaperGuides(pw, ph);
 
@@ -712,7 +1037,6 @@ function resizeSignaturePad() {
     const b = measureBounds(rawStrokes);
     const isPannedLongLine = padPanX > 0 || b.width > padRectSize.w * 1.05;
     if (isPannedLongLine) {
-      // 长串续写模式仅按高度等比适配，不强行把整串长号码压扁进单屏宽度
       const ky = rect.height / padRectSize.h;
       rawStrokes = rawStrokes.map(s => s.map(pt => ({ ...pt, x: pt.x * ky, y: pt.y * ky, base: pt.base * ky })));
       padPanX = Math.max(0, Math.round(padPanX * ky));
@@ -737,7 +1061,6 @@ function resizeSignaturePad() {
   redrawSignaturePad();
 }
 
-// 横向平移续写按钮逻辑
 $('panRightBtn').onclick = () => {
   finishPadStroke();
   const pw = padRectSize?.w || 340;
@@ -777,7 +1100,6 @@ function padWorldPoint(e) {
 
 function defaultBaseWidth() {
   const base = Math.max(4, Math.min(8.2, (padRectSize?.w || 360) / 84));
-  // 写日期或号码时笔锋略精炼一点，方便写多位数字不粘连
   return editTarget.mode === 'item' ? base * 0.86 : base;
 }
 
@@ -789,6 +1111,7 @@ function startPadStroke(e) {
   if (photoMask) {
     prevPhotoMask = photoMask;
     photoMask = null;
+    photoField = null;
   }
   const p = padWorldPoint(e);
   currentStroke = [{ x: p.x, y: p.y, base: defaultBaseWidth(), speed: 0, pressure: pointerPressure(e) }];
@@ -848,7 +1171,7 @@ $('clickDrawToggle').onchange = finishPadStroke;
 const SAMPLE_WAVE = Array.from({ length: 36 }, (_, i) => {
   const phase = (i / 35) * Math.PI * 2.1;
   return {
-    x: 6 + i * 1.35,
+    x: 6 + i * 1.3,
     y: 11 - 5.5 * Math.sin(phase),
     base: 2.9,
     speed: 0.22 + 1.05 * Math.sin(phase / 2) ** 2,
@@ -913,7 +1236,7 @@ function refreshBrushControls() {
     const span = btn.querySelector('span');
     if (span) span.textContent = L[`pen_${bid}`] || bid;
     const cv = btn.querySelector('canvas');
-    const w = 58, h = 22;
+    const w = 56, h = 22;
     cv.width = Math.round(w * dpr);
     cv.height = Math.round(h * dpr);
     const ctx = cv.getContext('2d');
@@ -940,6 +1263,7 @@ function compileActiveTarget() {
       height: photoMask.height,
       previewUrl: dataUrl,
       rgbUnit: colorToRgbUnit(inkColor),
+      isPhoto: true,
     };
   } else if (rawStrokes.length) {
     const norm = normalizeStrokes(computeStyledStrokes(rawStrokes, brush));
@@ -955,13 +1279,13 @@ function compileActiveTarget() {
       ...norm,
       rgbUnit,
       previewUrl: c.toDataURL('image/png'),
+      isPhoto: false,
     };
   }
 
   const rec = getTargetRecord();
   if (rec) {
     rec.compiled = compiled;
-    // 若为拆分式「年/月/日」空位且用户尚未手动拖移，手写后自动在槽位内水平居中
     if (compiled && rec.slotX != null && !rec.userMoved && rec.w == null && docState) {
       const dims = itemDimensions(rec);
       rec.x = Math.max(0, rec.slotX + Math.max(0, (rec.slotW - dims.w) / 2));
@@ -972,6 +1296,7 @@ function compileActiveTarget() {
 
   if (docState) {
     markDocumentDirty();
+    updatePrimaryExportLabel();
     renderOverlayBoxes();
     updateNavAndHints();
   }
@@ -981,6 +1306,7 @@ function undoPadAction() {
   currentStroke = null;
   if (photoMask) {
     photoMask = null;
+    photoField = null;
   } else {
     rawStrokes.pop();
     if (!rawStrokes.length && prevPhotoMask) {
@@ -996,6 +1322,8 @@ $('undoBtn').onclick = undoPadAction;
 $('clearBtn').onclick = () => {
   currentStroke = null;
   rawStrokes = [];
+  photoField = null;
+  photoBoost = 0;
   photoMask = null;
   prevPhotoMask = null;
   padPanX = 0;
@@ -1020,8 +1348,19 @@ $('expandPadBtn').onclick = () => toggleFullscreenPad();
 $('locateBtn').onclick = () => scrollToActiveBox();
 
 window.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && $('padPanel').classList.contains('pad-fullscreen')) {
-    toggleFullscreenPad(false);
+  if (e.key === 'Escape') {
+    if (!$('proModal').hidden) {
+      $('proModal').hidden = true;
+      pendingExportAfterUnlock = null;
+      return;
+    }
+    if (!$('zeroUploadModal').hidden) {
+      $('zeroUploadModal').hidden = true;
+      return;
+    }
+    if ($('padPanel').classList.contains('pad-fullscreen')) {
+      toggleFullscreenPad(false);
+    }
   }
   if (
     (e.metaKey || e.ctrlKey) &&
@@ -1029,18 +1368,18 @@ window.addEventListener('keydown', e => {
     e.key.toLowerCase() === 'z' &&
     docState &&
     !isPadBlank() &&
-    !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')
+    !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')
   ) {
     e.preventDefault();
     undoPadAction();
   }
 });
 
-// ---------------- 多套签名集管理 ----------------
+// ---------------- Multi-Signature Set Management ----------------
 function createNewSignatureSet() {
   stashPadStateToRecord();
   const id = nextSigId++;
-  sigSets.push({ id, rawStrokes: [], photoMask: null, prevPhotoMask: null, brush, color: inkColor, panX: 0, compiled: null });
+  sigSets.push(makeBlankInkRecord({ id, brush, color: inkColor }));
   selectEditTarget({ mode: 'sig', sid: id });
 }
 
@@ -1101,7 +1440,7 @@ function renderSignatureSetTabs() {
 
 $('newSigSetBtn').onclick = createNewSignatureSet;
 
-// ---------------- 纸面手写拍照抠图与本机签名库 ----------------
+// ---------------- Paper Photo Extraction + Contrast Slider + Vault ----------------
 $('photoImportBtn').onclick = () => $('photoInput').click();
 $('photoInput').onchange = async e => {
   const file = e.target.files[0];
@@ -1115,20 +1454,37 @@ $('photoInput').onchange = async e => {
     c.height = Math.max(1, Math.round(bm.height * sc));
     const ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(bm, 0, 0, c.width, c.height);
-    const mask = extractSignatureMask(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+
+    const field = preparePhotoContrastField(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+    const mask = buildMaskFromContrastField(field, 0);
     if (!mask) throw new Error('NO_INK');
 
     finishPadStroke();
     rawStrokes = [];
     padPanX = 0;
     prevPhotoMask = null;
+    photoField = field;
+    photoBoost = 0;
     photoMask = mask;
     redrawSignaturePad();
     compileActiveTarget();
+    $('padStatus').textContent = L.photoPreviewTip;
   } catch (err) {
     console.error(err);
     $('padStatus').textContent = L.photoErrMsg;
   }
+};
+
+$('photoBoostSlider').oninput = () => {
+  if (!photoField) return;
+  const nextBoost = Number($('photoBoostSlider').value) || 0;
+  const mask = buildMaskFromContrastField(photoField, nextBoost);
+  if (!mask) return;
+  photoBoost = nextBoost;
+  $('photoBoostVal').textContent = photoBoost > 0 ? `+${photoBoost}` : String(photoBoost);
+  photoMask = mask;
+  redrawSignaturePad();
+  compileActiveTarget();
 };
 
 function serializePhotoMaskPng() {
@@ -1144,12 +1500,14 @@ function serializePhotoMaskPng() {
 }
 
 $('saveVaultBtn').onclick = async () => {
-  if (editTarget.mode !== 'sig') return;
+  if (editTarget.mode !== 'sig' && editTarget.mode !== 'initials') return;
   finishPadStroke();
   if (isPadBlank()) return;
-  const sigRec = getSigSet(editTarget.sid);
-  if (!sigRec?.compiled) compileActiveTarget();
-  const comp = sigRec.compiled;
+  const rec = getTargetRecord();
+  if (!rec?.compiled) compileActiveTarget();
+  const comp = rec.compiled;
+  const vaultKind = editTarget.mode === 'initials' ? 'initials' : 'sig';
+
   try {
     const img = new Image();
     img.src = comp.previewUrl;
@@ -1164,22 +1522,31 @@ $('saveVaultBtn').onclick = async () => {
 
     saveSignatureToVault(
       photoMask
-        ? { maskPng: serializePhotoMaskPng(), color: inkColor, thumb }
-        : { rawStrokes, brush, color: inkColor, thumb },
+        ? { kind: vaultKind, maskPng: serializePhotoMaskPng(), color: inkColor, thumb }
+        : { kind: vaultKind, rawStrokes, brush, color: inkColor, thumb },
+      licenseState.active,
     );
     $('padStatus').textContent = L.vaultSavedMsg;
     renderVaultList();
   } catch (err) {
+    if (err?.message === 'VAULT_PRO_LIMIT') {
+      pendingExportAfterUnlock = null;
+      openProModal(L.proReasonVault, false);
+      return;
+    }
     console.error(err);
     $('padStatus').textContent = L.vaultErrMsg;
   }
 };
 
 function renderVaultList() {
-  const entries = loadSavedSignatures();
+  const isSigOrInit = editTarget.mode === 'sig' || editTarget.mode === 'initials';
+  const kindFilter = editTarget.mode === 'initials' ? 'initials' : 'sig';
+  const entries = isSigOrInit ? loadSavedSignatures(kindFilter) : [];
   const sec = $('vaultSection');
   const listEl = $('vaultList');
-  sec.hidden = !entries.length || editTarget.mode !== 'sig';
+  sec.hidden = !entries.length || !isSigOrInit;
+  $('vaultLabelEl').textContent = kindFilter === 'initials' ? L.vaultLabelInit : L.vaultLabelSig;
   listEl.replaceChildren();
   if (sec.hidden) return;
 
@@ -1222,8 +1589,10 @@ $('clearVaultBtn').onclick = () => {
 async function applyVaultEntry(entry) {
   finishPadStroke();
   prevPhotoMask = null;
+  photoField = null;
+  photoBoost = 0;
   padPanX = 0;
-  inkColor = INK_COLORS[entry.color] ? entry.color : 'black';
+  inkColor = INK_COLORS[entry.color] ? entry.color : 'blue';
 
   if (entry.maskPng) {
     const im = new Image();
@@ -1238,18 +1607,18 @@ async function applyVaultEntry(entry) {
     const alpha = new Uint8Array(c.width * c.height);
     for (let i = 0; i < alpha.length; i++) alpha[i] = rgba[i * 4 + 3];
     rawStrokes = [];
-    photoMask = { alpha, width: c.width, height: c.height };
+    photoMask = { alpha, width: c.width, height: c.height, isPhoto: true };
   } else if (Array.isArray(entry.rawStrokes)) {
-    brush = BRUSH_LIST.some(b => b.id === entry.brush) ? entry.brush : 'gel';
+    brush = BRUSH_LIST.some(b => b.id === entry.brush) ? entry.brush : 'ballpoint';
     photoMask = null;
     const b = measureBounds(entry.rawStrokes);
     const pw = padRectSize?.w || 340;
-    const ph = padRectSize?.h || 162;
+    const ph = padRectSize?.h || 160;
     const sc = Math.min(1, (pw * 0.88) / b.width, (ph * 0.78) / b.height);
     const ox = (pw - b.width * sc) / 2;
     const oy = (ph - b.height * sc) / 2;
     rawStrokes = entry.rawStrokes.map(s =>
-      s.map(pt => ({ ...pt, x: (pt.x - b.x) * sc + ox, y: (pt.y - b.y) * sc + oy, base: (pt.base || 4.5) * sc })),
+      s.map(pt => ({ ...pt, x: (pt.x - b.x) * sc + ox, y: (pt.y - b.y) * sc + oy, base: (pt.base || 4.4) * sc })),
     );
   }
 
@@ -1258,7 +1627,51 @@ async function applyVaultEntry(entry) {
   compileActiveTarget();
 }
 
-// ---------------- 页面渲染、几何比例与全字段手写框 ----------------
+async function preloadInitialsFromVault(entry) {
+  const prevTarget = { ...editTarget };
+  selectEditTarget({ mode: 'initials' });
+  await applyVaultEntry(entry);
+  selectEditTarget(prevTarget);
+}
+
+// ---------------- All-Page Initials Batch Action ----------------
+$('stampAllInitialsBtn').onclick = () => {
+  if (!docState) return;
+  const totalPages = docState.pdfDoc.numPages;
+  const refOnPage =
+    overlayItems.find(it => it.kind === 'initials' && it.page === currentPage) ||
+    overlayItems.find(it => it.kind === 'initials');
+
+  const refView = docState.views[refOnPage ? refOnPage.page : currentPage];
+  const rx = refOnPage ? refOnPage.x / refView.w : 0.8;
+  const rBottom = refOnPage ? refOnPage.bottom / refView.h : 0.92;
+  const rw = refOnPage?.w ? refOnPage.w / refView.w : null;
+
+  for (let p = 0; p < totalPages; p++) {
+    if (overlayItems.some(it => it.kind === 'initials' && it.page === p)) continue;
+    const pv = docState.views[p];
+    const detectedZone = docState.initialsZones.find(
+      z => z.page === p && (!docState.chosenParty || !z.party || z.party === docState.chosenParty),
+    );
+    overlayItems.push({
+      id: newItemId(),
+      kind: 'initials',
+      page: p,
+      x: detectedZone ? detectedZone.x : Math.max(8, Math.min(pv.w - 64, rx * pv.w)),
+      bottom: detectedZone ? detectedZone.bottom : Math.max(26, Math.min(pv.h - 8, rBottom * pv.h)),
+      w: rw ? rw * pv.w : null,
+      batchStamped: true,
+    });
+  }
+
+  markDocumentDirty();
+  updatePrimaryExportLabel();
+  renderOverlayBoxes();
+  updateNavAndHints();
+  $('padStatus').textContent = L.stampedAllPagesMsg(totalPages);
+};
+
+// ---------------- Page Geometry & Overlay Boxes ----------------
 function markDocumentDirty() {
   hasUnsavedChanges = overlayItems.some(isItemFilled) || !isPadBlank();
   lastExportedFile = null;
@@ -1269,11 +1682,15 @@ function markDocumentDirty() {
 
 function sigAspectRatio(item) {
   const c = compiledForOverlayItem(item);
-  return c ? c.height / c.width : 0.34;
+  if (c) return c.height / c.width;
+  return item.kind === 'initials' ? 0.52 : 0.34;
 }
 
 function sigWidth(item) {
-  return item.w ?? Math.min(112, 38 / sigAspectRatio(item), docState.views[item.page].w * 0.58);
+  if (item.w != null) return item.w;
+  const maxDefault = item.kind === 'initials' ? 54 : 116;
+  const targetH = item.kind === 'initials' ? 24 : 38;
+  return Math.min(maxDefault, targetH / sigAspectRatio(item), docState.views[item.page].w * 0.58);
 }
 
 function handBoxDimensions(item) {
@@ -1281,7 +1698,7 @@ function handBoxDimensions(item) {
   const baseH = item.targetHeight || 18;
   const comp = item.compiled;
   if (!comp) {
-    const emptyW = item.w ?? Math.max(48, Math.min(118, item.slotW ? item.slotW * 0.92 : 92));
+    const emptyW = item.w ?? Math.max(46, Math.min(120, item.slotW ? item.slotW * 0.92 : 92));
     return { w: emptyW, h: baseH };
   }
   const aspect = comp.height / comp.width;
@@ -1297,7 +1714,7 @@ function handBoxDimensions(item) {
 function textFontFamily(str) {
   return isAsciiPrintable(str)
     ? 'Helvetica, Arial, sans-serif'
-    : 'system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+    : 'system-ui, -apple-system, "Segoe UI", sans-serif';
 }
 
 function measureTextBoxWidth(item) {
@@ -1320,11 +1737,11 @@ function defaultPageFontSize(pageIdx) {
 
 function defaultHandLineHeight(pageIdx, zoneH) {
   const base = zoneH ? zoneH * 1.55 : defaultPageFontSize(pageIdx) * 1.65;
-  return Math.max(15, Math.min(26, Math.round(base)));
+  return Math.max(15, Math.min(25, Math.round(base)));
 }
 
 function isNearZone(item, zone) {
-  return item.page === zone.page && Math.abs(item.x - zone.x) < 58 && Math.abs(item.bottom - zone.bottom) < 28;
+  return item.page === zone.page && Math.abs(item.x - zone.x) < 58 && Math.abs(item.bottom - zone.bottom) < 26;
 }
 
 function createHandItem({ page, x, bottom, role = 'text', customLabel = '', guideHint = '', zoneH = null, slotX = null, slotW = null }) {
@@ -1343,6 +1760,8 @@ function createHandItem({ page, x, bottom, role = 'text', customLabel = '', guid
     slotW,
     userMoved: false,
     rawStrokes: [],
+    photoField: null,
+    photoBoost: 0,
     photoMask: null,
     prevPhotoMask: null,
     brush,
@@ -1354,19 +1773,17 @@ function createHandItem({ page, x, bottom, role = 'text', customLabel = '', guid
 }
 
 function insertDateZoneItems(zone) {
-  const now = new Date();
+  const today = formatTodayParts(dateOrder);
   const created = [];
 
   if (zone.parts) {
-    const roles = ['year', 'month', 'day'];
-    const hints = [String(now.getFullYear()), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')];
     zone.parts.forEach((slot, idx) => {
       const it = createHandItem({
         page: zone.page,
         x: slot.x + 2,
         bottom: zone.bottom + 1,
-        role: roles[idx],
-        guideHint: hints[idx],
+        role: today.roles[idx],
+        guideHint: today.hints[idx],
         zoneH: zone.h,
         slotX: slot.x,
         slotW: slot.w,
@@ -1380,7 +1797,7 @@ function insertDateZoneItems(zone) {
       x: zone.x,
       bottom: zone.bottom + 1,
       role: 'date',
-      guideHint: `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`,
+      guideHint: today.joined,
       zoneH: zone.h,
     });
     overlayItems.push(it);
@@ -1393,7 +1810,14 @@ function autoPopulateFieldsForParty(party) {
   const mySigs = docState.sigZones.filter(z => !party || !z.party || z.party === party);
   for (const z of mySigs) {
     if (!overlayItems.some(it => it.kind === 'sig' && isNearZone(it, z))) {
-      overlayItems.push({ id: newItemId(), kind: 'sig', sid: activeSigId, page: z.page, x: z.x, bottom: z.bottom, w: null });
+      overlayItems.push({ id: newItemId(), kind: 'sig', sid: activeSigId, page: z.page, x: z.x, bottom: z.bottom, w: z.w || null });
+    }
+  }
+
+  const myInitials = docState.initialsZones.filter(z => !party || !z.party || z.party === party);
+  for (const iz of myInitials) {
+    if (!overlayItems.some(it => it.kind === 'initials' && isNearZone(it, iz))) {
+      overlayItems.push({ id: newItemId(), kind: 'initials', page: iz.page, x: iz.x, bottom: iz.bottom, w: iz.w || null, batchStamped: false });
     }
   }
 
@@ -1408,7 +1832,7 @@ function autoPopulateFieldsForParty(party) {
 
   docState.chosenParty = party;
   docState.askParties = null;
-  docState.autoStats = { sigs: mySigs.length, dates: placedDates };
+  docState.autoStats = { sigs: mySigs.length, initials: myInitials.length, dates: placedDates };
 }
 
 function countRemainingUnfilled() {
@@ -1444,6 +1868,8 @@ function updateNavAndHints() {
         refreshPadHeaderAndControls();
         updateNavAndHints();
         renderOverlayBoxes();
+        const firstPage = overlayItems.length ? overlayItems[0].page : currentPage;
+        if (firstPage !== currentPage) navigateToPage(firstPage);
         scrollToActiveBox();
       };
       picker.append(btn);
@@ -1451,13 +1877,14 @@ function updateNavAndHints() {
   } else if (docState.grayImg && !docState.sigZones.length) {
     const tappedActive = overlayItems.includes(docState.tappedItem);
     hint.textContent = (tappedActive ? L.hintTappedLine : L.hintTapLine) + (docState.usedVault ? L.usedVaultHint : '');
-  } else if (!docState.sigZones.length && !docState.autoStats?.dates) {
+  } else if (!docState.sigZones.length && !docState.autoStats?.dates && !docState.autoStats?.initials) {
     hint.textContent = L.hintManual + (docState.usedVault ? L.usedVaultHint : '');
   } else {
     hint.textContent =
       L.hintAutoPlaced(
         docState.autoStats?.sigs || 0,
         docState.autoStats?.dates || 0,
+        docState.autoStats?.initials || 0,
         docState.chosenParty,
         countRemainingUnfilled(),
       ) + (docState.usedVault ? L.usedVaultHint : '');
@@ -1510,23 +1937,29 @@ function navigateToPage(pIdx) {
 $('prevPageBtn').onclick = () => navigateToPage(currentPage - 1);
 $('nextPageBtn').onclick = () => navigateToPage(currentPage + 1);
 
-function findFreeCenterSpot(boxW, boxH = 18) {
+function findFreeCenterSpot(boxW, boxH = 18, preferBottomRight = false) {
   const v = docState.views[currentPage];
   const stageW = $('pageStage').clientWidth || v.w;
-  const x = Math.max(8, (v.w - boxW) / 2);
-  const gap = 46 / (stageW / v.w);
+  const gap = 36 / (stageW / v.w);
 
-  const collides = bottom =>
+  const collides = (cx, cBottom) =>
     overlayItems.some(it => {
       if (it.page !== currentPage) return false;
       const d = itemDimensions(it);
-      return x < it.x + d.w + gap && it.x < x + boxW + gap && bottom - boxH < it.bottom + gap && it.bottom - d.h < bottom + gap;
+      return cx < it.x + d.w + gap && it.x < cx + boxW + gap && cBottom - boxH < it.bottom + gap && it.bottom - d.h < cBottom + gap;
     });
 
+  if (preferBottomRight) {
+    const fx = Math.max(12, v.w - boxW - 44);
+    const fy = Math.min(v.h - 18, v.h * 0.92);
+    if (!collides(fx, fy)) return { page: currentPage, x: fx, bottom: fy };
+  }
+
+  const x = Math.max(8, (v.w - boxW) / 2);
   for (let step = 0; step < 50; step++) {
     const dir = step % 2 ? -1 : 1;
     const candidateBottom = v.h * 0.5 + dir * Math.ceil(step / 2) * ((boxH + gap) / 2);
-    if (candidateBottom > boxH + 6 && candidateBottom < v.h - 6 && !collides(candidateBottom)) {
+    if (candidateBottom > boxH + 6 && candidateBottom < v.h - 6 && !collides(x, candidateBottom)) {
       return { page: currentPage, x, bottom: candidateBottom };
     }
   }
@@ -1534,12 +1967,34 @@ function findFreeCenterSpot(boxW, boxH = 18) {
 }
 
 $('addSigBtn').onclick = () => {
-  const w = Math.min(112, docState.views[currentPage].w * 0.58);
+  const w = Math.min(116, docState.views[currentPage].w * 0.58);
   const pos = findFreeCenterSpot(w, w * 0.34);
   const item = { id: newItemId(), kind: 'sig', sid: activeSigId, page: pos.page, x: pos.x, bottom: pos.bottom, w: null };
   overlayItems.push(item);
   markDocumentDirty();
   selectEditTarget({ mode: 'sig', sid: activeSigId });
+  scrollToActiveBox();
+};
+
+$('addInitialsBtn').onclick = () => {
+  const unfilledInit = docState.initialsZones.find(
+    z => z.page === currentPage && !overlayItems.some(it => it.kind === 'initials' && isNearZone(it, z)),
+  );
+  const pos = unfilledInit
+    ? { page: currentPage, x: unfilledInit.x, bottom: unfilledInit.bottom }
+    : findFreeCenterSpot(52, 26, true);
+
+  overlayItems.push({
+    id: newItemId(),
+    kind: 'initials',
+    page: pos.page,
+    x: pos.x,
+    bottom: pos.bottom,
+    w: null,
+    batchStamped: false,
+  });
+  markDocumentDirty();
+  selectEditTarget({ mode: 'initials' });
   scrollToActiveBox();
 };
 
@@ -1552,14 +2007,13 @@ $('addDateBtn').onclick = () => {
     const created = insertDateZoneItems(unfilled);
     targetItem = created[0];
   } else {
-    const now = new Date();
     const pos = findFreeCenterSpot(96, 20);
     targetItem = createHandItem({
       page: pos.page,
       x: pos.x,
       bottom: pos.bottom,
       role: 'date',
-      guideHint: `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`,
+      guideHint: formatTodayString(dateOrder),
     });
     overlayItems.push(targetItem);
   }
@@ -1595,11 +2049,12 @@ $('addCheckBtn').onclick = () => {
     color: inkColor,
   });
   markDocumentDirty();
+  updatePrimaryExportLabel();
   renderOverlayBoxes();
   updateNavAndHints();
 };
 
-// 图片/扫描件点击自动贴横线
+// Tap-to-snap horizontal signature line on scanned images
 $('pdfCanvas').onclick = e => {
   if (!docState?.grayImg || docState.sigZones.length) return;
   const v = docState.views[currentPage];
@@ -1648,7 +2103,6 @@ function scrollToActiveBox() {
 }
 
 function isExportDisabled() {
-  // 只要页面上至少有一处已完成的手写内容、有效文字或勾选即可导出（未填空白框导出时自动跳过）
   return !overlayItems.some(isItemFilled);
 }
 
@@ -1663,6 +2117,7 @@ function renderOverlayBoxes() {
   $('locateBtn').disabled = !overlayItems.length;
   $('exportPrimaryBtn').disabled = isExportDisabled();
   $('exportPdfAltBtn').disabled = isExportDisabled();
+  updatePrimaryExportLabel();
   renderSignatureSetTabs();
   renderTargetPills();
 
@@ -1677,7 +2132,7 @@ function renderOverlayBoxes() {
     btn.className = `field-flag ${extraCls}`;
     btn.textContent = text;
     btn.style.left = `${Math.min(zone.x * k, Math.max(0, stageWidth - 118))}px`;
-    btn.style.top = `${Math.max(4, zone.bottom * k - 28)}px`;
+    btn.style.top = `${Math.max(4, zone.bottom * k - 26)}px`;
     btn.onclick = onClick;
     stage.append(btn);
   };
@@ -1685,10 +2140,19 @@ function renderOverlayBoxes() {
   for (const sz of docState.sigZones) {
     if (sz.page === currentPage && !overlayItems.some(it => it.kind === 'sig' && isNearZone(it, sz))) {
       appendQuickFlag(sz, L.flagSignHere, '', () => {
-        const it = { id: newItemId(), kind: 'sig', sid: activeSigId, page: sz.page, x: sz.x, bottom: sz.bottom, w: null };
-        overlayItems.push(it);
+        overlayItems.push({ id: newItemId(), kind: 'sig', sid: activeSigId, page: sz.page, x: sz.x, bottom: sz.bottom, w: sz.w || null });
         markDocumentDirty();
         selectEditTarget({ mode: 'sig', sid: activeSigId });
+      });
+    }
+  }
+
+  for (const iz of docState.initialsZones) {
+    if (iz.page === currentPage && !overlayItems.some(it => it.kind === 'initials' && isNearZone(it, iz))) {
+      appendQuickFlag(iz, L.flagInitialHere, 'flag-initials', () => {
+        overlayItems.push({ id: newItemId(), kind: 'initials', page: iz.page, x: iz.x, bottom: iz.bottom, w: iz.w || null, batchStamped: false });
+        markDocumentDirty();
+        selectEditTarget({ mode: 'initials' });
       });
     }
   }
@@ -1713,6 +2177,8 @@ function renderOverlayBoxes() {
           role: 'text',
           customLabel: pz.label,
           zoneH: pz.h,
+          slotX: pz.slotX ?? null,
+          slotW: pz.slotW ?? null,
         });
         overlayItems.push(it);
         markDocumentDirty();
@@ -1721,14 +2187,37 @@ function renderOverlayBoxes() {
     }
   }
 
+  for (const cz of docState.checkZones) {
+    if (
+      cz.page === currentPage &&
+      !overlayItems.some(it => it.kind === 'check' && it.page === cz.page && Math.hypot(it.x - cz.x, it.bottom - cz.bottom) < 16)
+    ) {
+      appendQuickFlag(cz, L.flagCheckHere, 'flag-date', () => {
+        overlayItems.push({
+          id: newItemId(),
+          kind: 'check',
+          page: cz.page,
+          x: cz.x,
+          bottom: cz.bottom,
+          size: cz.size || 13,
+          color: inkColor,
+        });
+        markDocumentDirty();
+        renderOverlayBoxes();
+      });
+    }
+  }
+
   for (const item of overlayItems.filter(it => it.page === currentPage)) {
     const compiled = compiledForOverlayItem(item);
-    const cssInk = colorToCss(item.color || 'black');
+    const cssInk = colorToCss(item.color || 'blue');
     const isEditingThis =
       (item.kind === 'sig' && editTarget.mode === 'sig' && item.sid === editTarget.sid) ||
+      (item.kind === 'initials' && editTarget.mode === 'initials') ||
       ((item.kind === 'hand' || item.kind === 'text') && editTarget.mode === 'item' && item.id === editTarget.itemId);
 
-    const isEmptyVisual = (item.kind === 'sig' || item.kind === 'hand') && !compiled;
+    const isInkBox = item.kind === 'sig' || item.kind === 'initials' || item.kind === 'hand';
+    const isEmptyVisual = isInkBox && !compiled;
 
     const box = document.createElement('div');
     box.className =
@@ -1739,7 +2228,7 @@ function renderOverlayBoxes() {
     box.setAttribute('role', 'group');
 
     let textInput = null;
-    if (item.kind === 'sig' || item.kind === 'hand') {
+    if (isInkBox) {
       if (compiled) {
         const im = new Image();
         im.src = compiled.previewUrl;
@@ -1748,7 +2237,12 @@ function renderOverlayBoxes() {
         box.append(im);
       } else {
         const tip = document.createElement('span');
-        tip.textContent = item.kind === 'sig' ? L.emptySigBox : L.emptyHandBox(itemDisplayLabel(item));
+        tip.textContent =
+          item.kind === 'sig'
+            ? L.emptySigBox
+            : item.kind === 'initials'
+              ? L.emptyInitialsBox
+              : L.emptyHandBox(itemDisplayLabel(item));
         box.append(tip);
       }
 
@@ -1791,6 +2285,7 @@ function renderOverlayBoxes() {
         renderTargetPills();
         $('exportPrimaryBtn').disabled = isExportDisabled();
         $('exportPdfAltBtn').disabled = isExportDisabled();
+        updatePrimaryExportLabel();
       };
       textInput.onkeydown = ev => ev.stopPropagation();
       box.append(grip, textInput);
@@ -1813,7 +2308,7 @@ function renderOverlayBoxes() {
 
     const resizeHandle = document.createElement('i');
     resizeHandle.className = 'resize-dot';
-    if ((item.kind !== 'sig' && item.kind !== 'hand') || compiled) box.append(resizeHandle);
+    if (!isInkBox || compiled) box.append(resizeHandle);
 
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
@@ -1877,7 +2372,7 @@ function renderOverlayBoxes() {
           item.userMoved = true;
           markDocumentDirty();
         }
-        if (resizing && (item.kind === 'sig' || item.kind === 'hand')) {
+        if (resizing && isInkBox) {
           const aspect = orig.h / orig.w;
           item.w = Math.max(18, Math.min(v.w - item.x, orig.w + dx));
           item.bottom = orig.bottom + (item.w - orig.w) * aspect;
@@ -1899,6 +2394,8 @@ function renderOverlayBoxes() {
           renderOverlayBoxes();
         } else if (item.kind === 'sig') {
           selectEditTarget({ mode: 'sig', sid: item.sid });
+        } else if (item.kind === 'initials') {
+          selectEditTarget({ mode: 'initials' });
         } else if (item.kind === 'hand' || item.kind === 'text') {
           selectEditTarget({ mode: 'item', itemId: item.id });
         }
@@ -1937,7 +2434,7 @@ function renderOverlayBoxes() {
   }
 }
 
-// ---------------- 无损导出 PDF / 原尺寸图片 ----------------
+// ---------------- Vector & Scanned-Look Export ----------------
 function rasterizeUnicodeText(item) {
   const superScale = 4;
   measureCtx.font = `${item.size}px ${textFontFamily(item.value)}`;
@@ -1949,10 +2446,33 @@ function rasterizeUnicodeText(item) {
   const ctx = c.getContext('2d');
   ctx.scale(superScale, superScale);
   ctx.font = `${item.size}px ${textFontFamily(item.value)}`;
-  ctx.fillStyle = colorToCss(item.color || 'black');
+  ctx.fillStyle = colorToCss(item.color || 'blue');
   ctx.textBaseline = 'alphabetic';
   ctx.fillText(item.value, item.size * 0.15, h - item.size * 0.28);
   return { bytes: dataUrlToBytes(c.toDataURL('image/png')), w, h };
+}
+
+function buildStampPayloadItems() {
+  return overlayItems
+    .filter(isItemFilled)
+    .map(it => {
+      if (it.kind === 'sig' || it.kind === 'initials' || it.kind === 'hand') {
+        const dims = itemDimensions(it);
+        return {
+          kind: it.kind,
+          page: it.page,
+          x: it.x,
+          bottom: it.bottom,
+          w: dims.w,
+          sig: compiledForOverlayItem(it),
+        };
+      }
+      return {
+        ...it,
+        rgbUnit: colorToRgbUnit(it.color || 'blue'),
+        rasterPng: it.kind === 'text' && !isAsciiPrintable(it.value) ? rasterizeUnicodeText(it) : null,
+      };
+    });
 }
 
 async function triggerFileDelivery(fileObj, imagePreviewUrl = null) {
@@ -1987,6 +2507,14 @@ async function exportSignedDocument(forcePdf = false) {
   finishPadStroke();
   if (!docState || isExportDisabled()) return;
 
+  // Check Pro gate before exporting (users can always preview & try first)
+  const needPro = detectRequiredProReason();
+  if (needPro) {
+    pendingExportAfterUnlock = { forcePdf };
+    await openProModal(needPro.msg, true);
+    return;
+  }
+
   const isMine = z => !docState.chosenParty || !z.party || z.party === docState.chosenParty;
   const unfilledSigs = docState.sigZones.filter(
     z => isMine(z) && !overlayItems.some(it => it.kind === 'sig' && isItemFilled(it) && isNearZone(it, z)),
@@ -2004,43 +2532,34 @@ async function exportSignedDocument(forcePdf = false) {
 
   $('exportPrimaryBtn').disabled = true;
   $('exportPdfAltBtn').disabled = true;
-  $('exportStatus').textContent = L.savingMsg;
+  $('exportStatus').classList.remove('is-err');
+  $('exportStatus').textContent = L.savingVectorMsg;
 
   try {
-    const activeItems = overlayItems
-      .filter(isItemFilled)
-      .map(it => {
-        if (it.kind === 'sig' || it.kind === 'hand') {
-          const dims = itemDimensions(it);
-          return {
-            kind: it.kind,
-            page: it.page,
-            x: it.x,
-            bottom: it.bottom,
-            w: dims.w,
-            sig: compiledForOverlayItem(it),
-          };
-        }
-        return {
-          ...it,
-          rgbUnit: colorToRgbUnit(it.color || 'black'),
-          rasterPng: it.kind === 'text' && !isAsciiPrintable(it.value) ? rasterizeUnicodeText(it) : null,
-        };
-      });
-
+    const activeItems = buildStampPayloadItems();
     const stampedPdfBytes = await stampPdfDocument(
       docState.bytes,
       activeItems,
       docState.views.map(v => v.transform),
+      { flattenForms: $('flattenFormsToggle').checked },
     );
 
     const verifyDoc = await pdfjs.getDocument({ data: stampedPdfBytes.slice(), isEvalSupported: false }).promise;
     const verifiedPages = verifyDoc.numPages;
     if (verifiedPages !== docState.pdfDoc.numPages) throw new Error('PAGE_MISMATCH');
 
-    const baseName = docState.name.replace(/\.[^.]+$/, '') + L.fileSuffix;
+    const isScanned = exportMode === 'scan';
+    const suffix = isScanned ? L.fileSuffixScan : L.fileSuffixClean;
+    const baseName = docState.name.replace(/\.[^.]+$/, '') + suffix;
 
-    if (docState.origImg && !forcePdf) {
+    if (isScanned) {
+      const scannedPages = await renderDocumentAsScannedPages(verifyDoc, scanPreset, (cur, total) => {
+        $('exportStatus').textContent = L.savingScanMsg(cur, total);
+      });
+      const finalScanPdfBytes = await buildRasterizedScanPdf(scannedPages);
+      const pdfFile = new File([finalScanPdfBytes], `${baseName}.pdf`, { type: 'application/pdf' });
+      await triggerFileDelivery(pdfFile);
+    } else if (docState.origImg && !forcePdf) {
       const page1 = await verifyDoc.getPage(1);
       const vp = page1.getViewport({ scale: docState.origImg.width / docState.views[0].w });
       const outCanvas = document.createElement('canvas');
@@ -2060,14 +2579,16 @@ async function exportSignedDocument(forcePdf = false) {
 
     verifyDoc.loadingTask.destroy();
     hasUnsavedChanges = false;
-    $('exportStatus').textContent = L.savedSuccess(lastExportedFile.name, verifiedPages, activeItems.length);
+    $('exportStatus').textContent = L.savedSuccess(lastExportedFile.name, verifiedPages, activeItems.length, isScanned);
     $('shareFileBtn').hidden = !(navigator.canShare?.({ files: [lastExportedFile] }));
   } catch (err) {
     console.error(err);
+    $('exportStatus').classList.add('is-err');
     $('exportStatus').textContent = L.errExportFailed;
   } finally {
     $('exportPrimaryBtn').disabled = isExportDisabled();
     $('exportPdfAltBtn').disabled = isExportDisabled();
+    updatePrimaryExportLabel();
   }
 }
 
@@ -2089,9 +2610,13 @@ window.addEventListener('resize', () => {
   }, 120);
 });
 
-// 初始化启动
+// Boot Studio
 initBrushAndColorDom();
-applyTranslations();
+initStaticCopy();
+loadActiveLicense().then(st => {
+  licenseState = st;
+  refreshLicenseUi();
+});
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register(new URL('../sw.js', import.meta.url).href).catch(() => {});
 }

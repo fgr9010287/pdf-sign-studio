@@ -1,34 +1,47 @@
-# 墨签 InkSign (`pdf-sign-studio`)
+# InkSign Global (`pdf-sign-studio` · `global` branch)
 
-纯浏览器本地运行的 **PDF 与图片** 亲手签署工具（零后端、零打包构建、严格 `Content-Security-Policy` 断网级隐私隔离）。
+100% client-side, zero-upload **Wet-Ink PDF Signer & Realistic Print-and-Scan Studio** built for US/EU freelancers, taxpayers, tenants, and small businesses.
 
-## 核心特性
+*(Note: The original Chinese edition is preserved untouched on the `main` branch.)*
 
-- **严格限定输入类型**：仅接收 `PDF (.pdf)` 与主流图片（`PNG` / `JPG` / `WebP` / `HEIC` / `BMP` / `GIF` / `TIFF`），若拖入 `.doc/.docx` 等办公文档会明确提示先另存为 PDF。
-- **全字段真手写 + 横向平移续写**（`src/ink-engine.js` + `src/app.js`）：**签名、日期（含拆分式 `____年__月__日`）、文字与长串证件号码**均默认支持亲手手写（中性笔 / 钢笔 / 毛笔 / 马克笔 + 碳黑 / 签字蓝 / 印泥红）；写 18 位长串号码或长文字时，写满一屏点击 **「继续向右写 →」** 即可平移纸面顺畅接续书写，并在 PDF 上按自然行高自动等高对齐；任意日期或文字框也可随时一键切换为键盘打字。
-- **纸面签名拍照抠图**（`src/photo-matting.js`）：使用二维积分图（Summed-Area Table）计算局部纸面自适应亮度，自动消除手机拍照阴影并提取透明笔迹遮罩。
-- **双轨版面智能识别**：
-  - **文字层识别**（`src/field-detector.js`）：自动定位签名栏、区分甲/乙方、拆分填充中文 `____年__月__日` 空位，并为 `身份证号码：` / `联系电话：` 等空白栏生成一键 `+ 填…` 快捷锚点。
-  - **图片/扫描件贴线**（`src/line-snap.js`）：无文字层时点击签名横线即可自动识别 ±5° 内的细横线并居中贴合。
-- **无损矢量 PDF 导出**（`src/pdf-stamper.js`）：手写曲线直接升阶为 PDF 原生三次贝塞尔指令写入，放大任意倍不失真；原文件为图片时可导出原尺寸签好图片或另存为 PDF。
-- **本机常用签名库**（`src/sig-vault.js`）：主动点击「存入本机常用」后保存在当前浏览器 `localStorage`，可随时调用或清除。
+## Core Capabilities
 
-## 本地运行
+- **Strict Hardware-Grade Privacy (`connect-src 'self'`)**: Every PDF, image, SSN/EIN, and signature stays strictly inside local browser RAM. Works completely offline in Airplane Mode.
+- **Beat the "Wet-Signature" Bureaucracy Trap**:
+  - **Paper-Photo Wet-Ink Extractor (`src/photo-matting.js`)**: 2D Summed-Area Table adaptive brightness filter strips uneven phone shadows locally with a live **Ink Weight** slider.
+  - **Realistic Print & Scan Mode (`src/scan-effect.js`)**: Rasterizes signed pages at up to 240 DPI with subtle feed skew (`±0.2°~0.48°`), warm paper texture, lid vignette, or high-contrast B&W copier optics.
+- **US/EU Form & AcroForm Intelligence (`src/field-detector.js`)**:
+  - Reads native PDF `AcroForm` widgets (instant alignment on official IRS Form W-9, etc.) + text-layer `Signature`, `Initials`, `MM/DD/YYYY` & `DD/MM/YYYY` dates, `SSN`, `EIN`, and `Printed Name` fields.
+  - **One-Click "Stamp Initials on All Pages"** for multi-page leases and NDAs.
+  - Optional **Flatten & Lock Form Fields** on export.
+- **Zero-Backend Monetization (`src/license.js` + Creem MoR)**:
+  - **Free Tier ($0)**: Unlimited pages Clean Digital Vector PDF signing & export (no watermarks).
+  - **Pro ($4.99 7-Day Pass / $14.99 Lifetime)**: Unlocked offline via WebCrypto `ECDSA P-256` signed tokens (`INKSIGN1.*`).
+  - Includes MoR-ready compliance pages (`pricing.html`, `privacy.html`, `terms.html`, `refund.html`) + 10 static Programmatic SEO landing pages + `sitemap.xml` + `llms.txt`.
 
-由于浏览器原生 ES Modules 与 `pdf.js` Worker 安全策略限制，请通过任意本地静态 HTTP 服务打开（不要直接双击 `file://`）：
+## Quick Commands
 
 ```bash
-cd /Users/jiangtch/pdf-sign-studio
+# 1. Build static SEO pages, sitemap.xml, llms.txt & offline Service Worker manifest
+npm run build
+
+# 2. Start local preview server at http://127.0.0.1:8788
 npm run dev
-# 浏览器访问 http://localhost:8788
+
+# 3. Generate your own production ECDSA P-256 keypair (.keys/private.jwk.json is gitignored)
+npm run license:keygen
+
+# 4. Mint an offline Pro license key manually (7-day pass or lifetime)
+npm run license:mint -- --tier 7d
+npm run license:mint -- --tier life
+
+# 5. Run automated build, crypto license, and zero-CJK purity verification
+npm run verify
 ```
 
-如修改了前端文件并希望更新离线缓存清单：
+## Going Live Checklist (Cloudflare Pages + Creem.io)
 
-```bash
-npm run build:sw
-```
-
-## 静态部署
-
-直接将整个目录推送至 **Cloudflare Pages**、**GitHub Pages**、**Vercel** 或 **Nginx** 静态目录即可，无需任何构建命令（Build Command 留空，Output Directory 填 `/`）。
+1. Edit `src/site-config.js` to set your live domain (`siteUrl`), `supportEmail`, and your two Creem Checkout URLs (`pass7dUrl`, `lifetimeUrl`), plus update matching domain references in `pricing.html` / legal pages if changed.
+2. Run `npm run license:keygen` once to mint your production keypair (back up `.keys/private.jwk.json` safely!), then run `npm run build && npm run verify`.
+3. Push to **Cloudflare Pages** (Build command: `npm run build`, Output directory: `/`).
+4. Optional automated key delivery: deploy `scripts/creem-webhook-worker.js` to Cloudflare Workers and point your Creem `checkout.completed` webhook to it.

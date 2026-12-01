@@ -1,4 +1,4 @@
-// 扫描件/图片横线吸附算法：在点击坐标附近检测细长签名横线（容忍 ±5° 拍摄微倾角）
+// Scanned document / image signature-line snap detector (tolerates up to ±5° camera tilt)
 
 function estimateInkThreshold(grayImg, x0, y0, x1, y1) {
   const { gray, width, height } = grayImg;
@@ -87,7 +87,7 @@ export function findHorizontalRuleNear(grayImg, cx, cy, maxTiltDeg = 5) {
     }
   }
 
-  // 过滤掉粗文字行或阴影带：横线上下隔开 clearOffset 像素应当绝大部分是白纸
+  // Filter out thick text paragraphs or shadow bands: rows at ±clearOffset must remain mostly blank paper
   const isThinRule = cand => {
     const darkRatioAtOffset = dy => {
       let dark = 0, total = 0;
