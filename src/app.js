@@ -47,7 +47,6 @@ import {
   applyScanOpticsToCanvas,
   renderDocumentAsScannedPages,
 } from './scan-effect.js';
-import { initHeroSpecimenComparator } from './hero-specimen.js';
 import {
   loadActiveLicense,
   activateLicenseToken,
@@ -2620,7 +2619,6 @@ window.addEventListener('resize', () => {
 // Boot Studio
 initBrushAndColorDom();
 initStaticCopy();
-initHeroSpecimenComparator();
 loadActiveLicense().then(st => {
   licenseState = st;
   refreshLicenseUi();

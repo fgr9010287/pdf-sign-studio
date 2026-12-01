@@ -21,199 +21,110 @@
     <div class="topbar-inner">
       <div class="topbar-left">
         <a class="brand" href="../">
-          <img src="../icon.svg" alt="" width="24" height="24">
+          <img src="../icon.svg" alt="" width="28" height="28">
           <span class="brand-name" data-i18n="brand">InkSign</span>
         </a>
-        <span class="top-rule" aria-hidden="true"></span>
-        <button type="button" id="zeroUploadBtn" class="privacy-pill" data-i18n="privacyBadge">100% Local · Verify Zero-Upload</button>
         <span id="docName" class="doc-name"></span>
       </div>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="../" class="nav-link-sm">Home</a>
+        <a href="../pricing.html" class="nav-link-sm">Pricing</a>
+        <a href="../privacy.html" class="nav-link-sm">Privacy</a>
+      </nav>
       <div class="topbar-right">
         <button type="button" id="reopenBtn" class="btn-ghost" hidden data-i18n="reopen">Open Another</button>
-        <a href="../pricing.html" target="_blank" rel="noopener" class="nav-link-sm">Pricing</a>
         <button type="button" id="proBadgeBtn" class="btn-pro-pill">Unlock Pro</button>
       </div>
     </div>
   </header>
 
   <main id="landingView" class="landing-shell">
-    <!-- 01 / Swiss 12-Column Asymmetric Hero -->
-    <section class="swiss-hero">
-      <div class="hero-left">
-        <div class="eyebrow-pill">Keep Your SSN &amp; EIN Off Third-Party Clouds</div>
-        <h1 data-i18n="heroTitle" data-seo-keep="1">Fill &amp; Wet-Sign IRS Form W-9 Locally — Zero SSN Upload</h1>
-        <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Never upload your Social Security Number or EIN to random &quot;free PDF editor&quot; servers. InkSign detects W-9 AcroForm boxes, checkboxes, SSNs, and dates strictly in local RAM.</p>
+    <!-- Calm BentoPDF-Inspired Hero -->
+    <section class="hero-center">
+      <h1 class="hero-heading">
+        <span data-i18n="heroTitle" data-seo-keep="1">Fill &amp; Wet-Sign IRS Form W-9 Locally — Zero SSN Upload</span>
+        <span class="hero-badge-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+        </span>
+      </h1>
 
-        <label id="dropZone" class="drop-zone" tabindex="0" role="button">
-          <input type="file" id="fileInput" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/heic,image/heif,image/bmp,image/gif,image/tiff,image/*">
-          <div class="drop-head">
-            <span class="drop-icon" aria-hidden="true">DROP PDF / IMG</span>
-            <span class="drop-cta-arrow" aria-hidden="true">↗</span>
-          </div>
-          <strong class="drop-title" data-i18n="dropTitle">Click to select, or drop a PDF / Image here</strong>
-          <span id="dropSubText" class="drop-sub" data-i18n="dropSub">Supports PDF (.pdf) &amp; Images (JPG / PNG / WebP / HEIC) · Up to 100 MB locally</span>
-        </label>
+      <div class="hero-dot" aria-hidden="true"></div>
 
-        <div class="sample-row">
-          <span class="sample-label">INSTANT DEMO:</span>
-          <button type="button" id="sampleNdaBtn" class="btn-sample" data-i18n="tryNdaSample">Try 2-Page NDA Sample →</button>
-          <button type="button" id="sampleW9Btn" class="btn-sample" data-i18n="tryW9Sample">Try W-9 Tax Form Sample →</button>
+      <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Never upload your Social Security Number or EIN to random &quot;free PDF editor&quot; servers. InkSign detects W-9 AcroForm boxes, checkboxes, SSNs, and dates strictly in local RAM.</p>
+
+      <div class="trust-inline">
+        <button type="button" id="zeroUploadBtn" class="trust-chip trust-chip-btn">
+          <span class="trust-icon icon-indigo">✓</span>
+          <span data-i18n="privacyBadge">Zero Uploads (Verify)</span>
+        </button>
+        <span class="trust-sep"></span>
+        <span class="trust-chip">
+          <span class="trust-icon icon-emerald">✓</span>
+          <span>No Signup</span>
+        </span>
+        <span class="trust-sep"></span>
+        <span class="trust-chip">
+          <span class="trust-icon icon-amber">✓</span>
+          <span>Works Offline</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Clean Spacious Upload Card (BentoPDF Sign Tool Style) -->
+    <section class="upload-shell" aria-label="Open Document">
+      <label id="dropZone" class="drop-zone" tabindex="0" role="button">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/heic,image/heif,image/bmp,image/gif,image/tiff,image/*">
+        <div class="upload-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
         </div>
+        <strong class="drop-title" data-i18n="dropTitle">Click to choose a file or drag and drop here</strong>
+        <span id="dropSubText" class="drop-sub" data-i18n="dropSub">PDF or Image · Your files never leave your device.</span>
+      </label>
 
-        <p id="landingErr" class="err-msg" role="alert"></p>
+      <div class="sample-row">
+        <span class="sample-label">Try a sample:</span>
+        <button type="button" id="sampleNdaBtn" class="btn-sample" data-i18n="tryNdaSample">2-Page NDA</button>
+        <button type="button" id="sampleW9Btn" class="btn-sample" data-i18n="tryW9Sample">Form W-9</button>
       </div>
 
-      <div class="hero-right">
-        <div class="specimen-frame">
-          <div class="specimen-bar">
-            <span class="mono-kicker">LIVE SPECIMEN · DRAG SLIDER TO COMPARE</span>
-            <div class="seg-group" role="group" aria-label="Scanner specimen preset">
-              <button type="button" class="seg-btn" data-specimen-preset="office" aria-pressed="false">Office</button>
-              <button type="button" class="seg-btn" data-specimen-preset="flatbed" aria-pressed="true">Flatbed</button>
-              <button type="button" class="seg-btn" data-specimen-preset="bw" aria-pressed="false">B&amp;W Fax</button>
-            </div>
-          </div>
-          <div class="specimen-canvas-wrap">
-            <canvas id="heroCompareCanvas" aria-label="Interactive before and after comparison of typed digital PDF versus InkSign 240 DPI wet-ink scanned output"></canvas>
-          </div>
-          <div class="specimen-caption">
-            <span>Rendered live on your CPU via <code>ink-engine.js</code> + <code>scan-effect.js</code></span>
-            <span class="mono-accent">0 BYTES SENT</span>
-          </div>
+      <p id="landingErr" class="err-msg" role="alert"></p>
+    </section>
+
+    <!-- Iconic 4-Tile BentoPDF Stat Strip -->
+    <section class="why-section" aria-label="Why InkSign">
+      <h2 class="section-heading">Why choose <span>InkSign?</span></h2>
+      <div class="bento-stats">
+        <div class="stat-tile tile-indigo">
+          <div class="stat-val">0</div>
+          <div class="stat-lbl">Server Uploads</div>
+        </div>
+        <div class="stat-tile tile-light">
+          <div class="stat-val">240 DPI</div>
+          <div class="stat-lbl">Realistic Scan Look</div>
+        </div>
+        <div class="stat-tile tile-striped">
+          <div class="stat-val">∞</div>
+          <div class="stat-lbl">Free Vector Pages</div>
+        </div>
+        <div class="stat-tile tile-slate">
+          <div class="stat-val">$0/mo</div>
+          <div class="stat-lbl">No Subscriptions</div>
         </div>
       </div>
     </section>
 
-    <!-- 02 / Mathematical Spec Metrics Strip -->
-    <section class="metrics-strip" aria-label="Technical Guarantees">
-      <div class="metric-cell">
-        <div class="metric-num">0 KB</div>
-        <div class="metric-label">Uploaded to any server. Strictly enforced via browser CSP.</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">240 DPI</div>
-        <div class="metric-label">Physical paper grain, subtle feed skew &amp; fused wet ink.</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">100%</div>
-        <div class="metric-label">Works offline in Airplane Mode with zero login accounts.</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-num">$0 / $4.99</div>
-        <div class="metric-label">Free lossless vector signing. One-time Pro passes, no auto-renew.</div>
-      </div>
-    </section>
-
-    <!-- 03 / Swiss Hairline Bento Grid -->
-    <section class="bento-section" aria-label="Core Capabilities">
-      <div class="section-bar">
-        <span class="mono-kicker">02 / ENGINEERING ARCHITECTURE</span>
-        <span class="section-bar-note">BUILT FOR TAXPAYERS, FREELANCERS, TENANTS &amp; PRIVACY PURISTS</span>
-      </div>
-
-      <div class="swiss-bento">
-        <article class="bento-tile bento-span-7 bento-feature">
-          <div class="tile-index">01 / WET-INK SCANNER OPTICS</div>
-          <h2>Beat the "Print, Sign &amp; Scan Back" Bureaucracy</h2>
-          <p data-i18n="fact1">Banks, lenders, and compliance desks routinely bounce typed cursive fonts. InkSign fuses your real Archival Blue ballpoint signature into warm 240 DPI paper grain with subtle page-by-page feed skew — saving a $10 FedEx print trip.</p>
-          <div class="tile-specs">
-            <span>Office Color 240 DPI</span>
-            <span>Home Flatbed Grain</span>
-            <span>B&amp;W Fax / Copier</span>
-          </div>
-        </article>
-
-        <article class="bento-tile bento-span-5">
-          <div class="tile-index">02 / PAPER PHOTO EXTRACTION</div>
-          <h2>Real Pen on Scrap Paper, Zero Phone Shadows</h2>
-          <p>Hate trackpad scribbles? Sign once on plain white paper, snap a photo, and let our 2D Summed-Area Table luminance filter strip uneven desk shadows locally with a live Ink Weight slider.</p>
-          <div class="tile-specs">
-            <span>Summed-Area Table</span>
-            <span>Archival Blue Recolor</span>
-          </div>
-        </article>
-
-        <article class="bento-tile bento-span-4">
-          <div class="tile-index">03 / US &amp; EU FORM ENGINE</div>
-          <h2>AcroForm, W-9 &amp; Split Dates</h2>
-          <p data-i18n="fact2">Reads native interactive PDF widgets plus text-layer Signature lines, MM/DD/YYYY dates, SSN/EIN prompts, and flattens fields on export to lock against tampering.</p>
-        </article>
-
-        <article class="bento-tile bento-span-4">
-          <div class="tile-index">04 / MULTI-PAGE LEASES &amp; NDAs</div>
-          <h2>One-Click All-Page Initials</h2>
-          <p>Handwrite your initials once and stamp them cleanly onto the footer of every page in a 25-page lease or NDA — with individual drag &amp; delete control per page.</p>
-        </article>
-
-        <article class="bento-tile bento-span-4 bento-dark">
-          <div class="tile-index">05 / KERNEL CSP SANDBOX</div>
-          <h2>Provable Zero-Upload Privacy</h2>
-          <p data-i18n="fact3">Don't trust privacy promises — inspect our locked Content-Security-Policy header directly in Chrome or Safari DevTools.</p>
-          <code class="csp-snippet">default-src 'none'; connect-src 'self'</code>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04 / Factual Swiss Comparison Matrix -->
-    <section class="compare-section" aria-label="Comparison">
-      <div class="section-bar">
-        <span class="mono-kicker">03 / HONEST COMPARISON</span>
-        <span class="section-bar-note">WHY PAY $180/YEAR JUST TO SIGN ATTACHED PDFs?</span>
-      </div>
-      <div class="swiss-table-wrap">
-        <table class="swiss-table">
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th class="col-inksign">InkSign (This Studio)</th>
-              <th>DocuSign / Smallpdf</th>
-              <th>Mac Preview / Edge</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Files stay 100% on your device (0 uploads)</td>
-              <td class="col-inksign"><strong>Yes — CSP Enforced</strong></td>
-              <td>No (Cloud servers)</td>
-              <td>Yes</td>
-            </tr>
-            <tr>
-              <td>Realistic Print &amp; Scan Mode (240 DPI)</td>
-              <td class="col-inksign"><strong>Yes — 3 Scanner Presets</strong></td>
-              <td>No</td>
-              <td>No</td>
-            </tr>
-            <tr>
-              <td>Extract real pen signature from phone photo</td>
-              <td class="col-inksign"><strong>Yes — Auto Shadow Removal</strong></td>
-              <td>Manual crop / Upload</td>
-              <td>Basic camera only</td>
-            </tr>
-            <tr>
-              <td>One-click Initials on all contract pages</td>
-              <td class="col-inksign"><strong>Yes — 1 Click</strong></td>
-              <td>Paid Business Tier</td>
-              <td>No (Manual every page)</td>
-            </tr>
-            <tr>
-              <td>Pricing model</td>
-              <td class="col-inksign"><strong>Free Vector · $4.99 / $14.99 Once</strong></td>
-              <td>$12–$25 / month</td>
-              <td>Free</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="seoExtraSection" class="seo-guides-card">
-      <div class="section-bar">
-        <span class="mono-kicker">04 / WORKFLOW GUIDE &amp; FAQ</span>
-      </div>
-      <div class="seo-body-pad">
-        <h2>Why Use InkSign for This Workflow?</h2>
+    <!-- Quiet Minimal Workflow Pills -->
+    <section id="seoExtraSection" class="workflows-section">
+      <div class="seo-body-card">
+        <h2>Overview</h2>
         <p>IRS Form W-9 contains your full Legal Name, Address, and 9-digit SSN or EIN — everything needed for identity theft. Uploading a W-9 to cloud PDF wrappers exposes you to server breaches. InkSign parses interactive W-9 AcroForm fields locally, lets you flatten fields against tampering, and exports with zero outbound network requests.</p>
-        <h2 class="mt-section">Frequently Asked Questions</h2>
+        <h2 class="mt-section">FAQ</h2>
         <div class="faq-item">
           <h3>How can I verify my SSN is not uploaded?</h3>
           <p>Click the green &quot;Verify Zero-Upload&quot; badge in the top bar or open browser DevTools (F12 → Network) while signing — you will see zero outbound requests.</p>
@@ -226,8 +137,8 @@
           <h3>Does the IRS accept handwritten signatures on Form W-9?</h3>
           <p>Yes, and vendors requesting a &quot;wet-signed W-9&quot; readily accept InkSign's Archival Blue ink + Office Scanner export.</p>
         </div>
-        <h2 class="mt-section">Related Private PDF Tools</h2>
       </div>
+      <h2 class="section-heading-sm">Related <span>Tools</span></h2>
       <div class="guide-links-grid">
         <a href="../wet-signature-pdf/">Wet-Ink Signature Without a Printer</a>
         <a href="../sign-and-make-pdf-look-scanned/">Sign &amp; Make PDF Look Scanned</a>
@@ -242,12 +153,12 @@
     </section>
 
     <footer class="site-footer">
-      <span>© 2026 INKSIGN · 100% CLIENT-SIDE PDF STUDIO · SWISS PRECISION EDITION</span>
+      <span>© 2026 InkSign · Local-First PDF Studio</span>
       <nav class="footer-links">
         <a href="../pricing.html">Pricing</a>
-        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../privacy.html">Privacy</a>
         <a href="../terms.html">Terms</a>
-        <a href="../refund.html">14-Day Refund</a>
+        <a href="../refund.html">Refunds</a>
       </nav>
     </footer>
   </main>
@@ -279,19 +190,19 @@
       </div>
     </section>
 
-    <aside class="control-col" aria-label="Inspector">
+    <aside class="control-col" aria-label="Signing Controls">
       <section id="padPanel" class="panel pad-panel">
         <div class="panel-head">
-          <h2 id="padHeading">1. Handwrite Your Signature</h2>
+          <h2 id="padHeading">Handwrite Signature</h2>
           <div class="panel-head-actions">
-            <button type="button" id="dateOrderBtn" class="btn-ghost btn-sm" hidden>Format: MM/DD/YYYY</button>
+            <button type="button" id="dateOrderBtn" class="btn-ghost btn-sm" hidden>MM/DD/YYYY</button>
             <button type="button" id="toggleInputModeBtn" class="btn-ghost btn-sm" hidden></button>
             <button type="button" id="expandPadBtn" class="btn-ghost btn-sm" data-i18n="expandPad">Wide Pad</button>
           </div>
         </div>
 
         <div class="target-bar">
-          <span class="target-bar-label" data-i18n="targetBarLabel">Active item:</span>
+          <span class="target-bar-label" data-i18n="targetBarLabel">Active item</span>
           <div id="targetSwitcher" class="target-pills" role="group"></div>
         </div>
 
@@ -305,9 +216,9 @@
         </div>
 
         <div id="vaultSection" class="vault-bar" hidden>
-          <span id="vaultLabelEl" class="vault-label">Saved signatures:</span>
+          <span id="vaultLabelEl" class="vault-label">Saved:</span>
           <div id="vaultList" class="vault-list"></div>
-          <button type="button" id="clearVaultBtn" class="btn-link btn-xs" data-i18n="clearVault">Clear All</button>
+          <button type="button" id="clearVaultBtn" class="btn-link btn-xs" data-i18n="clearVault">Clear</button>
         </div>
 
         <div id="inkPaperWrap" class="ink-paper">
@@ -315,7 +226,7 @@
         </div>
 
         <div id="photoTuneBar" class="photo-tune-bar" hidden>
-          <label for="photoBoostSlider" data-i18n="photoBoostLabel">Ink weight:</label>
+          <label for="photoBoostSlider" data-i18n="photoBoostLabel">Ink weight</label>
           <input type="range" id="photoBoostSlider" min="-14" max="20" step="1" value="0">
           <span id="photoBoostVal" class="mono-val">0</span>
         </div>
@@ -327,12 +238,12 @@
 
         <div class="pan-bar">
           <div class="pan-left-group">
-            <button type="button" id="panLeftBtn" class="btn-tool btn-sm" data-i18n="panLeft" disabled>← Slide Left</button>
+            <button type="button" id="panLeftBtn" class="btn-tool btn-sm" data-i18n="panLeft" disabled>← Left</button>
             <button type="button" id="panResetBtn" class="btn-ghost btn-sm" data-i18n="panReset" hidden>Start</button>
           </div>
           <div class="pan-right-group">
-            <button type="button" id="panRightBtn" class="btn-tool btn-sm btn-pan-next" data-i18n="panRight">Continue Right →</button>
-            <button type="button" id="nextFieldBtn" class="btn-tool btn-sm btn-accent" data-i18n="nextUnfilledBtn" hidden>Next Field →</button>
+            <button type="button" id="panRightBtn" class="btn-tool btn-sm btn-pan-next" data-i18n="panRight">Slide Right →</button>
+            <button type="button" id="nextFieldBtn" class="btn-tool btn-sm btn-accent" data-i18n="nextUnfilledBtn" hidden>Next →</button>
           </div>
         </div>
 
@@ -347,30 +258,30 @@
         </div>
 
         <div class="pad-extra">
-          <button type="button" id="photoImportBtn" class="btn-tool" data-i18n="importPhoto">📷 Extract from Paper Photo</button>
+          <button type="button" id="photoImportBtn" class="btn-tool" data-i18n="importPhoto">Extract from Photo</button>
           <input type="file" id="photoInput" accept="image/*" hidden>
-          <button type="button" id="saveVaultBtn" class="btn-tool" data-i18n="saveToVault">Save Locally</button>
-          <button type="button" id="newSigSetBtn" class="btn-link btn-xs" data-i18n="addAnotherSig">+ Add 2nd Signature</button>
+          <button type="button" id="saveVaultBtn" class="btn-tool" data-i18n="saveToVault">Save</button>
+          <button type="button" id="newSigSetBtn" class="btn-link btn-xs" data-i18n="addAnotherSig">+ 2nd Sig</button>
         </div>
 
         <p id="padStatus" class="status-note" role="status"></p>
       </section>
 
       <section class="panel">
-        <h2 data-i18n="placeTitle">2. Review Placement &amp; Parties</h2>
+        <h2 data-i18n="placeTitle">Placement</h2>
         <p id="placeHint" class="subtle-tip"></p>
         <div id="partyPicker" class="party-picker" hidden></div>
       </section>
 
       <section class="panel export-panel">
-        <h2 data-i18n="exportTitle">3. Export Mode &amp; Download</h2>
+        <h2 data-i18n="exportTitle">Export</h2>
 
         <div class="export-modes" role="radiogroup" aria-label="Export Mode">
           <label class="mode-card is-selected" id="modeCleanCard">
             <input type="radio" name="exportMode" value="clean" checked>
             <div>
-              <div class="mode-card-title" data-i18n="modeCleanTitle">Clean Digital Vector</div>
-              <div class="mode-card-sub" data-i18n="modeCleanSub">Free · Crisp Bezier curves, keeps selectable text</div>
+              <div class="mode-card-title" data-i18n="modeCleanTitle">Clean Vector PDF</div>
+              <div class="mode-card-sub" data-i18n="modeCleanSub">Free · Sharp curves, selectable text</div>
             </div>
           </label>
           <label class="mode-card" id="modeScanCard">
@@ -380,23 +291,23 @@
                 <span data-i18n="modeScanTitle">Realistic Print &amp; Scan</span>
                 <span class="pro-mini-tag">PRO</span>
               </div>
-              <div class="mode-card-sub" data-i18n="modeScanSub">240 DPI paper grain + subtle skew for strict wet-ink checks</div>
+              <div class="mode-card-sub" data-i18n="modeScanSub">240 DPI paper grain &amp; subtle skew</div>
             </div>
           </label>
         </div>
 
         <div id="scanOptionsBox" class="scan-options-box" hidden>
           <select id="scanPresetSelect" class="scan-select" aria-label="Scanner Preset">
-            <option value="office">Office Color Scanner (240 DPI · Subtle Skew)</option>
-            <option value="flatbed">Home Flatbed Scan (Warm Paper · Lid Vignette)</option>
-            <option value="bw">B&amp;W Copier / Fax (High-Contrast Monochrome)</option>
+            <option value="office">Office Color Scanner (240 DPI)</option>
+            <option value="flatbed">Home Flatbed Scan (Warm Paper)</option>
+            <option value="bw">B&amp;W Copier / Fax</option>
           </select>
-          <button type="button" id="previewScanBtn" class="btn-tool btn-sm" data-i18n="previewScanBtn">🔍 Preview Scanned Page</button>
+          <button type="button" id="previewScanBtn" class="btn-tool btn-sm" data-i18n="previewScanBtn">Preview Scanned Page</button>
         </div>
 
         <label id="flattenRow" class="flatten-row">
           <input type="checkbox" id="flattenFormsToggle" checked>
-          <span data-i18n="flattenLabel">Flatten &amp; lock interactive form fields</span>
+          <span data-i18n="flattenLabel">Lock interactive form fields</span>
         </label>
 
         <button type="button" id="exportPrimaryBtn" class="btn-primary" disabled data-i18n="saveBtnPdf">Download Signed PDF</button>
@@ -414,30 +325,30 @@
     </aside>
   </main>
 
-  <!-- Zero-Upload Technical Proof Modal -->
+  <!-- Zero-Upload Proof Modal -->
   <div id="zeroUploadModal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="zuTitle">
       <div class="modal-head">
-        <h3 id="zuTitle">Verify Zero-Upload in 15 Seconds</h3>
+        <h3 id="zuTitle">Zero-Upload Privacy Architecture</h3>
         <button type="button" class="modal-close" data-close-modal="zeroUploadModal" aria-label="Close">×</button>
       </div>
-      <p class="modal-lead">Unlike cloud e-sign platforms, InkSign has <strong>no file upload backend</strong>. Your SSN, tax IDs, contracts, and signatures never leave your device's RAM.</p>
+      <p class="modal-lead">Your documents never leave your device. Verify it yourself in 15 seconds:</p>
       <ol class="verify-steps">
-        <li><strong>Check Browser DevTools:</strong> Press <code>F12</code> (or <code>Cmd+Opt+I</code>) → open the <strong>Network</strong> tab → drop your PDF, sign, and download. You will see <strong>0 outbound network requests</strong>.</li>
-        <li><strong>Kernel-Enforced CSP Sandbox:</strong> Inspect this page's <code>Content-Security-Policy</code> meta tag: <code>default-src 'none'; connect-src 'self'</code>. Your browser physically blocks data transmission to any external server.</li>
-        <li><strong>Airplane Mode Test:</strong> Turn off Wi-Fi right now — handwriting, photo shadow removal, and realistic scanner export all run 100% offline.</li>
+        <li><strong>DevTools Network Check:</strong> Press <code>F12</code> → <strong>Network</strong> tab → open, sign, and download any PDF. Outbound requests: <strong>0</strong>.</li>
+        <li><strong>Browser CSP Lock:</strong> Locked via <code>default-src 'none'; connect-src 'self'</code> so external uploads are blocked by the browser.</li>
+        <li><strong>Offline Ready:</strong> Turn off Wi-Fi right now — every tool continues working offline.</li>
       </ol>
       <div class="modal-foot">
-        <button type="button" class="btn-primary" data-close-modal="zeroUploadModal">Understood</button>
+        <button type="button" class="btn-primary" data-close-modal="zeroUploadModal">Done</button>
       </div>
     </div>
   </div>
 
-  <!-- Scanned Look Live Preview & Pro License Unlock Modal -->
+  <!-- Pro Unlock & Live Scan Preview Modal -->
   <div id="proModal" class="modal-backdrop" hidden>
     <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
       <div class="modal-head">
-        <h3 id="proModalTitle">INKSIGN PRO — WET-INK &amp; SCANNER STUDIO</h3>
+        <h3 id="proModalTitle">InkSign Pro</h3>
         <button type="button" class="modal-close" data-close-modal="proModal" aria-label="Close">×</button>
       </div>
 
@@ -445,7 +356,7 @@
 
       <div id="scanPreviewWrap" class="scan-preview-wrap" hidden>
         <div class="scan-preview-bar">
-          <span>LIVE SCANNED OUTPUT PREVIEW (CURRENT PAGE)</span>
+          <span>Scanned Output Preview</span>
           <select id="modalPresetSelect" class="scan-select scan-select-sm" aria-label="Preview Scanner Preset">
             <option value="office">Office Color Scanner</option>
             <option value="flatbed">Home Flatbed Scan</option>
@@ -459,23 +370,23 @@
 
       <div id="proPlansGrid" class="pro-plans-grid">
         <div class="plan-box">
-          <div class="plan-tag">SKIP ONE TRIP TO FEDEX</div>
-          <div class="plan-name">7-Day Emergency Pass</div>
-          <div class="plan-price">$4.99 <small>one-time</small></div>
-          <p class="plan-desc">Unlimited Scanned-Look PDFs, paper-photo wet-ink extraction &amp; all-page initials for 7 days. Never auto-renews.</p>
-          <a id="buy7dLink" href="../pricing.html#pass-7d" target="_blank" rel="noopener" class="btn-tool btn-accent plan-btn">Get 7-Day Pass →</a>
+          <div class="plan-tag">One-Off Need</div>
+          <div class="plan-name">7-Day Pass</div>
+          <div class="plan-price">$4.99 <small>once</small></div>
+          <p class="plan-desc">Unlimited Scanned PDFs, photo ink extraction &amp; all-page initials for 7 days. No auto-renewal.</p>
+          <a id="buy7dLink" href="../pricing.html#pass-7d" target="_blank" rel="noopener" class="btn-tool plan-btn">Get 7-Day Pass →</a>
         </div>
         <div class="plan-box plan-box-featured">
-          <div class="plan-tag plan-tag-hot">MOST POPULAR · ZERO SUBSCRIPTIONS</div>
-          <div class="plan-name">Lifetime Pro License</div>
-          <div class="plan-price">$14.99 <small>pay once</small></div>
-          <p class="plan-desc">Own all Pro features forever on your browser: Realistic Print &amp; Scan, Photo Ink Extractor, All-Page Initials &amp; 12-slot Vault.</p>
-          <a id="buyLifeLink" href="../pricing.html#lifetime" target="_blank" rel="noopener" class="btn-primary plan-btn">Get Lifetime Pro ($14.99) →</a>
+          <div class="plan-tag plan-tag-hot">Best Value · Pay Once</div>
+          <div class="plan-name">Lifetime Pro</div>
+          <div class="plan-price">$14.99 <small>forever</small></div>
+          <p class="plan-desc">Own Realistic Print &amp; Scan, Photo Ink Extractor, All-Page Initials &amp; 12-slot Vault forever.</p>
+          <a id="buyLifeLink" href="../pricing.html#lifetime" target="_blank" rel="noopener" class="btn-primary plan-btn">Get Lifetime Pro →</a>
         </div>
       </div>
 
       <div class="license-box">
-        <label for="licenseInput">Already have a license key? Paste below to unlock offline:</label>
+        <label for="licenseInput">Have a license key? Paste to unlock offline:</label>
         <div class="license-input-row">
           <input type="text" id="licenseInput" placeholder="INKSIGN1.eyJ2Ijox..." spellcheck="false" autocomplete="off">
           <button type="button" id="activateKeyBtn" class="btn-tool btn-accent">Activate</button>
@@ -485,7 +396,7 @@
 
       <div id="proActiveInfo" class="pro-active-box" hidden>
         <span id="proActiveText"></span>
-        <button type="button" id="deactivateKeyBtn" class="btn-link btn-xs">Remove key from this browser</button>
+        <button type="button" id="deactivateKeyBtn" class="btn-link btn-xs">Remove key</button>
       </div>
     </div>
   </div>

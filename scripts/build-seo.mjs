@@ -200,10 +200,8 @@ export function runSeoBuild() {
   syncRootPage('refund.html', '/refund.html');
 
 // 1. Update root index.html guide links so all 10 pages are linked from homepage
-const homeLinksHtml = `<section id="seoExtraSection" class="seo-guides-card">
-      <div class="section-bar">
-        <span class="mono-kicker">04 / POPULAR LOCAL SIGNING WORKFLOWS</span>
-      </div>
+const homeLinksHtml = `<section id="seoExtraSection" class="workflows-section">
+      <h2 class="section-heading-sm">Quick <span>Workflows</span></h2>
       <div class="guide-links-grid">
         ${buildCrossLinksHtml('', './')}
       </div>
@@ -228,14 +226,11 @@ for (const page of SEO_PAGES) {
     })),
   };
 
-  const seoSectionHtml = `<section id="seoExtraSection" class="seo-guides-card">
-      <div class="section-bar">
-        <span class="mono-kicker">04 / WORKFLOW GUIDE &amp; FAQ</span>
-      </div>
-      <div class="seo-body-pad">
-        <h2>Why Use InkSign for This Workflow?</h2>
+  const seoSectionHtml = `<section id="seoExtraSection" class="workflows-section">
+      <div class="seo-body-card">
+        <h2>Overview</h2>
         <p>${escapeHtml(page.why)}</p>
-        <h2 class="mt-section">Frequently Asked Questions</h2>
+        <h2 class="mt-section">FAQ</h2>
         ${page.faqs
           .map(
             ([q, a]) => `<div class="faq-item">
@@ -244,8 +239,8 @@ for (const page of SEO_PAGES) {
         </div>`,
           )
           .join('\n        ')}
-        <h2 class="mt-section">Related Private PDF Tools</h2>
       </div>
+      <h2 class="section-heading-sm">Related <span>Tools</span></h2>
       <div class="guide-links-grid">
         ${buildCrossLinksHtml(page.slug, '../')}
       </div>
@@ -264,12 +259,8 @@ for (const page of SEO_PAGES) {
       `<link rel="canonical" href="${canonicalUrl}">\n  <script type="application/ld+json">${JSON.stringify(faqJsonLd)}</script>`,
     )
     .replace(
-      /<div class="eyebrow-pill">[\s\S]*?<\/div>/,
-      `<div class="eyebrow-pill">${escapeHtml(page.eyebrow)}</div>`,
-    )
-    .replace(
-      /<h1 data-i18n="heroTitle">[\s\S]*?<\/h1>/,
-      `<h1 data-i18n="heroTitle" data-seo-keep="1">${escapeHtml(page.h1)}</h1>`,
+      /<span data-i18n="heroTitle">[\s\S]*?<\/span>/,
+      `<span data-i18n="heroTitle" data-seo-keep="1">${escapeHtml(page.h1)}</span>`,
     )
     .replace(
       /<p class="hero-sub" data-i18n="heroSub">[\s\S]*?<\/p>/,
