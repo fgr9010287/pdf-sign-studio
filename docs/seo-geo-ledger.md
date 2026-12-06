@@ -3,9 +3,10 @@
 - **Canonical Domain**: `https://snaptool.ggff.net` (**LIVE · HTTPS Active · GitHub Pages CNAME Bound**)
 - **Support / Waitlist Email**: `jiangtch@live.cn`
 - **Launch Mode**: `early_access` (`src/site-config.js` → `billingMode: 'early_access'`, zero 404 checkout links, 14-day free Launch Pass + 50% off Lifetime Pro Waitlist)
-- **Current Sitemap Wave**: Wave 1A pushed via IndexNow (`7` core URLs); `sitemap.xml` hosts Wave 1 (`15` curated URLs)
+- **Current Sitemap Wave**: Wave 1A + Wave 1B pushed via IndexNow (**all `15` curated URLs accepted with `HTTP 200`**)
 - **IndexNow Key**: `7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a` (`https://snaptool.ggff.net/7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a.txt` → `HTTP 200`)
-- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `12/12 Local Build PASS` (`2026-12-02`)
+- **Daily Autonomous Patrol (`/schedule`)**: **Active** (`0 9 * * *` daily at 09:00 AM — runs live `/geo-audit`, checks Google/Bing public `site:` index, and surfaces milestone reminders)
+- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `12/12 Local Build PASS` (`2026-12-06`)
 
 ---
 
@@ -23,9 +24,9 @@
 
 | Platform | Primary AI / Search Fed | Property URL | Sitemap | IndexNow / Push | Status | Submitted At | Next Check | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **IndexNow Network** | **Bing, ChatGPT Search, Copilot, Yandex, Naver** | `https://snaptool.ggff.net/` | — | **Wave 1A (`7` URLs) Accepted (`HTTP 202`)** | **Submitted** | `2026-12-02` | `2026-12-05` (`D+3`) | Pushed `/`, `/pricing.html`, and top 5 wet-ink / scanned / W-9 / NDA / photo slugs |
-| **Google Search Console** | **Google Search, AI Overviews, Gemini** | `sc-domain:snaptool.ggff.net` | **`sitemap.xml` Submitted (15 URLs)** | URL Inspection ready | **Verified & Submitted** | `2026-12-02` | `2026-12-09` (`D+7`) | Watch *Pages* report for Wave 1 indexing ratio (`>= 60%`) & impressions |
-| **Bing Webmaster Tools** | **Bing, ChatGPT Search, DuckDuckGo** | `https://snaptool.ggff.net/` | **`sitemap.xml` Submitted (15 URLs)** | Wave 1A (`7` URLs) pushed via IndexNow | **Verified & Submitted** | `2026-12-02` | `2026-12-05` (`D+3`) | Imported/verified; check Bing Index Explorer + push Wave 1B on `D+3` |
+| **IndexNow Network** | **Bing, ChatGPT Search, Copilot, Yandex, Naver** | `https://snaptool.ggff.net/` | — | **Wave 1B All `15` URLs Accepted (`HTTP 200`)** | **Completed Wave 1** | `2026-12-06` | `2026-12-09` (`D+7`) | Upgraded from `HTTP 202` → `HTTP 200` (key verified by Bing); all 15 URLs pushed |
+| **Google Search Console** | **Google Search, AI Overviews, Gemini** | `sc-domain:snaptool.ggff.net` | **`sitemap.xml` Submitted (15 URLs)** | URL Inspection ready | **Verified & Submitted** | `2026-12-02` | `2026-12-09` (`D+7`) | Watch *Pages* report on `12-09` for Wave 1 indexing ratio (`>= 60%`) & impressions |
+| **Bing Webmaster Tools** | **Bing, ChatGPT Search, DuckDuckGo** | `https://snaptool.ggff.net/` | **`sitemap.xml` Submitted (15 URLs)** | All `15` URLs pushed via IndexNow | **Verified & Crawling** | `2026-12-02` | `2026-12-09` (`D+7`) | Key verified; public `site:` SERP awaiting external link crawl signals (added GitHub README backlinks on `12-06`) |
 | **Baidu / Toutiao / Sogou** | Baidu, Doubao (豆包), Yuanbao (元宝) | — | Deferred (Pure English global edition) | — | **Deferred** | — | When/if `/zh/` launches | Current `main` branch enforces 0-CJK pure English targeting US/EU/UK |
 
 ---
@@ -35,7 +36,7 @@
 | Wave | Scope | URL Count | Gate to Unlock Next Wave | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Wave 1A (IndexNow Core)** | `/` + `/pricing.html` + `wet-signature-pdf`, `sign-and-make-pdf-look-scanned`, `sign-w9-pdf-locally`, `sign-nda-pdf-offline`, `extract-signature-from-photo` | 7 | Live HTTPS + IndexNow key verified | **Pushed (`HTTP 202`, 2026-12-02)** |
-| **Wave 1B (Remaining Sitemap)** | `initial-every-page-pdf`, `sign-lease-agreement-pdf`, `docusign-alternative-single-document`, `smallpdf-esign-alternative-offline`, `blue-ink-signature-pdf` + Legal pages | 15 total | >= 4 Wave 1A URLs indexed (`npm run seo:indexnow -- --batch all`) | Scheduled (`2026-12-05`) |
+| **Wave 1B (Remaining Sitemap)** | `initial-every-page-pdf`, `sign-lease-agreement-pdf`, `docusign-alternative-single-document`, `smallpdf-esign-alternative-offline`, `blue-ink-signature-pdf` + Legal pages | 15 total | IndexNow key verified (`HTTP 200`) | **Pushed (`HTTP 200`, 2026-12-06)** |
 | **Wave 2 (Programmatic Expansion)** | Form-specific & country-specific wet-ink guides (Form I-9, Form 2848, UK Witnessed Deed, Bank Authorization Letter, Contractor Invoice) | +15–25 | Wave 1 indexing >= 60% & steady 14-day impressions | Backlog |
 
 ---
@@ -51,3 +52,8 @@
   - Executed `npm run seo:indexnow -- --batch core` → **Accepted (`HTTP 202`)** for 7 core URLs (syndicated to Bing / ChatGPT Search).
   - Passed live URL `/geo-audit` (`7/7 PASS` on `https://snaptool.ggff.net`).
   - Verified domain & submitted `sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools** (`2026-12-02`). Next check: `2026-12-05` (`D+3` Bing indexing check + Wave 1B IndexNow push).
+- **2026-12-06 (`D+4` Patrol & Full Wave 1 Push)**:
+  - Executed `npm run seo:indexnow -- --batch all` → **Accepted (`HTTP 200`)** across all 15 URLs (confirming Bing verified the domain key).
+  - Passed live `/geo-audit` (`7/7 PASS` on `https://snaptool.ggff.net/`).
+  - Added live crawlable entry links to `https://snaptool.ggff.net/` inside public GitHub `README.md` to seed initial `DR 0` discovery bridges.
+  - Enabled standing daily 09:00 AM `/schedule` cron job. Next milestone: **`2026-12-09` (`D+7` GSC Pages & Bing Site Explorer review)**.

@@ -1,8 +1,17 @@
-# InkSign Global (`pdf-sign-studio` · `global` branch)
+# InkSign — Private Local Wet-Ink PDF Signer & Scanned-Look Studio
+
+**Live Web App:** <https://snaptool.ggff.net/>
 
 100% client-side, zero-upload **Wet-Ink PDF Signer & Realistic Print-and-Scan Studio** built for US/EU freelancers, taxpayers, tenants, and small businesses.
 
-*(Note: The original Chinese edition is preserved untouched on the `main` branch.)*
+### Direct Browser Workflows
+- [Wet-Ink Signature on PDF (No Printer)](https://snaptool.ggff.net/wet-signature-pdf/)
+- [Sign PDF & Make It Look Scanned (240 DPI)](https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/)
+- [Fill & Sign IRS Form W-9 Locally (Zero SSN Upload)](https://snaptool.ggff.net/sign-w9-pdf-locally/)
+- [Sign Confidential NDA Offline in Browser](https://snaptool.ggff.net/sign-nda-pdf-offline/)
+- [Extract Handwritten Signature from Paper Photo](https://snaptool.ggff.net/extract-signature-from-photo/)
+
+*(Note: The original Chinese edition is preserved untouched on the `zh-cn` branch.)*
 
 ## Core Capabilities
 
