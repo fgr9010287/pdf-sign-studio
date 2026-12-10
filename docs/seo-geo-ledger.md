@@ -5,8 +5,8 @@
 - **Launch Mode**: `early_access` (`src/site-config.js` → `billingMode: 'early_access'`, zero 404 checkout links, 14-day free Launch Pass + 50% off Lifetime Pro Waitlist)
 - **Current Sitemap Wave**: Wave 1A + Wave 1B pushed via IndexNow (**all `15` curated URLs accepted with `HTTP 200`**)
 - **IndexNow Key**: `7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a` (`https://snaptool.ggff.net/7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a.txt` → `HTTP 200`)
-- **Daily Autonomous Patrol (`/schedule`)**: **Active** (`0 9 * * *` daily at 09:00 AM — revived after server restart on `2026-12-09`)
-- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `12/12 Local Build PASS` (`2026-12-09`)
+- **Daily Autonomous Patrol (`/schedule`)**: **Active** (`0 9 * * *` daily at 09:00 AM — revived on `2026-12-10`)
+- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `HTTP -> HTTPS 301 Active` (`2026-12-10`)
 
 ---
 
@@ -62,3 +62,6 @@
   - Cloudflare Orange Cloud proxy verified active (`Server: cloudflare`), live `/geo-audit` **`7/7 PASS`**.
   - **Action Item Detected**: `http://snaptool.ggff.net/` currently returns `HTTP 200` instead of `301 → https://` (Google indexed both `http://` and `https://` variants). Turn ON **Cloudflare → SSL/TLS → Edge Certificates → Always Use HTTPS** to consolidate SEO weight and guarantee `crypto.subtle` WebCrypto availability.
   - Check GSC **Pages** & **Performance** tabs for exact 15-page indexing ratio and initial impression queries; next check: **`2026-12-16` (`D+14`)**.
+- **2026-12-10 (`D+8` Check)**:
+  - Verified `http://snaptool.ggff.net/` now cleanly returns **`HTTP/1.1 301 Moved Permanently → https://snaptool.ggff.net/`** (Cloudflare Always Use HTTPS enabled — duplicate HTTP weight split resolved!).
+  - Live `/geo-audit` **`7/7 PASS`** across all meta, structured data, `robots.txt`, `llms.txt`, and social cards.
