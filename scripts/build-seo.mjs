@@ -17,6 +17,8 @@ export const AI_CRAWLERS = [
   'OAI-SearchBot',
   'ChatGPT-User',
   'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
   'Claude-Web',
   'anthropic-ai',
   'PerplexityBot',
@@ -200,6 +202,106 @@ export const SEO_PAGES = [
       ['Can I also sign in black ink?', 'Yes — switch between Archival Blue, Jet Black, and Executive Red in one click.'],
     ],
   },
+  {
+    slug: 'sign-form-5472-fax-ready-pdf',
+    linkLabel: 'Sign & Fax IRS Form 5472 PDF',
+    eyebrow: 'Foreign-Owned U.S. LLC Compliance · 300 DPI IRS Fax Ready',
+    title: 'Wet-Sign IRS Form 5472 & 1120 Fax PDF Locally · InkSign',
+    description: 'Wet-sign IRS Form 5472 and pro-forma Form 1120 locally in your browser and export a 300 DPI B&W fax-ready PDF with zero cloud server uploads.',
+    h1: 'Wet-Sign IRS Form 5472 & Pro-Forma 1120 — 300 DPI Fax-Ready PDF',
+    sub: 'Foreign-owned U.S. Single-Member LLCs face a $25,000 IRS penalty for missed filings and must fax or mail a signed pro-forma Form 1120 + Form 5472. Sign and export a 300 DPI fax PDF 100% locally.',
+    why: 'Non-US founders running a U.S. Single-Member LLC (Wyoming, New Mexico, or Delaware Disregarded Entity) must file Form 5472 attached to a pro-forma Form 1120 every year. Because standard consumer e-file portals do not support standalone foreign-owned DE returns, the IRS requires faxing (at 300 DPI or higher to 855-887-7737) or mailing a signed return with "Foreign-owned U.S. DE" written across the top of Form 1120. InkSign lets you stamp that exact top header, add a realistic handwritten signature locally without uploading your EIN or foreign address, and export in 300 DPI B&W Copier / Fax mode.',
+    comparisonTable: {
+      heading: 'IRS Form 5472 + Pro-Forma 1120 Fax & Signature Checklist',
+      headers: ['Filing Step', 'Official IRS Requirement', 'How InkSign Solves It Locally'],
+      rows: [
+        ['Top Margin Header', 'Write "Foreign-owned U.S. DE" across the top of Form 1120', 'Use "+ Text / SSN" to place the required header cleanly on Page 1'],
+        ['Officer Signature', 'Handwritten owner/officer signature & date on Form 1120', 'Draw wet ink or extract a real ballpoint signature from scrap paper'],
+        ['Fax DPI & Number', 'Fax at 300 DPI or higher to 855-887-7737 (or mail to Ogden, UT)', 'Export with Realistic Print & Scan -> B&W Copier / Fax (300 DPI IRS Fax)'],
+        ['EIN & Tax ID Privacy', 'Contains EIN, FTIN, and capital contribution amounts', 'Strict CSP (connect-src self) prevents any outbound network upload'],
+      ],
+    },
+    faqs: [
+      ['Does InkSign meet the IRS 300 DPI fax requirement for Form 5472?', 'Yes. Selecting Realistic Print & Scan -> B&W Copier / Fax renders every page at 300 DPI high-contrast monochrome specifically tuned for online and physical IRS fax transmission.'],
+      ['How do I write "Foreign-owned U.S. DE" at the top of pro-forma Form 1120?', 'Open your pro-forma Form 1120 PDF in InkSign, click "+ Text / SSN" in the toolbar, type "Foreign-owned U.S. DE", drag it to the top margin of Page 1, and lock form fields on export.'],
+      ['Is my EIN or foreign residential address uploaded anywhere?', 'Never. InkSign runs 100% inside local browser RAM under a kernel-enforced Content-Security-Policy with zero server uploads.'],
+    ],
+  },
+  {
+    slug: 'sign-w8ben-pdf-locally',
+    linkLabel: 'Fill & Sign Form W-8BEN PDF Locally',
+    eyebrow: 'Zero FTIN or Passport Cloud Upload · Built for Global Creators',
+    title: 'Fill & Wet-Sign IRS Form W-8BEN PDF Locally · InkSign',
+    description: 'Fill and wet-sign IRS Form W-8BEN or W-8BEN-E 100% offline in your browser. Keep your Foreign Tax ID (FTIN) off third-party cloud PDF servers.',
+    h1: 'Fill & Wet-Sign IRS Form W-8BEN Locally — Zero FTIN Upload',
+    sub: 'Cross-border sellers, SaaS founders, and international affiliates must submit Form W-8BEN to Stripe, banks, or ad networks. Fill and hand-sign yours without uploading your FTIN.',
+    why: 'IRS Form W-8BEN (for non-US individuals) and Form W-8BEN-E (for overseas companies) certify foreign tax status to claim treaty withholding rates on US-source payouts. Because banks, brokerages, and affiliate platforms frequently reject typed cursive fonts and request a wet-signed or scanned W-8BEN PDF, international creators often risk uploading their Foreign Tax Identifying Number (FTIN) and home address to cloud PDF wrappers. InkSign fills interactive W-8BEN fields, adds realistic Archival Blue wet ink, locks form fields, and exports locally in RAM.',
+    comparisonTable: {
+      heading: 'IRS Form W-8BEN vs. W-8BEN-E vs. Form W-9 Reference',
+      headers: ['IRS Form', 'Who Files It', 'Sensitive Data Inside', 'Recommended InkSign Mode'],
+      rows: [
+        ['Form W-8BEN', 'Non-US individuals, creators & affiliates', 'Foreign Tax ID (FTIN), DOB, residential address', 'Archival Blue ink + 240 DPI Office Color Scan'],
+        ['Form W-8BEN-E', 'Non-US corporations & international entities', 'Entity FTIN / GIIN, authorized signer block', 'Lock form fields + 240 DPI Office Color Scan'],
+        ['Form W-9', 'U.S. citizens, residents & domestic LLCs/Corps', '9-digit SSN or U.S. Employer ID (EIN)', 'Lock form fields + Clean Vector or Office Scan'],
+      ],
+    },
+    faqs: [
+      ['Why did my bank or broker reject a typed signature on Form W-8BEN?', 'Many withholding agents require either a verified certification portal or an authentic handwritten signature image. Using InkSign photo-extracted ballpoint ink + 240 DPI Office Color Scanner satisfies wet-signature compliance checks.'],
+      ['Can I also fill and sign the 8-page Form W-8BEN-E for my foreign company?', 'Yes. InkSign supports multi-page AcroForm PDFs like Form W-8BEN-E with zero page limits and lets you flatten all checkboxes and treaty fields on export.'],
+      ['Can I disconnect Wi-Fi while filling my Foreign Tax ID?', 'Yes. Once the page loads, you can turn off Wi-Fi completely while entering your FTIN, signing, and downloading your W-8BEN PDF.'],
+    ],
+  },
+  {
+    slug: 'sign-form-ss4-ein-fax-pdf',
+    linkLabel: 'Wet-Sign IRS Form SS-4 EIN Fax PDF',
+    eyebrow: 'International LLC EIN Application · 300 DPI Fax Ready',
+    title: 'Wet-Sign IRS Form SS-4 PDF for EIN Fax Locally · InkSign',
+    description: 'Non-US founders without an SSN cannot apply for an EIN online. Fill, wet-sign, and export a 300 DPI B&W fax-ready Form SS-4 PDF 100% locally.',
+    h1: 'Wet-Sign IRS Form SS-4 for EIN Faxing — Zero Upload, 300 DPI',
+    sub: 'Applying for a U.S. Employer Identification Number (EIN) without an SSN or ITIN? Fill Line 7b ("Foreign"), wet-sign Form SS-4, and export a crisp 300 DPI fax PDF locally.',
+    why: 'The IRS online EIN assistant only accepts responsible parties who hold a U.S. Social Security Number (SSN) or ITIN. International LLC founders must instead complete Form SS-4 (entering "Foreign" on Line 7b), sign the bottom declaration with a handwritten signature, and fax it to the IRS (+1-304-707-9471 from outside the U.S., or 855-641-6935 / 855-215-1627 domestically). InkSign lets you fill, lock, wet-sign, and rasterize Form SS-4 at 300 DPI monochrome so online fax services transmit crisp strokes with zero gray background noise.',
+    comparisonTable: {
+      heading: 'IRS Form SS-4 EIN Filing Channels & Signature Rules',
+      headers: ['Application Channel', 'SSN / ITIN Needed?', 'Official IRS Fax / Portal', 'Signature & PDF Spec'],
+      rows: [
+        ['IRS Online EIN Portal', 'Yes (mandatory)', 'irs.gov online assistant', 'Digital form (blocked for non-US founders without SSN)'],
+        ['International EIN Fax', 'No (write "Foreign" on Line 7b)', '+1-304-707-9471 (outside U.S.)', 'Handwritten wet signature + 300 DPI B&W Fax PDF'],
+        ['Domestic U.S. EIN Fax', 'Depends on responsible party', '855-641-6935 / 855-215-1627', 'Handwritten wet signature + 300 DPI B&W Fax PDF'],
+      ],
+    },
+    faqs: [
+      ['Why must Form SS-4 have a handwritten signature before faxing?', 'The IRS rejects Form SS-4 fax submissions signed with obvious computer cursive fonts unless accompanied by an approved PIN workflow. Extracting your real pen signature from white paper in InkSign produces genuine handwriting strokes.'],
+      ['Why export in B&W Copier / Fax mode instead of color before faxing?', 'Fax gateways convert color pages to 1-bit monochrome on their servers, often turning light blue ink faint or jagged. Pre-exporting at 300 DPI B&W Copier / Fax guarantees sharp, high-contrast black strokes.'],
+      ['Does InkSign charge a subscription for a one-off EIN application?', 'Never. Clean vector PDF signing is $0 forever, and Pro 300 DPI Scan/Fax mode is free during Early Access (or a one-time $4.99 7-Day Pass thereafter).'],
+    ],
+  },
+  {
+    slug: 'lookscanned-alternative-with-wet-signature',
+    linkLabel: 'LookScanned Alternative + Wet-Ink Signer',
+    eyebrow: 'Sign + Strip Photo Shadows + 240/300 DPI Scan in One Local Studio',
+    title: 'LookScanned Alternative with Wet-Ink PDF Signer · InkSign',
+    description: 'Compare InkSign vs LookScanned, Smallpdf, and DocuSign. Hand-sign PDFs, strip signature photo shadows, and export 300 DPI scans offline in one step.',
+    h1: 'LookScanned Alternative with Built-In Wet-Ink PDF Signing',
+    sub: 'Stop bouncing between one app to sign a PDF and another website to make it look scanned. Fill forms, sign in realistic wet ink, and export 240–300 DPI scans in one zero-upload studio.',
+    why: 'Single-purpose scan filters like LookScanned add a scanner texture to an already-finished PDF, leaving you to find a separate editor to fill form boxes, remove phone shadows from a handwritten signature on paper, or stamp initials across 20 contract pages. Meanwhile, cloud suites like Smallpdf and DocuSign upload your private files to remote servers and push $15–$25/month subscriptions. InkSign unifies local AcroForm filling, velocity-sensitive pen physics, 2D photo shadow removal, 1-click all-page initials, and 240–300 DPI scanner/fax optics inside a locked CSP offline sandbox.',
+    comparisonTable: {
+      heading: 'Feature Comparison: InkSign vs. LookScanned vs. Smallpdf vs. DocuSign',
+      headers: ['Capability', 'InkSign', 'LookScanned', 'Smallpdf eSign', 'DocuSign Personal'],
+      rows: [
+        ['100% Local Browser Processing', 'Yes (strict CSP connect-src self)', 'Yes (browser-based)', 'No (cloud upload)', 'No (cloud upload)'],
+        ['Built-In Wet-Ink Signing & Form Fill', 'Yes (pen physics + AcroForm)', 'No (scan filter only)', 'Basic ink & text', 'Envelope fields (5/mo cap)'],
+        ['Phone Photo Signature Shadow Removal', 'Yes (local 2D integral filter)', 'No', 'Paid cloud feature', 'No'],
+        ['Scanner & 300 DPI IRS Fax Presets', 'Color 240 DPI + B&W 300 DPI Fax', 'Monochrome / color scan', 'No scan simulation', 'No (stamps digital audit ID)'],
+        ['1-Click Initials Across All Pages', 'Yes (auto footer alignment)', 'No', 'Manual page-by-page', 'Template setup required'],
+        ['Pricing Model', '$0 Vector / $4.99–$14.99 once', 'Free scan-only utility', '~$12–$15 / month', '~$15–$25 / month'],
+      ],
+    },
+    faqs: [
+      ['How is InkSign different from LookScanned?', 'LookScanned focuses strictly on applying a scan filter to an existing PDF. InkSign lets you fill interactive PDF form fields, draw velocity-sensitive fountain/ballpoint wet ink, extract a real pen signature from a phone photo, batch-initial all pages, and apply 240–300 DPI scanner/fax optics in one continuous local workflow.'],
+      ['Does InkSign upload my PDF like cloud editors do?', "No. Like local browser utilities, InkSign processes 100% of pixels and PDF bytes on your device — and goes further by locking outbound network calls via Content-Security-Policy (connect-src 'self')."],
+      ['Can I export a clean vector PDF without the scanner effect too?', 'Yes! Clean Vector PDF export is the default free mode ($0 forever, unlimited pages, zero watermarks), and you can toggle Realistic Print & Scan anytime in the Export panel.'],
+    ],
+  },
 ];
 
 function escapeHtml(str) {
@@ -214,6 +316,32 @@ function buildCrossLinksHtml(excludeSlug = '', prefix = './') {
   return SEO_PAGES.filter(p => p.slug !== excludeSlug)
     .map(p => `<a href="${prefix}${p.slug}/">${escapeHtml(p.linkLabel)}</a>`)
     .join('\n        ');
+}
+
+function buildComparisonTableHtml(table) {
+  if (!table) return '';
+  const ths = table.headers.map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('');
+  const trs = table.rows
+    .map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`)
+    .join('\n              ');
+  return `
+        <h2 class="mt-section">${escapeHtml(table.heading)}</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-compare-table">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>
+              ${trs}
+            </tbody>
+          </table>
+        </div>`;
+}
+
+function buildComparisonTableMarkdown(table) {
+  if (!table) return '';
+  const head = `| ${table.headers.join(' | ')} |`;
+  const sep = `| ${table.headers.map(() => '---').join(' | ')} |`;
+  const body = table.rows.map(r => `| ${r.join(' | ')} |`).join('\n');
+  return `\n#### ${table.heading}\n${head}\n${sep}\n${body}\n`;
 }
 
 function buildAccordionFaqsHtml(faqs) {
@@ -401,7 +529,7 @@ export function runSeoBuild() {
     const seoSectionHtml = `<section id="seoExtraSection" class="workflows-section">
       <div class="seo-body-card">
         <h2>Overview</h2>
-        <p>${escapeHtml(page.why)}</p>
+        <p>${escapeHtml(page.why)}</p>${buildComparisonTableHtml(page.comparisonTable)}
         <h2 class="mt-section">Frequently Asked Questions</h2>
         ${buildAccordionFaqsHtml(page.faqs)}
       </div>
@@ -504,7 +632,7 @@ ${SEO_PAGES.map(p => `- [${p.linkLabel}](${SITE_CONFIG.siteUrl}/${p.slug}/): ${p
 ## Detailed Workflow Guides & Verified Q&A
 ${SEO_PAGES.map(
   p => `### ${p.h1} (${SITE_CONFIG.siteUrl}/${p.slug}/)
-${p.why}
+${p.why}${buildComparisonTableMarkdown(p.comparisonTable)}
 ${p.faqs.map(([q, a]) => `- **Q: ${q}**\n  A: ${a}`).join('\n')}`,
 ).join('\n\n')}
 `;

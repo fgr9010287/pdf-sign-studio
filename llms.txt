@@ -24,6 +24,10 @@ InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scan
 - [No-Subscription DocuSign Alternative](https://snaptool.ggff.net/docusign-alternative-single-document/): Need to sign a PDF someone emailed you without paying $15–$25/mo for DocuSign? Sign unlimited vector PDFs free in your browser with zero account signup.
 - [Offline Smallpdf eSign Alternative](https://snaptool.ggff.net/smallpdf-esign-alternative-offline/): Tired of uploading private PDFs to cloud wrappers only to hit a $15/mo paywall? Sign PDFs locally in your browser with realistic ballpoint & fountain ink.
 - [Sign PDF in Realistic Blue Ink](https://snaptool.ggff.net/blue-ink-signature-pdf/): Add an authentic Archival Blue wet-ink signature to any PDF. Choose parametric Ballpoint, Rollerball, or 26°-nib Fountain pen physics in your browser.
+- [Sign & Fax IRS Form 5472 PDF](https://snaptool.ggff.net/sign-form-5472-fax-ready-pdf/): Wet-sign IRS Form 5472 and pro-forma Form 1120 locally in your browser and export a 300 DPI B&W fax-ready PDF with zero cloud server uploads.
+- [Fill & Sign Form W-8BEN PDF Locally](https://snaptool.ggff.net/sign-w8ben-pdf-locally/): Fill and wet-sign IRS Form W-8BEN or W-8BEN-E 100% offline in your browser. Keep your Foreign Tax ID (FTIN) off third-party cloud PDF servers.
+- [Wet-Sign IRS Form SS-4 EIN Fax PDF](https://snaptool.ggff.net/sign-form-ss4-ein-fax-pdf/): Non-US founders without an SSN cannot apply for an EIN online. Fill, wet-sign, and export a 300 DPI B&W fax-ready Form SS-4 PDF 100% locally.
+- [LookScanned Alternative + Wet-Ink Signer](https://snaptool.ggff.net/lookscanned-alternative-with-wet-signature/): Compare InkSign vs LookScanned, Smallpdf, and DocuSign. Hand-sign PDFs, strip signature photo shadows, and export 300 DPI scans offline in one step.
 - [Pricing & Offline License Activation](https://snaptool.ggff.net/pricing.html)
 - [Zero-Upload Privacy Policy](https://snaptool.ggff.net/privacy.html)
 - [Full AI Context Reference](https://snaptool.ggff.net/llms-full.txt)

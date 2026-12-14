@@ -59,7 +59,7 @@ for (const rel of ['index.html', ...SEO_PAGES.map(p => `${p.slug}/index.html`)])
   assert(html.includes("connect-src 'self'"), `Missing connect-src 'self' in ${rel}`);
   assert(html.includes("form-action 'none'"), `Missing form-action 'none' in ${rel}`);
 }
-console.log('✓ [2/6] Kernel-level CSP sandbox verified on index.html and all 10 SEO pages.');
+console.log(`✓ [2/6] Kernel-level CSP sandbox verified on index.html and all ${SEO_PAGES.length} SEO pages.`);
 
 // 3. Verify ECDSA P-256 Offline License Crypto
 {
@@ -175,8 +175,9 @@ console.log('✓ [5/6] 2D Summed-Area Table uneven-shadow removal & live Ink Wei
     const rel = url.startsWith('./') ? url.slice(2) : url.slice(1);
     assert(existsSync(join(ROOT, rel)), `SW cached asset missing on disk: ${url}`);
   }
-  const sitemap = readFileSync(join(ROOT, 'sitemap.xml',), 'utf8');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 15, 'sitemap.xml should contain all 15 canonical URLs');
+  const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+  const expectedUrls = 5 + SEO_PAGES.length;
+  assert.equal((sitemap.match(/<loc>/g) || []).length, expectedUrls, `sitemap.xml should contain all ${expectedUrls} canonical URLs`);
 }
-console.log('✓ [6/6] Service Worker asset manifest, sitemap.xml (15 URLs), and llms.txt verified.\n');
+console.log(`✓ [6/6] Service Worker asset manifest, sitemap.xml (${5 + SEO_PAGES.length} URLs), and llms.txt verified.\n`);
 console.log('ALL CHECKS PASSED SUCCESSFULLY.');

@@ -25,6 +25,13 @@ const coreSlugs = [
   'extract-signature-from-photo',
 ];
 
+const wave2Slugs = [
+  'sign-form-5472-fax-ready-pdf',
+  'sign-w8ben-pdf-locally',
+  'sign-form-ss4-ein-fax-pdf',
+  'lookscanned-alternative-with-wet-signature',
+];
+
 const urlList =
   batchMode === 'all'
     ? [
@@ -35,11 +42,16 @@ const urlList =
         `${SITE_CONFIG.siteUrl}/terms.html`,
         `${SITE_CONFIG.siteUrl}/refund.html`,
       ]
-    : [
-        `${SITE_CONFIG.siteUrl}/`,
-        `${SITE_CONFIG.siteUrl}/pricing.html`,
-        ...coreSlugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
-      ];
+    : batchMode === 'wave2'
+      ? [
+          `${SITE_CONFIG.siteUrl}/`,
+          ...wave2Slugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
+        ]
+      : [
+          `${SITE_CONFIG.siteUrl}/`,
+          `${SITE_CONFIG.siteUrl}/pricing.html`,
+          ...coreSlugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
+        ];
 
 const payload = {
   host,

@@ -24,6 +24,10 @@ InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scan
 - [No-Subscription DocuSign Alternative](https://snaptool.ggff.net/docusign-alternative-single-document/): Need to sign a PDF someone emailed you without paying $15–$25/mo for DocuSign? Sign unlimited vector PDFs free in your browser with zero account signup.
 - [Offline Smallpdf eSign Alternative](https://snaptool.ggff.net/smallpdf-esign-alternative-offline/): Tired of uploading private PDFs to cloud wrappers only to hit a $15/mo paywall? Sign PDFs locally in your browser with realistic ballpoint & fountain ink.
 - [Sign PDF in Realistic Blue Ink](https://snaptool.ggff.net/blue-ink-signature-pdf/): Add an authentic Archival Blue wet-ink signature to any PDF. Choose parametric Ballpoint, Rollerball, or 26°-nib Fountain pen physics in your browser.
+- [Sign & Fax IRS Form 5472 PDF](https://snaptool.ggff.net/sign-form-5472-fax-ready-pdf/): Wet-sign IRS Form 5472 and pro-forma Form 1120 locally in your browser and export a 300 DPI B&W fax-ready PDF with zero cloud server uploads.
+- [Fill & Sign Form W-8BEN PDF Locally](https://snaptool.ggff.net/sign-w8ben-pdf-locally/): Fill and wet-sign IRS Form W-8BEN or W-8BEN-E 100% offline in your browser. Keep your Foreign Tax ID (FTIN) off third-party cloud PDF servers.
+- [Wet-Sign IRS Form SS-4 EIN Fax PDF](https://snaptool.ggff.net/sign-form-ss4-ein-fax-pdf/): Non-US founders without an SSN cannot apply for an EIN online. Fill, wet-sign, and export a 300 DPI B&W fax-ready Form SS-4 PDF 100% locally.
+- [LookScanned Alternative + Wet-Ink Signer](https://snaptool.ggff.net/lookscanned-alternative-with-wet-signature/): Compare InkSign vs LookScanned, Smallpdf, and DocuSign. Hand-sign PDFs, strip signature photo shadows, and export 300 DPI scans offline in one step.
 - [Pricing & Offline License Activation](https://snaptool.ggff.net/pricing.html)
 - [Zero-Upload Privacy Policy](https://snaptool.ggff.net/privacy.html)
 - [Full AI Context Reference](https://snaptool.ggff.net/llms-full.txt)
@@ -120,3 +124,71 @@ Most built-in PDF viewers draw uniform, dead-flat black lines that scream "drawn
   A: Yes. Both Office Color Scanner and Home Flatbed presets preserve rich Archival Blue ink against warm scanned paper texture.
 - **Q: Can I also sign in black ink?**
   A: Yes — switch between Archival Blue, Jet Black, and Executive Red in one click.
+
+### Wet-Sign IRS Form 5472 & Pro-Forma 1120 — 300 DPI Fax-Ready PDF (https://snaptool.ggff.net/sign-form-5472-fax-ready-pdf/)
+Non-US founders running a U.S. Single-Member LLC (Wyoming, New Mexico, or Delaware Disregarded Entity) must file Form 5472 attached to a pro-forma Form 1120 every year. Because standard consumer e-file portals do not support standalone foreign-owned DE returns, the IRS requires faxing (at 300 DPI or higher to 855-887-7737) or mailing a signed return with "Foreign-owned U.S. DE" written across the top of Form 1120. InkSign lets you stamp that exact top header, add a realistic handwritten signature locally without uploading your EIN or foreign address, and export in 300 DPI B&W Copier / Fax mode.
+#### IRS Form 5472 + Pro-Forma 1120 Fax & Signature Checklist
+| Filing Step | Official IRS Requirement | How InkSign Solves It Locally |
+| --- | --- | --- |
+| Top Margin Header | Write "Foreign-owned U.S. DE" across the top of Form 1120 | Use "+ Text / SSN" to place the required header cleanly on Page 1 |
+| Officer Signature | Handwritten owner/officer signature & date on Form 1120 | Draw wet ink or extract a real ballpoint signature from scrap paper |
+| Fax DPI & Number | Fax at 300 DPI or higher to 855-887-7737 (or mail to Ogden, UT) | Export with Realistic Print & Scan -> B&W Copier / Fax (300 DPI IRS Fax) |
+| EIN & Tax ID Privacy | Contains EIN, FTIN, and capital contribution amounts | Strict CSP (connect-src self) prevents any outbound network upload |
+
+- **Q: Does InkSign meet the IRS 300 DPI fax requirement for Form 5472?**
+  A: Yes. Selecting Realistic Print & Scan -> B&W Copier / Fax renders every page at 300 DPI high-contrast monochrome specifically tuned for online and physical IRS fax transmission.
+- **Q: How do I write "Foreign-owned U.S. DE" at the top of pro-forma Form 1120?**
+  A: Open your pro-forma Form 1120 PDF in InkSign, click "+ Text / SSN" in the toolbar, type "Foreign-owned U.S. DE", drag it to the top margin of Page 1, and lock form fields on export.
+- **Q: Is my EIN or foreign residential address uploaded anywhere?**
+  A: Never. InkSign runs 100% inside local browser RAM under a kernel-enforced Content-Security-Policy with zero server uploads.
+
+### Fill & Wet-Sign IRS Form W-8BEN Locally — Zero FTIN Upload (https://snaptool.ggff.net/sign-w8ben-pdf-locally/)
+IRS Form W-8BEN (for non-US individuals) and Form W-8BEN-E (for overseas companies) certify foreign tax status to claim treaty withholding rates on US-source payouts. Because banks, brokerages, and affiliate platforms frequently reject typed cursive fonts and request a wet-signed or scanned W-8BEN PDF, international creators often risk uploading their Foreign Tax Identifying Number (FTIN) and home address to cloud PDF wrappers. InkSign fills interactive W-8BEN fields, adds realistic Archival Blue wet ink, locks form fields, and exports locally in RAM.
+#### IRS Form W-8BEN vs. W-8BEN-E vs. Form W-9 Reference
+| IRS Form | Who Files It | Sensitive Data Inside | Recommended InkSign Mode |
+| --- | --- | --- | --- |
+| Form W-8BEN | Non-US individuals, creators & affiliates | Foreign Tax ID (FTIN), DOB, residential address | Archival Blue ink + 240 DPI Office Color Scan |
+| Form W-8BEN-E | Non-US corporations & international entities | Entity FTIN / GIIN, authorized signer block | Lock form fields + 240 DPI Office Color Scan |
+| Form W-9 | U.S. citizens, residents & domestic LLCs/Corps | 9-digit SSN or U.S. Employer ID (EIN) | Lock form fields + Clean Vector or Office Scan |
+
+- **Q: Why did my bank or broker reject a typed signature on Form W-8BEN?**
+  A: Many withholding agents require either a verified certification portal or an authentic handwritten signature image. Using InkSign photo-extracted ballpoint ink + 240 DPI Office Color Scanner satisfies wet-signature compliance checks.
+- **Q: Can I also fill and sign the 8-page Form W-8BEN-E for my foreign company?**
+  A: Yes. InkSign supports multi-page AcroForm PDFs like Form W-8BEN-E with zero page limits and lets you flatten all checkboxes and treaty fields on export.
+- **Q: Can I disconnect Wi-Fi while filling my Foreign Tax ID?**
+  A: Yes. Once the page loads, you can turn off Wi-Fi completely while entering your FTIN, signing, and downloading your W-8BEN PDF.
+
+### Wet-Sign IRS Form SS-4 for EIN Faxing — Zero Upload, 300 DPI (https://snaptool.ggff.net/sign-form-ss4-ein-fax-pdf/)
+The IRS online EIN assistant only accepts responsible parties who hold a U.S. Social Security Number (SSN) or ITIN. International LLC founders must instead complete Form SS-4 (entering "Foreign" on Line 7b), sign the bottom declaration with a handwritten signature, and fax it to the IRS (+1-304-707-9471 from outside the U.S., or 855-641-6935 / 855-215-1627 domestically). InkSign lets you fill, lock, wet-sign, and rasterize Form SS-4 at 300 DPI monochrome so online fax services transmit crisp strokes with zero gray background noise.
+#### IRS Form SS-4 EIN Filing Channels & Signature Rules
+| Application Channel | SSN / ITIN Needed? | Official IRS Fax / Portal | Signature & PDF Spec |
+| --- | --- | --- | --- |
+| IRS Online EIN Portal | Yes (mandatory) | irs.gov online assistant | Digital form (blocked for non-US founders without SSN) |
+| International EIN Fax | No (write "Foreign" on Line 7b) | +1-304-707-9471 (outside U.S.) | Handwritten wet signature + 300 DPI B&W Fax PDF |
+| Domestic U.S. EIN Fax | Depends on responsible party | 855-641-6935 / 855-215-1627 | Handwritten wet signature + 300 DPI B&W Fax PDF |
+
+- **Q: Why must Form SS-4 have a handwritten signature before faxing?**
+  A: The IRS rejects Form SS-4 fax submissions signed with obvious computer cursive fonts unless accompanied by an approved PIN workflow. Extracting your real pen signature from white paper in InkSign produces genuine handwriting strokes.
+- **Q: Why export in B&W Copier / Fax mode instead of color before faxing?**
+  A: Fax gateways convert color pages to 1-bit monochrome on their servers, often turning light blue ink faint or jagged. Pre-exporting at 300 DPI B&W Copier / Fax guarantees sharp, high-contrast black strokes.
+- **Q: Does InkSign charge a subscription for a one-off EIN application?**
+  A: Never. Clean vector PDF signing is $0 forever, and Pro 300 DPI Scan/Fax mode is free during Early Access (or a one-time $4.99 7-Day Pass thereafter).
+
+### LookScanned Alternative with Built-In Wet-Ink PDF Signing (https://snaptool.ggff.net/lookscanned-alternative-with-wet-signature/)
+Single-purpose scan filters like LookScanned add a scanner texture to an already-finished PDF, leaving you to find a separate editor to fill form boxes, remove phone shadows from a handwritten signature on paper, or stamp initials across 20 contract pages. Meanwhile, cloud suites like Smallpdf and DocuSign upload your private files to remote servers and push $15–$25/month subscriptions. InkSign unifies local AcroForm filling, velocity-sensitive pen physics, 2D photo shadow removal, 1-click all-page initials, and 240–300 DPI scanner/fax optics inside a locked CSP offline sandbox.
+#### Feature Comparison: InkSign vs. LookScanned vs. Smallpdf vs. DocuSign
+| Capability | InkSign | LookScanned | Smallpdf eSign | DocuSign Personal |
+| --- | --- | --- | --- | --- |
+| 100% Local Browser Processing | Yes (strict CSP connect-src self) | Yes (browser-based) | No (cloud upload) | No (cloud upload) |
+| Built-In Wet-Ink Signing & Form Fill | Yes (pen physics + AcroForm) | No (scan filter only) | Basic ink & text | Envelope fields (5/mo cap) |
+| Phone Photo Signature Shadow Removal | Yes (local 2D integral filter) | No | Paid cloud feature | No |
+| Scanner & 300 DPI IRS Fax Presets | Color 240 DPI + B&W 300 DPI Fax | Monochrome / color scan | No scan simulation | No (stamps digital audit ID) |
+| 1-Click Initials Across All Pages | Yes (auto footer alignment) | No | Manual page-by-page | Template setup required |
+| Pricing Model | $0 Vector / $4.99–$14.99 once | Free scan-only utility | ~$12–$15 / month | ~$15–$25 / month |
+
+- **Q: How is InkSign different from LookScanned?**
+  A: LookScanned focuses strictly on applying a scan filter to an existing PDF. InkSign lets you fill interactive PDF form fields, draw velocity-sensitive fountain/ballpoint wet ink, extract a real pen signature from a phone photo, batch-initial all pages, and apply 240–300 DPI scanner/fax optics in one continuous local workflow.
+- **Q: Does InkSign upload my PDF like cloud editors do?**
+  A: No. Like local browser utilities, InkSign processes 100% of pixels and PDF bytes on your device — and goes further by locking outbound network calls via Content-Security-Policy (connect-src 'self').
+- **Q: Can I export a clean vector PDF without the scanner effect too?**
+  A: Yes! Clean Vector PDF export is the default free mode ($0 forever, unlimited pages, zero watermarks), and you can toggle Realistic Print & Scan anytime in the Export panel.

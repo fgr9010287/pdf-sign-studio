@@ -113,9 +113,9 @@ const emptyAltPages = allHtmlPages.filter(rel => {
   return /<img\b[^>]*\balt=["']\s*["']/i.test(h) || [...h.matchAll(/<img\b[^>]*>/gi)].some(m => !/\balt=/i.test(m[0]));
 });
 check(
-  'AITDK Image Alt Completeness (15/15 Pages)',
+  `AITDK Image Alt Completeness (${allHtmlPages.length}/${allHtmlPages.length} Pages)`,
   emptyAltPages.length === 0,
-  emptyAltPages.length === 0 ? 'Every <img> across all 15 HTML pages has descriptive alt text.' : `Empty/missing alt in: ${emptyAltPages.join(', ')}`,
+  emptyAltPages.length === 0 ? `Every <img> across all ${allHtmlPages.length} HTML pages has descriptive alt text.` : `Empty/missing alt in: ${emptyAltPages.join(', ')}`,
 );
 
 // 7. Social Preview Cards (Open Graph 1200x630 og-card.png + X summary_large_image)
@@ -131,7 +131,7 @@ const socialPagesOk = allHtmlPages.every(rel => {
 check(
   'Social Share Cards (Open Graph + X summary_large_image + og-card.png)',
   ogCardExists && socialPagesOk,
-  ogCardExists && socialPagesOk ? 'og-card.png (1200x630) + full OG & Twitter Card tags verified on all 15 pages.' : 'Missing og-card.png or social meta tags.',
+  ogCardExists && socialPagesOk ? `og-card.png (1200x630) + full OG & Twitter Card tags verified on all ${allHtmlPages.length} pages.` : 'Missing og-card.png or social meta tags.',
 );
 
 // 8. Staged Sitemap Discipline (avoiding thin mass-page penalty)
@@ -175,7 +175,7 @@ check(
   'Topic Pages AITDK Title (40–62c) & Description (120–160c) Budgets',
   metaIssues.length === 0,
   metaIssues.length === 0
-    ? 'All 10 topic pages hit AITDK optimal Title & Description character budgets + JSON-LD.'
+    ? `All ${SEO_PAGES.length} topic pages hit AITDK optimal Title & Description character budgets + JSON-LD.`
     : `Issues: ${metaIssues.join('; ')}`,
 );
 
@@ -185,7 +185,7 @@ check(
   'Internal Hub-and-Spoke Link Graph',
   missingHomeLinks.length === 0,
   missingHomeLinks.length === 0
-    ? 'Homepage links cleanly to all 10 topic hubs; every topic page cross-links to 9 sibling workflows.'
+    ? `Homepage links cleanly to all ${SEO_PAGES.length} topic hubs; every topic page cross-links to ${SEO_PAGES.length - 1} sibling workflows.`
     : `Unlinked slugs on homepage: ${missingHomeLinks.map(p => p.slug).join(', ')}`,
 );
 

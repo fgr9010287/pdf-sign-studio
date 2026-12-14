@@ -3,10 +3,10 @@
 - **Canonical Domain**: `https://snaptool.ggff.net` (**LIVE · HTTPS Active · GitHub Pages CNAME Bound**)
 - **Support / Waitlist Email**: `jiangtch@live.cn`
 - **Launch Mode**: `early_access` (`src/site-config.js` → `billingMode: 'early_access'`, zero 404 checkout links, 14-day free Launch Pass + 50% off Lifetime Pro Waitlist)
-- **Current Sitemap Wave**: Wave 1A + Wave 1B pushed via IndexNow (**all `15` curated URLs accepted with `HTTP 200`**)
+- **Current Sitemap Wave**: Wave 1 (`15` URLs) + **Wave 2A Cross-Border Tax & Comparison Pack (`+4` URLs = `19` curated URLs total)**
 - **IndexNow Key**: `7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a` (`https://snaptool.ggff.net/7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a.txt` → `HTTP 200`)
-- **Daily Autonomous Patrol (`/schedule`)**: **Active** (`0 9 * * *` daily at 09:00 AM — revived on `2026-12-10`)
-- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `HTTP -> HTTPS 301 Active` (`2026-12-10`)
+- **Daily Autonomous Patrol (`/schedule`)**: **Active** (`0 9 * * *` daily at 09:00 AM — running on `2026-12-14`)
+- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `20 AI Crawlers Explicitly Allowed` + `HTTP -> HTTPS 301 Active` (`2026-12-14`)
 
 ---
 
@@ -37,7 +37,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Wave 1A (IndexNow Core)** | `/` + `/pricing.html` + `wet-signature-pdf`, `sign-and-make-pdf-look-scanned`, `sign-w9-pdf-locally`, `sign-nda-pdf-offline`, `extract-signature-from-photo` | 7 | Live HTTPS + IndexNow key verified | **Pushed (`HTTP 202`, 2026-12-02)** |
 | **Wave 1B (Remaining Sitemap)** | `initial-every-page-pdf`, `sign-lease-agreement-pdf`, `docusign-alternative-single-document`, `smallpdf-esign-alternative-offline`, `blue-ink-signature-pdf` + Legal pages | 15 total | IndexNow key verified (`HTTP 200`) | **Pushed (`HTTP 200`, 2026-12-06)** |
-| **Wave 2 (Programmatic Expansion)** | Form-specific & country-specific wet-ink guides (Form I-9, Form 2848, UK Witnessed Deed, Bank Authorization Letter, Contractor Invoice) | +15–25 | Wave 1 indexing >= 60% & steady 14-day impressions | Backlog |
+| **Wave 2A (Cross-Border Tax & Comparison Pack)** | `sign-form-5472-fax-ready-pdf` (300 DPI IRS Fax), `sign-w8ben-pdf-locally`, `sign-form-ss4-ein-fax-pdf`, `lookscanned-alternative-with-wet-signature` (with Query Fan-out comparison `<table>` blocks) | 19 total | First Google + AI Grounding indexing confirmed (`D+7`) | **Deployed & Pushed via IndexNow (`2026-12-14`)** |
+| **Wave 2B (Programmatic Expansion)** | Form-specific & country-specific wet-ink guides (Form I-9, Form 2848, UK Witnessed Deed, Bank Authorization Letter, Contractor Invoice) | +10–20 | `D+14` (`12-16`) GSC regex & Wave 2A indexing review | Backlog |
 
 ---
 
@@ -65,3 +66,8 @@
 - **2026-12-10 (`D+8` Check)**:
   - Verified `http://snaptool.ggff.net/` now cleanly returns **`HTTP/1.1 301 Moved Permanently → https://snaptool.ggff.net/`** (Cloudflare Always Use HTTPS enabled — duplicate HTTP weight split resolved!).
   - Live `/geo-audit` **`7/7 PASS`** across all meta, structured data, `robots.txt`, `llms.txt`, and social cards.
+- **2026-12-14 (`D+12` Wave 2A Cross-Border Tax & GEO Table Upgrade)**:
+  - Upgraded `B&W Copier / Fax` preset in `src/scan-effect.js` to **300 DPI** to satisfy the official IRS Form 5472 (`855-887-7737`) & Form SS-4 (`+1-304-707-9471`) `>=300 DPI` fax specification.
+  - Added `Claude-SearchBot` and `Claude-User` to `robots.txt` (`20` explicit search/AI crawlers allowed).
+  - Shipped **4 high-intent Wave 2A landing pages** (`sign-form-5472-fax-ready-pdf`, `sign-w8ben-pdf-locally`, `sign-form-ss4-ein-fax-pdf`, `lookscanned-alternative-with-wet-signature`), each containing a standalone semantic HTML `<table>` + `llms-full.txt` Markdown comparison matrix for GEO Query Fan-out & Information Gain (`sitemap.xml` expanded to `19` curated URLs).
+  - Next milestone (`2026-12-16`, `D+14`): Run GSC custom comparison regex (`\b(vs|versus|compare|...|alternatives?|instead of|switch from)\b`) and bind free **Ahrefs Webmaster Tools**.

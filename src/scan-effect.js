@@ -31,9 +31,9 @@ export const SCAN_PRESETS = {
   },
   bw: {
     id: 'bw',
-    label: 'B&W Copier / Fax',
-    desc: 'High-contrast monochrome · Classic bank/tax photocopy',
-    dpi: 230,
+    label: 'B&W Copier / Fax (300 DPI)',
+    desc: '300 DPI IRS & bank fax-compliant high-contrast monochrome',
+    dpi: 300,
     maxSkewDeg: 0.36,
     paperRgb: [250, 250, 250],
     vignette: 0.05,
