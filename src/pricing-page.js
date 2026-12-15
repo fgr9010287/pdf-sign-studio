@@ -1,4 +1,4 @@
-import { SITE_CONFIG, buildWaitlistMailto } from './site-config.js';
+import { SITE_CONFIG, buildWaitlistMailto, captureFirstTouchAttribution, decorateCheckoutUrl } from './site-config.js';
 import {
   loadActiveLicense,
   activateLicenseToken,
@@ -9,6 +9,7 @@ import {
 
 const $ = id => document.getElementById(id);
 const isEarlyMode = SITE_CONFIG.billingMode === 'early_access';
+captureFirstTouchAttribution();
 const waitlistHref = buildWaitlistMailto();
 
 if ($('pricingWaitlistTopBtn')) $('pricingWaitlistTopBtn').href = waitlistHref;
@@ -25,12 +26,12 @@ if (isEarlyMode) {
   $('checkoutLifeBtn').removeAttribute('target');
   $('checkoutLifeBtn').textContent = 'Join Waitlist (50% Off Launch) →';
 } else {
-  $('checkout7dBtn').href = SITE_CONFIG.creem.pass7dUrl;
+  $('checkout7dBtn').href = decorateCheckoutUrl(SITE_CONFIG.creem.pass7dUrl, '7d');
   $('checkout7dBtn').target = '_blank';
   $('checkout7dBtn').rel = 'noopener';
   $('checkout7dBtn').textContent = `Buy 7-Day Pass (${SITE_CONFIG.pricing.pass7d.price}) →`;
 
-  $('checkoutLifeBtn').href = SITE_CONFIG.creem.lifetimeUrl;
+  $('checkoutLifeBtn').href = decorateCheckoutUrl(SITE_CONFIG.creem.lifetimeUrl, 'life');
   $('checkoutLifeBtn').target = '_blank';
   $('checkoutLifeBtn').rel = 'noopener';
   $('checkoutLifeBtn').textContent = `Buy Lifetime Pro (${SITE_CONFIG.pricing.lifetime.price}) →`;

@@ -302,6 +302,129 @@ export const SEO_PAGES = [
       ['Can I export a clean vector PDF without the scanner effect too?', 'Yes! Clean Vector PDF export is the default free mode ($0 forever, unlimited pages, zero watermarks), and you can toggle Realistic Print & Scan anytime in the Export panel.'],
     ],
   },
+  {
+    slug: 'wet-signature-pdf-australia',
+    linkLabel: 'Wet Signature PDF (Australia)',
+    eyebrow: 'Australian Tenancy, Bank & Business Forms · Zero Uploads',
+    title: 'Wet Signature PDF Australia (Local, No Printer) · InkSign',
+    description: 'Sign Australian tenancy, bank, and business PDFs in realistic wet ink locally in your browser. Zero cloud uploads, 240 DPI scan export, no subscription.',
+    h1: 'Add a Realistic Wet-Ink Signature to PDFs in Australia — No Printer',
+    sub: 'Sign Australian rental leases, bank authority PDFs, and ABN contractor forms in authentic Archival Blue wet ink at 240 DPI locally ($0 free vector · zero uploads).',
+    why: 'Direct Answer: Under the Australian Electronic Transactions Act 1999 (Cth) and state ETAs, most commercial contracts, residential tenancy agreements, and standard bank or ABN vendor PDFs accept electronic or scanned handwritten signatures — whereas SMSF Binding Death Benefit Nominations (BDBNs) and JP-witnessed state statutory declarations still require signing physical paper in front of adult witnesses (or using myGov for Commonwealth declarations). InkSign lets you extract your real ballpoint signature from white paper with shadow removal and export a 240 DPI scanned PDF 100% locally in browser RAM without uploading your TFN or Medicare/driver licence details.',
+    comparisonTable: {
+      heading: 'Australian Wet-Ink vs. Electronic PDF Signature Compliance Matrix',
+      headers: ['Australian Document Type', 'Governing Rule / Authority', 'Local Handwritten / Scanned PDF Accepted?', 'Recommended InkSign Mode'],
+      rows: [
+        ['Residential Leases & Commercial Contracts', 'Electronic Transactions Act 1999 (Cth) & State ETAs', 'Yes (widely accepted across NSW, VIC, QLD, WA, SA)', '1-Click All-Page Initials + 240 DPI Office Scan'],
+        ['ABN Contractor Invoices & Standard Bank Forms', 'Counterparty compliance & bank verification policy', 'Yes (photo-extracted blue ink passes manual scan review)', 'Photo Ink Extractor + 240 DPI Office Color Scan'],
+        ['Commonwealth Statutory Declarations', 'Statutory Declarations Act 1959 (updated digital rules)', 'Use myGov Digital ID or physical approved witness', 'Physical witness or myGov portal required'],
+        ['SMSF Binding Death Benefit Nomination (BDBN)', 'SIS Act 1993 & SMSF Trust Deed rules', 'No — sign physical paper with 2 adult witnesses present', 'Print blank PDF & execute physically with witnesses'],
+      ],
+    },
+    faqs: [
+      ['Can I add a wet-look signature to an Australian rental lease or bank form without a printer?', 'Yes. For standard tenancy agreements, supplier onboarding, and everyday bank authority PDFs covered by Australian Electronic Transactions Acts, extract a phone photo of your real pen signature in InkSign and export at 240 DPI Office Color Scan locally.'],
+      ['When should Australians still print physical paper instead?', 'Always use physical paper and in-person witnesses for wills, powers of attorney, SMSF Binding Death Benefit Nominations (BDBNs requiring two adult witnesses), and state documents requiring an in-person Justice of the Peace (JP).'],
+      ['Are my Australian TFN, ABN, or address details uploaded to an overseas cloud?', "Never. InkSign runs 100% locally inside your browser under a strict Content-Security-Policy (connect-src 'self') with zero server uploads and no monthly subscription."],
+    ],
+  },
+  {
+    slug: 'wet-signature-pdf-uk',
+    linkLabel: 'Wet Signature PDF (UK)',
+    eyebrow: 'UK Contracts, AST Tenancies & J30 Stock Transfers · 100% Local',
+    title: 'Wet Signature PDF UK (Contracts, AST & J30 Forms) · InkSign',
+    description: 'Add a realistic handwritten wet-ink signature to UK contracts, AST tenancies, and J30 forms locally in your browser. 240 DPI scan look, zero uploads.',
+    h1: 'Wet-Sign UK Contracts, AST Tenancies & J30 PDFs Locally',
+    sub: 'Hand-sign UK commercial agreements, Assured Shorthold Tenancies, and HMRC J30 stock transfer PDFs in realistic wet ink at 240 DPI ($0 free vector · zero uploads).',
+    why: 'Direct Answer: Under the UK Electronic Communications Act 2000 and the Law Commission 2019 Report on Electronic Execution, simple UK contracts, Assured Shorthold Tenancy (AST) agreements, and HMRC Stock Transfer Form J30 submissions validly accept electronic and handwritten-image PDF signatures — whereas HM Land Registry Practice Guide 8 property deeds require either an HMLR-approved conveyancer platform or physical witnessed Mercury print-and-scan execution. InkSign processes your UK paperwork 100% offline in browser memory with velocity-sensitive blue/black pen physics, DD/MM/YYYY date formatting, and 240 DPI flatbed scan export.',
+    comparisonTable: {
+      heading: 'UK Document Execution Rules: Local Scanned PDF vs. Witnessed Deeds',
+      headers: ['UK Document Category', 'Legal Basis / Guidance', 'Local Wet-Ink PDF Studio Valid?', 'Recommended InkSign Workflow'],
+      rows: [
+        ['Simple Commercial Contracts & NDAs', 'Electronic Communications Act 2000', 'Yes — fully enforceable without a printer', 'Clean Vector ($0) or 240 DPI Office Scan'],
+        ['Stock Transfer Form J30 (Stamp Duty)', 'HMRC permanent digital stamp duty guidance', 'Yes — HMRC accepts electronic/scanned J30 PDFs', 'Lock form fields + Archival Blue 240 DPI Scan'],
+        ['Assured Shorthold Tenancy (AST)', 'Standard residential letting agreement (non-deed)', 'Yes (for standard <=3-year tenancies)', 'Co-tenant 2nd Sig + Stamp All-Page Initials'],
+        ['HM Land Registry Property Deeds', 'HMLR Practice Guide 8 (Mercury / QES)', 'Requires in-person physical witness on printed page', 'Sign physical signature page in witness presence'],
+      ],
+    },
+    faqs: [
+      ['Does InkSign support UK DD/MM/YYYY date stamps?', 'Yes. InkSign automatically detects UK/European locales (or lets you toggle DD/MM/YYYY in one click) so your signed date matches UK solicitation and HMRC standards.'],
+      ['Does HMRC accept electronically signed Stock Transfer Form J30 PDFs?', 'Yes. HMRC permanently accepts emailed PDF copies of Stock Transfer Form J30 bearing electronic or scanned handwritten signatures for Stamp Duty processing.'],
+      ['What about HM Land Registry deeds requiring a witness?', 'Under HM Land Registry Practice Guide 8, Mercury execution requires physically signing the printed attestation page in the physical presence of your witness before scanning. Never bypass in-person witnessing on registered land deeds.'],
+    ],
+  },
+  {
+    slug: 'sign-cra-t183-pdf-locally-canada',
+    linkLabel: 'Sign CRA Form T183 Locally (Canada)',
+    eyebrow: 'Keep Your 9-Digit Canadian SIN Off Cloud Servers · Offline RAM',
+    title: 'Fill & Sign CRA Form T183 / T2200 PDF Locally · InkSign',
+    description: 'Fill and hand-sign Canadian CRA Form T183 or T2200 locally in your browser without uploading your 9-digit SIN to cloud PDF servers. Free vector export.',
+    h1: 'Fill & Hand-Sign CRA Form T183 & T2200 Locally — Zero SIN Upload',
+    sub: 'CRA accepts stylus and handwritten electronic signatures on Form T183 and T2200. Sign yours 100% locally in browser RAM ($0 free vector · zero SIN uploads).',
+    why: 'Direct Answer: The Canada Revenue Agency (CRA) explicitly accepts electronic and stylus/handwritten signatures on Form T183 (Information Return for Electronic Filing), T183CORP, and Form T2200 (Declaration of Conditions of Employment) when identity is verified — whereas offline paper mail/fax Form AUT-01 requires a physical signature. Because CRA tax forms contain your 9-digit Social Insurance Number (SIN) and home address, uploading them to free cloud PDF websites creates severe identity-theft exposure. InkSign fills AcroForm fields, adds realistic handwritten ink, flattens fields, and downloads strictly on your device.',
+    comparisonTable: {
+      heading: 'Canada Revenue Agency (CRA) Form Signature & Privacy Matrix',
+      headers: ['CRA Form', 'Primary Purpose', 'CRA Electronic / Stylus Signature Rule', 'Best InkSign Export Mode'],
+      rows: [
+        ['Form T183 / T183CORP', 'EFILE authorization for personal & corporate returns', 'Accepted (stylus, touch, or scanned handwritten ink)', 'Lock form fields + Free Clean Vector PDF'],
+        ['Form T2200', 'Employer declaration of employment expenses', 'Accepted by CRA with employer signature & date', 'Handwritten wet ink + 240 DPI Office Scan'],
+        ['Form AUT-01', 'Offline mail/fax representative authorization', 'Paper mail/fax form — physical signature required', 'Use CRA "Represent a Client" portal online instead'],
+      ],
+    },
+    faqs: [
+      ['Does the CRA accept handwritten stylus or photo-extracted signatures on Form T183?', 'Yes. CRA guidelines explicitly permit electronic signatures applied via stylus, touch screen, or digitized handwritten signature on Form T183, T183CORP, and T2200 alongside standard preparer verification and 6-year record retention.'],
+      ['How do I know my Canadian SIN never leaves my laptop?', "Press F12 -> Network in your browser while filling and signing Form T183. InkSign enforces Content-Security-Policy: default-src 'none'; connect-src 'self', guaranteeing zero outbound requests."],
+      ['Is signing Form T183 free in InkSign?', 'Yes. Filling fields, handwriting your signature and date, locking form fields, and exporting a Clean Vector PDF is $0 forever with zero watermarks.'],
+    ],
+  },
+  {
+    slug: 'sign-form-2848-pdf-locally',
+    linkLabel: 'Sign IRS Form 2848 POA Locally',
+    eyebrow: 'IRS Submit2848 Online Upload Ready · Zero SSN Cloud Exposure',
+    title: 'Fill & Sign IRS Form 2848 POA PDF Locally · InkSign',
+    description: 'Fill and sign IRS Form 2848 Power of Attorney 100% locally in your browser for irs.gov/submit2848 upload. Keep taxpayer SSNs off cloud PDF servers.',
+    h1: 'Fill & Sign IRS Form 2848 Locally — Zero SSN or CAF Upload',
+    sub: 'Prepare and hand-sign IRS Form 2848 Power of Attorney in local browser RAM for irs.gov/submit2848 upload ($0 free vector · 300 DPI scan · zero cloud uploads).',
+    why: 'Direct Answer: Under official IRS CAF rules, electronic signatures (including stylus handwriting and scanned images of handwritten signatures) are accepted on Form 2848 when submitted digitally through the official IRS portal at irs.gov/submit2848 — whereas faxing (855-214-7519 / 855-214-7522 / 304-707-9785) or mailing Form 2848 strictly requires signing physical paper first. Because Form 2848 exposes taxpayer SSNs/EINs, tax years, and CPA CAF numbers, CPAs and taxpayers use InkSign to fill fields, apply authentic stylus or photo-extracted handwriting, flatten the PDF, and export locally with zero third-party cloud uploads.',
+    comparisonTable: {
+      heading: 'IRS Form 2848 Signature Rules: Online Portal vs. Regional CAF Fax',
+      headers: ['Submission Channel', 'Destination / Number', 'Stylus or Scanned Handwritten PDF Allowed?', 'Recommended InkSign Setup'],
+      rows: [
+        ['IRS Digital Upload Tool', 'irs.gov/submit2848 (Online Portal)', 'Yes — stylus, finger, or scanned handwritten image accepted', 'Handwrite or extract pen photo + Lock Form Fields'],
+        ['Eastern / Southern CAF Fax', '855-214-7519', 'No — IRS CAF fax rules require physical ink on paper first', 'Fill & lock in InkSign, print, wet-sign & fax'],
+        ['Western / Midwestern CAF Fax', '855-214-7522', 'No — IRS CAF fax rules require physical ink on paper first', 'Fill & lock in InkSign, print, wet-sign & fax'],
+        ['International CAF Fax', '+1-304-707-9785 / 855-772-3156', 'No — physical paper signature required for fax/mail', 'Use irs.gov/submit2848 online upload when eligible'],
+      ],
+    },
+    faqs: [
+      ['Can I upload an InkSign-signed Form 2848 to irs.gov/submit2848?', 'Yes. The IRS explicitly accepts stylus/touch-screen signatures and scanned images of handwritten signatures when Form 2848 is uploaded via the official Submit Forms 2848 and 8821 Online portal (with required client identity verification).'],
+      ['Can both the Taxpayer (Part I) and Representative (Part II) sign on the same device?', 'Yes. Click "+ 2nd Sig" in the signature panel to create separate handwritten signatures and dates for Taxpayer and CPA/Enrolled Agent in one session.'],
+      ['Why avoid free cloud PDF editors for Form 2848?', 'Form 2848 pairs full Legal Name, Home Address, 9-digit SSN/ITIN, and CPA CAF credentials on a single page. InkSign keeps 100% of bytes inside local device RAM.'],
+    ],
+  },
+  {
+    slug: 'fill-sign-form-w8bene-pdf-locally',
+    linkLabel: 'Fill 8-Page Form W-8BEN-E Locally',
+    eyebrow: 'Non-US SaaS, Agency & E-Commerce Entities · Zero FTIN Upload',
+    title: 'Fill & Wet-Sign 8-Page IRS Form W-8BEN-E Locally · InkSign',
+    description: 'Fill checkboxes, Part III treaty claims, and wet-sign the 8-page IRS Form W-8BEN-E locally in your browser. Zero corporate FTIN upload, 240 DPI export.',
+    h1: 'Fill & Wet-Sign 8-Page IRS Form W-8BEN-E Locally in Browser',
+    sub: 'Complete all 8 pages of corporate IRS Form W-8BEN-E (Chapter 3/4 status, Part III treaty claims & Part XXX certification) 100% offline ($0 free vector · 240 DPI scan).',
+    why: 'Direct Answer: Non-US corporations, SaaS startups, and agencies receiving payouts from US enterprise clients, Stripe, Apple, or ad networks must submit the 8-page IRS Form W-8BEN-E signed by an authorized corporate officer on Part XXX. Many US enterprise accounts-payable teams reject typed fonts and request a wet-signed or 240 DPI scanned Form W-8BEN-E PDF. InkSign loads all 8 pages instantly in local RAM with zero page caps, preserves every Chapter 3/4 checkbox and Foreign TIN (FTIN), lets the director sign in realistic Archival Blue wet ink, locks all fields, and exports with zero cloud uploads.',
+    comparisonTable: {
+      heading: '8-Page Form W-8BEN-E Key Sections & Local Signing Checklist',
+      headers: ['W-8BEN-E Section', 'What US Payors Check Most Closely', 'How InkSign Prevents Rejection'],
+      rows: [
+        ['Part I (Lines 1–9b)', 'Exact foreign legal entity name, Chapter 3/4 checkboxes & Foreign TIN', 'Interactive AcroForm editing + field locking against alteration'],
+        ['Part III (Lines 14a–15)', 'Tax treaty country, limitation on benefits (LOB) box & withholding %', 'Crisp checkbox rendering across all 8 pages ($0 unlimited pages)'],
+        ['Part XXX (Page 8)', 'Authorized signer wet-ink signature, printed name, capacity box & date', 'Photo-extracted ballpoint ink + MM/DD/YYYY date + 240 DPI Office Scan'],
+      ],
+    },
+    faqs: [
+      ['Does InkSign charge extra for an 8-page PDF like Form W-8BEN-E?', 'No. Unlimited-page Clean Vector PDF filling and signing is $0 forever with zero watermarks, and 240 DPI Office Color Scan mode is free during Early Access (or a one-time $4.99–$14.99 unlock).'],
+      ['Don’t forget the Capacity checkbox on Page 8 (Part XXX) — can InkSign check it?', 'Yes! Click the interactive Part XXX capacity checkbox ("I certify that I have the capacity to sign for the entity...") or drop a crisp "+ Check" mark directly onto Page 8 before exporting.'],
+      ['Is our corporate FTIN, GIIN, or client vendor setup uploaded anywhere?', "Never. InkSign operates under a strict browser Content-Security-Policy (connect-src 'self') so corporate tax identifiers never leave local memory."],
+    ],
+  },
 ];
 
 function escapeHtml(str) {
@@ -348,7 +471,7 @@ function buildAccordionFaqsHtml(faqs) {
   return `<div class="bento-faq-list">
           ${faqs
             .map(
-              ([q, a]) => `<details class="bento-faq">
+              ([q, a], idx) => `<details class="bento-faq"${idx === 0 ? ' open' : ''}>
             <summary><h3 class="faq-q">${escapeHtml(q)}</h3></summary>
             <p>${escapeHtml(a)}</p>
           </details>`,
@@ -415,6 +538,7 @@ export function runSeoBuild() {
 
   let baseHome = syncRootPage('index.html', '/');
   syncRootPage('pricing.html', '/pricing.html');
+  syncRootPage('changelog.html', '/changelog.html');
   syncRootPage('privacy.html', '/privacy.html');
   syncRootPage('terms.html', '/terms.html');
   syncRootPage('refund.html', '/refund.html');
@@ -528,7 +652,7 @@ export function runSeoBuild() {
 
     const seoSectionHtml = `<section id="seoExtraSection" class="workflows-section">
       <div class="seo-body-card">
-        <h2>Overview</h2>
+        <h2>Direct Answer &amp; Compliance Guide</h2>
         <p>${escapeHtml(page.why)}</p>${buildComparisonTableHtml(page.comparisonTable)}
         <h2 class="mt-section">Frequently Asked Questions</h2>
         ${buildAccordionFaqsHtml(page.faqs)}
@@ -565,6 +689,7 @@ export function runSeoBuild() {
   const allUrls = [
     `${SITE_CONFIG.siteUrl}/`,
     `${SITE_CONFIG.siteUrl}/pricing.html`,
+    `${SITE_CONFIG.siteUrl}/changelog.html`,
     ...SEO_PAGES.map(p => `${SITE_CONFIG.siteUrl}/${p.slug}/`),
     `${SITE_CONFIG.siteUrl}/privacy.html`,
     `${SITE_CONFIG.siteUrl}/terms.html`,
@@ -621,6 +746,7 @@ ${HOME_FAQS[0][1]}
 ## Direct Workflow Entry Points
 ${SEO_PAGES.map(p => `- [${p.linkLabel}](${SITE_CONFIG.siteUrl}/${p.slug}/): ${p.description}`).join('\n')}
 - [Pricing & Offline License Activation](${SITE_CONFIG.siteUrl}/pricing.html)
+- [Product Changelog & Release Notes](${SITE_CONFIG.siteUrl}/changelog.html)
 - [Zero-Upload Privacy Policy](${SITE_CONFIG.siteUrl}/privacy.html)
 - [Full AI Context Reference](${SITE_CONFIG.siteUrl}/llms-full.txt)
 `;

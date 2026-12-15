@@ -47,7 +47,7 @@ import {
   applyScanOpticsToCanvas,
   renderDocumentAsScannedPages,
 } from './scan-effect.js';
-import { SITE_CONFIG, buildWaitlistMailto } from './site-config.js';
+import { SITE_CONFIG, buildWaitlistMailto, captureFirstTouchAttribution, decorateCheckoutUrl } from './site-config.js';
 import {
   loadActiveLicense,
   activateLicenseToken,
@@ -485,12 +485,13 @@ function detectRequiredProReason() {
 }
 
 function refreshLicenseUi() {
+  captureFirstTouchAttribution();
   const badge = $('proBadgeBtn');
   const isEarlyMode = SITE_CONFIG.billingMode === 'early_access';
   const eaBox = $('proEarlyAccessBox');
   if ($('joinWaitlistBtn')) $('joinWaitlistBtn').href = buildWaitlistMailto();
-  if ($('buy7dLink') && !isEarlyMode) $('buy7dLink').href = SITE_CONFIG.creem.pass7dUrl;
-  if ($('buyLifeLink') && !isEarlyMode) $('buyLifeLink').href = SITE_CONFIG.creem.lifetimeUrl;
+  if ($('buy7dLink') && !isEarlyMode) $('buy7dLink').href = decorateCheckoutUrl(SITE_CONFIG.creem.pass7dUrl, '7d');
+  if ($('buyLifeLink') && !isEarlyMode) $('buyLifeLink').href = decorateCheckoutUrl(SITE_CONFIG.creem.lifetimeUrl, 'life');
 
   if (licenseState.active) {
     badge.textContent = L.proActiveBtn(licenseState.tier);

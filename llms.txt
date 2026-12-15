@@ -28,6 +28,12 @@ InkSign is a 100% client-side, zero-upload browser PDF signer and realistic scan
 - [Fill & Sign Form W-8BEN PDF Locally](https://snaptool.ggff.net/sign-w8ben-pdf-locally/): Fill and wet-sign IRS Form W-8BEN or W-8BEN-E 100% offline in your browser. Keep your Foreign Tax ID (FTIN) off third-party cloud PDF servers.
 - [Wet-Sign IRS Form SS-4 EIN Fax PDF](https://snaptool.ggff.net/sign-form-ss4-ein-fax-pdf/): Non-US founders without an SSN cannot apply for an EIN online. Fill, wet-sign, and export a 300 DPI B&W fax-ready Form SS-4 PDF 100% locally.
 - [LookScanned Alternative + Wet-Ink Signer](https://snaptool.ggff.net/lookscanned-alternative-with-wet-signature/): Compare InkSign vs LookScanned, Smallpdf, and DocuSign. Hand-sign PDFs, strip signature photo shadows, and export 300 DPI scans offline in one step.
+- [Wet Signature PDF (Australia)](https://snaptool.ggff.net/wet-signature-pdf-australia/): Sign Australian tenancy, bank, and business PDFs in realistic wet ink locally in your browser. Zero cloud uploads, 240 DPI scan export, no subscription.
+- [Wet Signature PDF (UK)](https://snaptool.ggff.net/wet-signature-pdf-uk/): Add a realistic handwritten wet-ink signature to UK contracts, AST tenancies, and J30 forms locally in your browser. 240 DPI scan look, zero uploads.
+- [Sign CRA Form T183 Locally (Canada)](https://snaptool.ggff.net/sign-cra-t183-pdf-locally-canada/): Fill and hand-sign Canadian CRA Form T183 or T2200 locally in your browser without uploading your 9-digit SIN to cloud PDF servers. Free vector export.
+- [Sign IRS Form 2848 POA Locally](https://snaptool.ggff.net/sign-form-2848-pdf-locally/): Fill and sign IRS Form 2848 Power of Attorney 100% locally in your browser for irs.gov/submit2848 upload. Keep taxpayer SSNs off cloud PDF servers.
+- [Fill 8-Page Form W-8BEN-E Locally](https://snaptool.ggff.net/fill-sign-form-w8bene-pdf-locally/): Fill checkboxes, Part III treaty claims, and wet-sign the 8-page IRS Form W-8BEN-E locally in your browser. Zero corporate FTIN upload, 240 DPI export.
 - [Pricing & Offline License Activation](https://snaptool.ggff.net/pricing.html)
+- [Product Changelog & Release Notes](https://snaptool.ggff.net/changelog.html)
 - [Zero-Upload Privacy Policy](https://snaptool.ggff.net/privacy.html)
 - [Full AI Context Reference](https://snaptool.ggff.net/llms-full.txt)

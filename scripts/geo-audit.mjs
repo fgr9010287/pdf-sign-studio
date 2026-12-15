@@ -103,6 +103,7 @@ check(
 const allHtmlPages = [
   'index.html',
   'pricing.html',
+  'changelog.html',
   'privacy.html',
   'terms.html',
   'refund.html',

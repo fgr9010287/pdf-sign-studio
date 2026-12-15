@@ -32,26 +32,41 @@ const wave2Slugs = [
   'lookscanned-alternative-with-wet-signature',
 ];
 
+const wave2bSlugs = [
+  'wet-signature-pdf-australia',
+  'wet-signature-pdf-uk',
+  'sign-cra-t183-pdf-locally-canada',
+  'sign-form-2848-pdf-locally',
+  'fill-sign-form-w8bene-pdf-locally',
+];
+
 const urlList =
   batchMode === 'all'
     ? [
         `${SITE_CONFIG.siteUrl}/`,
         `${SITE_CONFIG.siteUrl}/pricing.html`,
+        `${SITE_CONFIG.siteUrl}/changelog.html`,
         ...SEO_PAGES.map(p => `${SITE_CONFIG.siteUrl}/${p.slug}/`),
         `${SITE_CONFIG.siteUrl}/privacy.html`,
         `${SITE_CONFIG.siteUrl}/terms.html`,
         `${SITE_CONFIG.siteUrl}/refund.html`,
       ]
-    : batchMode === 'wave2'
+    : batchMode === 'wave2b'
       ? [
           `${SITE_CONFIG.siteUrl}/`,
-          ...wave2Slugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
+          `${SITE_CONFIG.siteUrl}/changelog.html`,
+          ...wave2bSlugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
         ]
-      : [
-          `${SITE_CONFIG.siteUrl}/`,
-          `${SITE_CONFIG.siteUrl}/pricing.html`,
-          ...coreSlugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
-        ];
+      : batchMode === 'wave2'
+        ? [
+            `${SITE_CONFIG.siteUrl}/`,
+            ...wave2Slugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
+          ]
+        : [
+            `${SITE_CONFIG.siteUrl}/`,
+            `${SITE_CONFIG.siteUrl}/pricing.html`,
+            ...coreSlugs.map(s => `${SITE_CONFIG.siteUrl}/${s}/`),
+          ];
 
 const payload = {
   host,

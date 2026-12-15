@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const CORE_ROOT_FILES = ['index.html', 'pricing.html', 'privacy.html', 'terms.html', 'refund.html', 'style.css', 'icon.svg', 'manifest.webmanifest'];
+const CORE_ROOT_FILES = ['index.html', 'pricing.html', 'changelog.html', 'privacy.html', 'terms.html', 'refund.html', 'style.css', 'icon.svg', 'manifest.webmanifest'];
 const ASSET_DIRS = ['src', 'vendor'];
 
 function walk(dir, out = []) {

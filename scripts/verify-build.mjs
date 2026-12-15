@@ -31,6 +31,7 @@ console.log('Running InkSign Global verification suite...\n');
 const filesToScan = [
   'index.html',
   'pricing.html',
+  'changelog.html',
   'privacy.html',
   'terms.html',
   'refund.html',
@@ -176,8 +177,8 @@ console.log('✓ [5/6] 2D Summed-Area Table uneven-shadow removal & live Ink Wei
     assert(existsSync(join(ROOT, rel)), `SW cached asset missing on disk: ${url}`);
   }
   const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-  const expectedUrls = 5 + SEO_PAGES.length;
+  const expectedUrls = 6 + SEO_PAGES.length;
   assert.equal((sitemap.match(/<loc>/g) || []).length, expectedUrls, `sitemap.xml should contain all ${expectedUrls} canonical URLs`);
 }
-console.log(`✓ [6/6] Service Worker asset manifest, sitemap.xml (${5 + SEO_PAGES.length} URLs), and llms.txt verified.\n`);
+console.log(`✓ [6/6] Service Worker asset manifest, sitemap.xml (${6 + SEO_PAGES.length} URLs), and llms.txt verified.\n`);
 console.log('ALL CHECKS PASSED SUCCESSFULLY.');

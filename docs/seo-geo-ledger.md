@@ -3,10 +3,10 @@
 - **Canonical Domain**: `https://snaptool.ggff.net` (**LIVE · HTTPS Active · GitHub Pages CNAME Bound**)
 - **Support / Waitlist Email**: `jiangtch@live.cn`
 - **Launch Mode**: `early_access` (`src/site-config.js` → `billingMode: 'early_access'`, zero 404 checkout links, 14-day free Launch Pass + 50% off Lifetime Pro Waitlist)
-- **Current Sitemap Wave**: Wave 1 (`15` URLs) + **Wave 2A Cross-Border Tax & Comparison Pack (`+4` URLs = `19` curated URLs total)**
+- **Current Sitemap Wave**: Wave 1 (`15` URLs) + Wave 2A (`+4` URLs) + **Wave 2B AU/UK/CA/IRS Regional & BLUF Pack (`+6` URLs = `25` curated URLs total)**
 - **IndexNow Key**: `7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a` (`https://snaptool.ggff.net/7d8f9e4c2a1b6e3d5f0a9c8b7e6d5c4a.txt` → `HTTP 200`)
-- **Daily Autonomous Patrol (`/schedule`)**: **Active** (`0 9 * * *` daily at 09:00 AM — running on `2026-12-14`)
-- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `20 AI Crawlers Explicitly Allowed` + `HTTP -> HTTPS 301 Active` (`2026-12-14`)
+- **Daily Autonomous Patrol (`/schedule`)**: **Active** (`0 9 * * *` daily at 09:00 AM — ran `D+13` patrol on `2026-12-15`)
+- **Last Live `/geo-audit` Score**: `7/7 Live PASS` + `20 AI Crawlers Explicitly Allowed` + `HTTP -> HTTPS 301 Active` (`2026-12-15`)
 
 ---
 
@@ -38,7 +38,8 @@
 | **Wave 1A (IndexNow Core)** | `/` + `/pricing.html` + `wet-signature-pdf`, `sign-and-make-pdf-look-scanned`, `sign-w9-pdf-locally`, `sign-nda-pdf-offline`, `extract-signature-from-photo` | 7 | Live HTTPS + IndexNow key verified | **Pushed (`HTTP 202`, 2026-12-02)** |
 | **Wave 1B (Remaining Sitemap)** | `initial-every-page-pdf`, `sign-lease-agreement-pdf`, `docusign-alternative-single-document`, `smallpdf-esign-alternative-offline`, `blue-ink-signature-pdf` + Legal pages | 15 total | IndexNow key verified (`HTTP 200`) | **Pushed (`HTTP 200`, 2026-12-06)** |
 | **Wave 2A (Cross-Border Tax & Comparison Pack)** | `sign-form-5472-fax-ready-pdf` (300 DPI IRS Fax), `sign-w8ben-pdf-locally`, `sign-form-ss4-ein-fax-pdf`, `lookscanned-alternative-with-wet-signature` (with Query Fan-out comparison `<table>` blocks) | 19 total | First Google + AI Grounding indexing confirmed (`D+7`) | **Deployed & Pushed via IndexNow (`2026-12-14`)** |
-| **Wave 2B (Programmatic Expansion)** | Form-specific & country-specific wet-ink guides (Form I-9, Form 2848, UK Witnessed Deed, Bank Authorization Letter, Contractor Invoice) | +10–20 | `D+14` (`12-16`) GSC regex & Wave 2A indexing review | Backlog |
+| **Wave 2B (AU/UK/CA/IRS Long-Tail + BLUF + Changelog)** | `/changelog.html`, `wet-signature-pdf-australia`, `wet-signature-pdf-uk`, `sign-cra-t183-pdf-locally-canada`, `sign-form-2848-pdf-locally`, `fill-sign-form-w8bene-pdf-locally` | 25 total | Zero-script ChatGPT/Search attribution + Q1 default-open BLUF | **Deployed & Pushed via IndexNow (`2026-12-15`)** |
+| **Wave 3 (Companion Free Micro-Tools & `/ja/` Expansion)** | Local PDF Merger (`1120 + 5472`), Scanned PDF `<2MB` Compressor, UK Witnessed Deed Helper, Japanese `/ja/` Hanko/Wet-Sign edition | +10–15 | `D+14` (`12-16`) GSC regex & Wave 2 indexing review | Backlog |
 
 ---
 
@@ -71,3 +72,7 @@
   - Added `Claude-SearchBot` and `Claude-User` to `robots.txt` (`20` explicit search/AI crawlers allowed).
   - Shipped **4 high-intent Wave 2A landing pages** (`sign-form-5472-fax-ready-pdf`, `sign-w8ben-pdf-locally`, `sign-form-ss4-ein-fax-pdf`, `lookscanned-alternative-with-wet-signature`), each containing a standalone semantic HTML `<table>` + `llms-full.txt` Markdown comparison matrix for GEO Query Fan-out & Information Gain (`sitemap.xml` expanded to `19` curated URLs).
   - Next milestone (`2026-12-16`, `D+14`): Run GSC custom comparison regex (`\b(vs|versus|compare|...|alternatives?|instead of|switch from)\b`) and bind free **Ahrefs Webmaster Tools**.
+- **2026-12-15 (`D+13` Wave 2B Regional Long-Tail, BLUF & Zero-Script Attribution Upgrade)**:
+  - Implemented zero-script local first-touch attribution (`captureFirstTouchAttribution()` in `src/site-config.js`) capturing `?utm_source=chatgpt.com` / external `document.referrer` (`chatgpt.com`, `perplexity.ai`, `claude.ai`, `google`, `bing`) + entry landing page into `buildWaitlistMailto()` and `decorateCheckoutUrl()` — preventing Unknown-source order blind spots while preserving `default-src 'none'; connect-src 'self'` CSP.
+  - Applied **BLUF + Default-Expanded Q1 (`<details open>`)** across `index.html` and all `19` workflow hubs, plus shipped `/changelog.html` as a public original-engineering entity signal.
+  - Shipped **5 high-converting English regional & tax long-tail pages** (`wet-signature-pdf-australia`, `wet-signature-pdf-uk`, `sign-cra-t183-pdf-locally-canada`, `sign-form-2848-pdf-locally`, `fill-sign-form-w8bene-pdf-locally`) with verified statutory/agency tables (`sitemap.xml` = `25` URLs; homepage keyword density `4.84%`).
