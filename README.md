@@ -4,12 +4,35 @@
 
 100% client-side, zero-upload **Wet-Ink PDF Signer & Realistic Print-and-Scan Studio** built for US/EU freelancers, taxpayers, tenants, and small businesses.
 
-### Direct Browser Workflows
+### Direct Browser Workflows (100% Client-Side · Zero Server Uploads)
+
+**Core Wet-Ink & Realistic Scanner Tools**
 - [Wet-Ink Signature on PDF (No Printer)](https://snaptool.ggff.net/wet-signature-pdf/)
-- [Sign PDF & Make It Look Scanned (240 DPI)](https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/)
-- [Fill & Sign IRS Form W-9 Locally (Zero SSN Upload)](https://snaptool.ggff.net/sign-w9-pdf-locally/)
+- [Sign PDF & Make It Look Printed and Scanned (240–300 DPI)](https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/)
+- [Extract Handwritten Signature from Paper Photo (2D Shadow Removal)](https://snaptool.ggff.net/extract-signature-from-photo/)
+- [Sign PDF in Authentic Archival Blue Pen Ink](https://snaptool.ggff.net/blue-ink-signature-pdf/)
+- [Stamp Handwritten Initials on Every Page of a PDF in 1 Click](https://snaptool.ggff.net/initial-every-page-pdf/)
+
+**US & Cross-Border Tax Forms (Zero SSN / EIN / FTIN Cloud Upload)**
+- [Fill & Wet-Sign IRS Form W-9 Locally](https://snaptool.ggff.net/sign-w9-pdf-locally/)
+- [Wet-Sign IRS Form 5472 & Pro-Forma 1120 (300 DPI IRS Fax Ready)](https://snaptool.ggff.net/sign-form-5472-fax-ready-pdf/)
+- [Fill & Wet-Sign IRS Form W-8BEN Locally](https://snaptool.ggff.net/sign-w8ben-pdf-locally/)
+- [Fill & Wet-Sign 8-Page Corporate IRS Form W-8BEN-E Locally](https://snaptool.ggff.net/fill-sign-form-w8bene-pdf-locally/)
+- [Wet-Sign IRS Form SS-4 for International EIN Faxing (300 DPI)](https://snaptool.ggff.net/sign-form-ss4-ein-fax-pdf/)
+- [Fill & Sign IRS Form 2848 Power of Attorney Locally](https://snaptool.ggff.net/sign-form-2848-pdf-locally/)
+
+**Regional & Contract Workflows (Australia, UK, Canada & Leases)**
+- [Wet Signature PDF Australia (Tenancy, Bank & Business Forms)](https://snaptool.ggff.net/wet-signature-pdf-australia/)
+- [Wet Signature PDF UK (Contracts, AST Tenancies & HMRC J30 Forms)](https://snaptool.ggff.net/wet-signature-pdf-uk/)
+- [Fill & Sign CRA Form T183 & T2200 Locally (Canada — Zero SIN Upload)](https://snaptool.ggff.net/sign-cra-t183-pdf-locally-canada/)
 - [Sign Confidential NDA Offline in Browser](https://snaptool.ggff.net/sign-nda-pdf-offline/)
-- [Extract Handwritten Signature from Paper Photo](https://snaptool.ggff.net/extract-signature-from-photo/)
+- [Sign & Initial Rental Lease PDF Locally](https://snaptool.ggff.net/sign-lease-agreement-pdf/)
+
+**Comparisons & Release Notes**
+- [LookScanned Alternative with Built-In Wet-Ink PDF Signing](https://snaptool.ggff.net/lookscanned-alternative-with-wet-signature/)
+- [No-Subscription DocuSign Alternative for Single PDFs](https://snaptool.ggff.net/docusign-alternative-single-document/)
+- [Private Offline Smallpdf eSign Alternative](https://snaptool.ggff.net/smallpdf-esign-alternative-offline/)
+- [Product Changelog & Release Notes](https://snaptool.ggff.net/changelog.html) · [Pricing](https://snaptool.ggff.net/pricing.html) · [AI Entity Map (`llms.txt`)](https://snaptool.ggff.net/llms.txt)
 
 *(Note: The original Chinese edition is preserved untouched on the `zh-cn` branch.)*
 
