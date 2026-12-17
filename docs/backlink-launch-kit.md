@@ -8,11 +8,11 @@
 
 | # | Platform | DR | Link / Citation Value | Direct Submit URL | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **GitHub Repo README + About** | 96 | Crawlable deep links to all 19 hubs + Homepage URL | `https://github.com/fgr9010287/pdf-sign-studio` | **README Live (2026-12-17)** — add Website URL in repo gear icon |
-| 2 | **AlternativeTo** | 81 | Top citation source for ChatGPT & Perplexity `"X alternative"` queries | `https://alternativeto.net/manage/add-app/` | Pending |
-| 3 | **Hacker News (`Show HN`)** | 91 | Instant Googlebot crawl + 20+ HN mirror syndication links | `https://news.ycombinator.com/submit` | Pending |
-| 4 | **SaaSHub** | 74 | Auto-generates `InkSign vs LookScanned / Smallpdf / DocuSign` pages | `https://www.saashub.com/submit` | Pending |
-| 5 | **Dev.to (Engineering Post)** | 88 | High-trust technical write-up with contextual deep links | `https://dev.to/new` | Pending |
+| 1 | **GitHub Repo README + About** | 96 | Crawlable deep links to all 19 hubs + Homepage URL + 7 Topics | `https://github.com/fgr9010287/pdf-sign-studio` | **LIVE (`2026-12-17`)** |
+| 2 | **AlternativeTo** | 81 | Top citation source for ChatGPT & Perplexity `"X alternative"` queries (`11` linked competitors incl. `Look Scanned`, `Docusign`, `Smallpdf`, `Adobe Acrobat DC`) | `https://alternativeto.net/software/inksign/about/` (`https://alternativeto.net/my-submissions/`) | **Submitted & In Free Review Queue (`2026-12-17`, ID `e69234a0-9566-4193-bc53-0ad8b9c2c9d0`)** |
+| 3 | **Hacker News (`Show HN`)** | 91 | Instant Googlebot crawl + 20+ HN mirror syndication links | `https://news.ycombinator.com/submit` | **Gated on new 0-karma HN accounts (comment 3–5 times first, then post)** |
+| 4 | **SaaSHub** | 74 | Auto-generates `InkSign vs LookScanned / Smallpdf / DocuSign` pages | `https://www.saashub.com/services/submit` | **Deferred until `.com` apex domain (SaaSHub rejects free subdomains)** |
+| 5 | **Dev.to (Engineering Post)** | 88 | High-trust technical write-up with 10 contextual deep links | `https://dev.to/fgr9010287/building-a-zero-upload-wet-ink-pdf-signer-2d-shadow-remover-in-vanilla-js-strict-csp-3bfb` | **LIVE (`2026-12-17`, 10 crawlable deep links verified!)** |
 | 6 | **Uneed.best** | 67 | Curated indie tool launchpad with clean Dofollow link | `https://www.uneed.best/submit-a-tool` | Pending |
 | 7 | **Fazier** | 58 | Free daily indie launchpad (Dofollow badge/launch link) | `https://fazier.com/launch` | Pending |
 | 8 | **Product Hunt** | 91 | Permanent `DR 91` entity backlink + secondary directory scrapers | `https://www.producthunt.com/posts/new` | Pending |
