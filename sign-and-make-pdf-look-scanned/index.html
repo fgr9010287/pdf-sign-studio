@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Sign PDF &amp; Make It Look Printed and Scanned · InkSign">
   <meta name="twitter:description" content="Hand-sign any PDF and convert it into a realistic 240 DPI printed-and-scanned document with paper grain, subtle skew, and B&amp;W or color scanner presets.">
   <meta name="twitter:image" content="https://snaptool.ggff.net/og-card.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"InkSign","item":"https://snaptool.ggff.net/"},{"@type":"ListItem","position":2,"name":"Sign & Make PDF Look Scanned","item":"https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can someone select or lift my signature from Scanned Mode?","acceptedAnswer":{"@type":"Answer","text":"No. Realistic Print & Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain."}},{"@type":"Question","name":"Can I preview the scanned look before exporting?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Preview Scanned Page\" in the Export panel to inspect Office Color, Home Flatbed, and B&W Copier presets live on your own document."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"InkSign","item":"https://snaptool.ggff.net/"},{"@type":"ListItem","position":2,"name":"Sign & Make PDF Look Scanned","item":"https://snaptool.ggff.net/sign-and-make-pdf-look-scanned/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can someone select or lift my signature from Scanned Mode?","acceptedAnswer":{"@type":"Answer","text":"No. Realistic Print & Scan Mode rasterizes the entire page at 225–300 DPI so ink strokes fuse directly with form lines and paper grain."}},{"@type":"Question","name":"Can I preview the scanned look before exporting?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Preview Scanned Page\" in the Export panel to inspect Office Color, Home Flatbed, and 300 DPI B&W Copier presets live on your own document."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once loaded, you can disconnect Wi-Fi and generate scanned PDFs completely offline."}}]}]}</script>
   <!-- seo-meta-end -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -68,7 +68,7 @@
 
       <div class="hero-dot" aria-hidden="true"></div>
 
-      <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Combine real ballpoint handwriting with authentic office-scanner paper grain, subtle feed skew (±0.3°), and full rasterization — all processed offline in your browser.</p>
+      <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Combine real ballpoint handwriting with authentic office-scanner paper grain, subtle feed skew (±0.3°), and full 240–300 DPI rasterization — 100% offline in your browser.</p>
 
       <div class="trust-inline">
         <button type="button" id="zeroUploadBtn" class="trust-chip trust-chip-btn">
@@ -139,16 +139,28 @@
     <section id="seoExtraSection" class="workflows-section">
       <div class="seo-body-card">
         <h2>Direct Answer &amp; Compliance Guide</h2>
-        <p>Separate &quot;make PDF look scanned&quot; websites require you to sign somewhere else first and often watermark or upload your file. InkSign combines vector/photo wet-ink signing, date stamping, and 3 physical scanner presets (Office Color, Home Flatbed, B&amp;W Fax/Copier) in one zero-upload studio.</p>
+        <p>Direct Answer: InkSign lets you fill PDF fields, hand-sign in realistic blue or black wet ink, and convert the finished document into a non-selectable 240–300 DPI printed-and-scanned PDF in one local browser workflow. Unlike standalone scan-filter websites that require signing in another app first, InkSign renders handwriting strokes directly onto the page canvas before applying physical feeder skew, warm paper luminance, vignette falloff, and JPEG/monochrome scanner optics.</p>
+        <h2 class="mt-section">InkSign Physical Scanner &amp; Fax Presets Technical Specifications</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-compare-table">
+            <thead><tr><th scope="col">Scanner Preset</th><th scope="col">Output Resolution</th><th scope="col">Feed Skew &amp; Paper Tone</th><th scope="col">Best Administrative Use Case</th></tr></thead>
+            <tbody>
+              <tr><td>Office Color Scanner</td><td>240 DPI RGB</td><td>±0.30° skew · Crisp warm white (252,251,248)</td><td>Blue-ink contracts, W-9 / W-8BEN &amp; corporate HR forms</td></tr>
+              <tr><td>Home Flatbed Scan</td><td>225 DPI RGB</td><td>±0.48° skew · Warm stock + subtle lid vignette</td><td>Residential leases, school forms &amp; personal letters</td></tr>
+              <tr><td>B&amp;W Copier / Fax</td><td>300 DPI Monochrome</td><td>±0.36° skew · High-contrast 1.34x fax curve</td><td>IRS Form 5472 / SS-4 faxing &amp; bank photocopies</td></tr>
+              <tr><td>Clean Vector PDF ($0)</td><td>Lossless Bezier Vector</td><td>0° skew · Preserves selectable text layer</td><td>Everyday NDAs, invoices &amp; digital record keeping</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h2 class="mt-section">Frequently Asked Questions</h2>
         <div class="bento-faq-list">
           <details class="bento-faq" open>
             <summary><h3 class="faq-q">Can someone select or lift my signature from Scanned Mode?</h3></summary>
-            <p>No. Realistic Print &amp; Scan Mode rasterizes the entire page at up to 240 DPI so ink strokes fuse directly with form lines and paper grain.</p>
+            <p>No. Realistic Print &amp; Scan Mode rasterizes the entire page at 225–300 DPI so ink strokes fuse directly with form lines and paper grain.</p>
           </details>
           <details class="bento-faq">
             <summary><h3 class="faq-q">Can I preview the scanned look before exporting?</h3></summary>
-            <p>Yes. Click &quot;Preview Scanned Page&quot; in the Export panel to inspect Office Color, Home Flatbed, and B&amp;W Copier presets live on your own document.</p>
+            <p>Yes. Click &quot;Preview Scanned Page&quot; in the Export panel to inspect Office Color, Home Flatbed, and 300 DPI B&amp;W Copier presets live on your own document.</p>
           </details>
           <details class="bento-faq">
             <summary><h3 class="faq-q">Does it work offline?</h3></summary>

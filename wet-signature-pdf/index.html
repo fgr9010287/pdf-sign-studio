@@ -68,7 +68,7 @@
 
       <div class="hero-dot" aria-hidden="true"></div>
 
-      <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Bank, law firm, or compliance team rejected a typed digital font? Snap a photo of your real ballpoint signature on scrap paper, stamp it locally, and export with realistic scanner paper grain.</p>
+      <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Bank, law firm, or compliance team rejected a typed digital font? Snap a photo of your real ballpoint signature on scrap paper, stamp it locally, and export at 240 DPI ($0 free vector · zero uploads).</p>
 
       <div class="trust-inline">
         <button type="button" id="zeroUploadBtn" class="trust-chip trust-chip-btn">
@@ -139,7 +139,19 @@
     <section id="seoExtraSection" class="workflows-section">
       <div class="seo-body-card">
         <h2>Direct Answer &amp; Compliance Guide</h2>
-        <p>Stubborn banks, mortgage lenders, and administrative offices frequently reject clean cursive fonts or digital signature blocks, forcing people without home printers to drive to FedEx or Staples. InkSign removes phone shadows from a real pen signature on paper and fuses it into a 240 DPI scanned-look PDF right inside your browser.</p>
+        <p>Direct Answer: When banks, mortgage underwriters, or administrative offices demand a &quot;wet-ink signature&quot; and reject typed computer fonts, you can sign once with a real pen on blank white paper, extract the ink strokes locally in InkSign with 2D shadow removal, and export a 240 DPI rasterized scan PDF without owning a printer. Under the U.S. ESIGN Act (15 U.S.C. § 7001), UETA, and EU eIDAS, standard commercial agreements accept digitized handwritten signatures unless a specific statute mandates physical notarization or in-person deed witnessing.</p>
+        <h2 class="mt-section">Typed E-Signature Fonts vs. Wet-Ink Paper Photo + 240 DPI Scan</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-compare-table">
+            <thead><tr><th scope="col">Verification Signal</th><th scope="col">Typed Cursive Font Overlay</th><th scope="col">Cropped Phone Photo Box</th><th scope="col">InkSign Wet-Ink + 240 DPI Scan</th></tr></thead>
+            <tbody>
+              <tr><td>Stroke Pressure &amp; Taper</td><td>Uniform synthetic glyph curves</td><td>Real pen strokes</td><td>Real pen strokes or velocity-sensitive nib physics</td></tr>
+              <tr><td>Paper Shadow &amp; Background</td><td>Transparent digital layer</td><td>Leaves ugly gray rectangle over form lines</td><td>2D Summed-Area Table strips shadows cleanly</td></tr>
+              <tr><td>PDF Layer Structure</td><td>Selectable floating annotation</td><td>Floating pasted JPEG box</td><td>Fused into full-page 240–300 DPI paper grain</td></tr>
+              <tr><td>Server Upload Exposure</td><td>Often uploaded to cloud e-sign vendor</td><td>Manual desktop editing</td><td>0 uploads (strict browser CSP connect-src self)</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h2 class="mt-section">Frequently Asked Questions</h2>
         <div class="bento-faq-list">
           <details class="bento-faq" open>

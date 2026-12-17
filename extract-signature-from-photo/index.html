@@ -68,7 +68,7 @@
 
       <div class="hero-dot" aria-hidden="true"></div>
 
-      <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Hate how trackpad signatures look? Sign once on plain white paper with your favorite pen, import the photo, and remove uneven desk shadows locally in milliseconds.</p>
+      <p class="hero-sub" data-i18n="heroSub" data-seo-keep="1">Sign once on scrap white paper, snap a phone photo, strip uneven desk shadows locally in milliseconds, recolor to Archival Blue, and stamp any PDF.</p>
 
       <div class="trust-inline">
         <button type="button" id="zeroUploadBtn" class="trust-chip trust-chip-btn">
@@ -139,7 +139,19 @@
     <section id="seoExtraSection" class="workflows-section">
       <div class="seo-body-card">
         <h2>Direct Answer &amp; Compliance Guide</h2>
-        <p>Drawing with a mouse produces jagged scribbles, while cropping a phone photo manually leaves ugly gray paper boxes over PDF lines. InkSign uses a local 2D Summed-Area Table luminance filter to strip shadows cleanly, paired with a live Ink Weight slider and instant Archival Blue recoloring.</p>
+        <p>Direct Answer: InkSign extracts transparent, razor-sharp handwritten ink from an ordinary smartphone photo on white paper using a local 2D Summed-Area Table (integral image) adaptive luminance filter — zero cloud AI upload required. Unlike naive brightness threshold tools that turn phone shadows into dark gray blotches, our local adaptive filter measures paper brightness around every pixel in O(1) time, lets you fine-tune stroke thickness live, and re-pigments black pen ink into Archival Royal Blue (#0D36A1) in one click.</p>
+        <h2 class="mt-section">Signature Photo Extraction: 2D Integral Filter vs. Basic Thresholding</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-compare-table">
+            <thead><tr><th scope="col">Image Condition</th><th scope="col">Manual Crop / Basic Brightness Slider</th><th scope="col">Cloud Background-Removal Apps</th><th scope="col">InkSign 2D Summed-Area Filter</th></tr></thead>
+            <tbody>
+              <tr><td>Uneven Desk / Phone Shadow</td><td>Leaves dark gray shadow corner or erases ink</td><td>Clean, but uploads biometric signature</td><td>Strips uneven shadow gradients 100% locally</td></tr>
+              <tr><td>Faint Ballpoint Pen Strokes</td><td>Breaks thin loops into dotted fragments</td><td>Often over-smooths natural pen grit</td><td>Live Ink Weight slider (-14 to +20) preserves loops</td></tr>
+              <tr><td>Black Pen -&gt; Blue Ink Conversion</td><td>Not supported without Photoshop</td><td>Rarely preserves ink alpha falloff</td><td>1-click re-pigment to Archival Blue or Jet Black</td></tr>
+              <tr><td>Processing Latency &amp; Privacy</td><td>Slow manual editing</td><td>3–8s server round-trip + cloud storage</td><td>&lt;25 ms in local browser RAM (0 network calls)</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h2 class="mt-section">Frequently Asked Questions</h2>
         <div class="bento-faq-list">
           <details class="bento-faq" open>
